@@ -1,0 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+* {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+code, pre, .font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.6);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.4);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.7);
+}
+
+.glass-panel {
+  background: rgba(15, 20, 35, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel-subtle {
+  background: rgba(20, 26, 46, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.unit-badge-leo { background: #4455dd20; color: #7788ff; border: 1px solid #4455dd40; }
+.unit-badge-mmj { background: #88dd4420; color: #99ee55; border: 1px solid #88dd4440; }
+.unit-badge-vbs { background: #ee116620; color: #ff4488; border: 1px solid #ee116640; }
+.unit-badge-wxs { background: #ff990020; color: #ffaa22; border: 1px solid #ff990040; }
+.unit-badge-25ji { background: #88449920; color: #bb66cc; border: 1px solid #88449940; }
+.unit-badge-vs { background: #33ccbb20; color: #44e4d4; border: 1px solid #33ccbb40; }

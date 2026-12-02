@@ -1,0 +1,52 @@
+# ==========================================
+# Copyrighted Game Assets & Extracted Outputs (DO NOT PUSH)
+# ==========================================
+output/
+web_viewer/models/
+web_viewer/debug_tex/
+*.glb
+*.gltf
+*.bundle
+temp_*
+
+# Raw Game Master / Bundle Maps
+AssetBundleMetaMap
+files_list.txt
+mesh_bundles_manifest.json
+musics_metadata.json
+music_vocals_metadata.json
+
+# Sampled Game Mesh/Rig/Motion Data
+scratch/rig_data/
+scratch/*.json
+scratch/unity_export_job.txt
+
+# ==========================================
+# Unity Editor Generated & Cache Files
+# ==========================================
+unity_extractor/AssetBundles/
+unity_extractor/Library/
+unity_extractor/Temp/
+unity_extractor/Obj/
+unity_extractor/Logs/
+unity_extractor/UserSettings/
+unity_extractor/*.csproj
+unity_extractor/*.sln
+unity_extractor/*.slnx
+unity_extractor/.vsconfig
+*.log
+
+# ==========================================
+# Python & OS / IDE Artifacts
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+*.png
+*.jpg
+*.jpeg
+*.mp4

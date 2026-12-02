@@ -1,0 +1,285 @@
+import json
+import math
+import os
+import bpy
+import mathutils
+
+print("--- BUILDING KANADE OFFICIAL V3 (UNIFIED _S + _L + _E SEAMLESS CLIPS) ---")
+
+RIG_JSON = r"D:\Project Gabut\Data Mining\scratch\kanade_full_rig_data.json"
+SAMPLED_JSON = r"D:\Project Gabut\Data Mining\scratch\kanade_all_phases.json"
+BACKUP_GLB = r"D:\Project Gabut\Data Mining\web_viewer\models\MySEKAI\Nightcord_25ji\Kanade_Yoisaki_static_backup.glb"
+OUT_GLB = r"D:\Project Gabut\Data Mining\scratch\kanade_official_5poses_test.glb"
+
+with open(RIG_JSON, "r", encoding="utf-8") as f:
+    rig_data = json.load(f)
+
+with open(SAMPLED_JSON, "r", encoding="utf-8-sig") as f:
+    sampled_data = json.load(f)
+
+bone_names = rig_data["bone_names"]
+bone_parents = rig_data["bone_parents"]
+bone_positions = rig_data["bone_positions_blender"]
+vertex_weights = rig_data["vertex_weights"]
+
+bpy.ops.wm.read_factory_settings(use_empty=True)
+bpy.ops.import_scene.gltf(filepath=BACKUP_GLB)
+
+body = bpy.data.objects.get("body")
+face = bpy.data.objects.get("face")
+mouth = bpy.data.objects.get("mouth")
+assert body is not None, "body mesh not found in backup GLB"
+
+arm_data = bpy.data.armatures.new("Armature")
+arm_obj = bpy.data.objects.new("Armature", arm_data)
+bpy.context.collection.objects.link(arm_obj)
+bpy.context.view_layer.objects.active = arm_obj
+bpy.ops.object.mode_set(mode="EDIT")
+
+edit_bones = arm_obj.data.edit_bones
+root_b = edit_bones.new("Root")
+root_b.head = mathutils.Vector((0, 0, 0))
+root_b.tail = mathutils.Vector((0, 0, 0.1))
+
+created_bones = {"Root": root_b}
+for b_n in bone_names:
+    b = edit_bones.new(b_n)
+    b.head = mathutils.Vector(bone_positions[b_n])
+    b.tail = b.head + mathutils.Vector((0, 0, 0.05))
+    created_bones[b_n] = b
+
+parent_map = {"Root": None}
+for i, b_n in enumerate(bone_names):
+    b = created_bones[b_n]
+    p_n = bone_parents[i]
+    if p_n in created_bones:
+        b.parent = created_bones[p_n]
+        parent_map[b_n] = p_n
+    else:
+        b.parent = root_b
+        parent_map[b_n] = "Root"
+
+for b_n, b in created_bones.items():
+    if len(b.children) == 1:
+        child_head = b.children[0].head
+        if (child_head - b.head).length > 0.005:
+            b.tail = child_head
+    elif len(b.children) > 1:
+        avg_head = mathutils.Vector((0, 0, 0))
+        for c in b.children:
+            avg_head += c.head
+        avg_head /= len(b.children)
+        if (avg_head - b.head).length > 0.005:
+            b.tail = avg_head
+
+if "Head" in created_bones:
+    created_bones["Head"].tail = created_bones["Head"].head + mathutils.Vector((0, 0, 0.25))
+if "LeftHand" in created_bones:
+    created_bones["LeftHand"].tail = created_bones["LeftHand"].head + mathutils.Vector((0.05, 0, 0))
+if "RightHand" in created_bones:
+    created_bones["RightHand"].tail = created_bones["RightHand"].head + mathutils.Vector((-0.05, 0, 0))
+
+bpy.ops.object.mode_set(mode="OBJECT")
+
+v_groups = {b_n: body.vertex_groups.new(name=b_n) for b_n in bone_names}
+bone_to_verts = {b_n: ([], []) for b_n in bone_names}
+for v_idx, w_dict in enumerate(vertex_weights):
+    for b_n, weight in w_dict.items():
+        if b_n in bone_to_verts:
+            bone_to_verts[b_n][0].append(v_idx)
+            bone_to_verts[b_n][1].append(weight)
+
+for b_n, (v_list, w_list) in bone_to_verts.items():
+    if v_list:
+        vg = v_groups[b_n]
+        for v_i, w in zip(v_list, w_list):
+            vg.add([v_i], w, "REPLACE")
+
+mod_body = body.modifiers.new(name="Armature", type="ARMATURE")
+mod_body.object = arm_obj
+body.parent = arm_obj
+
+for mesh_obj in [face, mouth]:
+    if mesh_obj is not None:
+        vg = mesh_obj.vertex_groups.new(name="Head")
+        vg.add([v.index for v in mesh_obj.data.vertices], 1.0, "REPLACE")
+        mod = mesh_obj.modifiers.new(name="Armature", type="ARMATURE")
+        mod.object = arm_obj
+        mesh_obj.parent = arm_obj
+
+rest_mats_blender = {b.name: b.matrix_local.copy() for b in arm_obj.data.bones}
+rest_mats_inv = {n: m.inverted() for n, m in rest_mats_blender.items()}
+rest_rot_blender = {n: m.to_3x3() for n, m in rest_mats_blender.items()}
+
+topo_order = []
+visited = set()
+def dfs(bn):
+    if bn in visited:
+        return
+    p = parent_map.get(bn)
+    if p is not None:
+        dfs(p)
+    visited.add(bn)
+    topo_order.append(bn)
+
+for b_n in ["Root"] + bone_names:
+    dfs(b_n)
+
+M_U2B = mathutils.Matrix((
+    (-1.0,  0.0,  0.0),
+    ( 0.0,  0.0, -1.0),
+    ( 0.0,  1.0,  0.0),
+))
+M_U2B_T = M_U2B.transposed()
+
+def unity_q_to_mat3(q_xyzw):
+    x, y, z, w = q_xyzw
+    return mathutils.Quaternion((w, x, y, z)).to_matrix()
+
+u_rest = {b["bone_name"]: b for b in sampled_data["rest_pose"]}
+u_rest_rot = {bn: unity_q_to_mat3(b["world_rot"]) for bn, b in u_rest.items()}
+u_rest_pos = {bn: mathutils.Vector(b["world_pos"]) for bn, b in u_rest.items()}
+
+bpy.context.view_layer.objects.active = arm_obj
+bpy.ops.object.mode_set(mode="POSE")
+for pb in arm_obj.pose.bones:
+    pb.rotation_mode = "QUATERNION"
+
+arm_obj.animation_data_create()
+
+def reset_pose():
+    for pb in arm_obj.pose.bones:
+        pb.location = mathutils.Vector((0, 0, 0))
+        pb.rotation_quaternion = mathutils.Quaternion((1, 0, 0, 0))
+        pb.scale = mathutils.Vector((1, 1, 1))
+
+# Unified Start + Loop + End clips per pose
+clip_specs = [
+    ("Idle", ["mov_cw_silent_idle001_S", "mov_cw_silent_idle001_L", "mov_cw_silent_idle001_E"]),
+    ("Clap", ["mov_cw_silent_clap001_S", "mov_cw_silent_clap001_L", "mov_cw_silent_clap001_L", "mov_cw_silent_clap001_L", "mov_cw_silent_clap001_E"]),
+    ("Nod", ["mov_cw_silent_nod001_S", "mov_cw_silent_nod001_L", "mov_cw_silent_nod001_E"]),
+    ("NodSoft", ["mov_cw_silent_nod006_S", "mov_cw_silent_nod006_L", "mov_cw_silent_nod006_E"]),
+    ("TiltHead", ["mov_cw_silent_tilthead001_S", "mov_cw_silent_tilthead001_L", "mov_cw_silent_tilthead001_E"]),
+    ("LookDown", ["mov_cw_silent_lookdown001_S", "mov_cw_silent_lookdown001_L", "mov_cw_silent_lookdown001_E"]),
+]
+
+scene = bpy.context.scene
+scene.render.fps = 30
+created_actions = {}
+
+for glb_anim_name, clip_seq in clip_specs:
+    frames = []
+    for idx_c, cname in enumerate(clip_seq):
+        cframes = sampled_data["clips"][cname]["frames"]
+        if idx_c > 0 and len(cframes) > 1:
+            frames.extend(cframes[1:])
+        else:
+            frames.extend(cframes)
+
+    reset_pose()
+    act = bpy.data.actions.new(name=glb_anim_name)
+    slot = act.slots.new(name="Armature", id_type="OBJECT")
+    arm_obj.animation_data.action = act
+
+    prev_quats = {}
+    bones_with_loc = set()
+    frame_bases = []
+
+    for f_idx, fr in enumerate(frames):
+        f_bones = fr["bones"]
+        world_anim_mats = {}
+        bases_this_frame = {}
+
+        for bn in topo_order:
+            L_b = rest_mats_blender[bn]
+            if bn == "Root" or bn not in f_bones or bn not in u_rest_rot:
+                world_anim_mats[bn] = L_b.copy()
+                continue
+
+            R_u_anim = unity_q_to_mat3(f_bones[bn]["wr"])
+            delta_R_u = R_u_anim @ u_rest_rot[bn].transposed()
+            delta_R_b = M_U2B @ delta_R_u @ M_U2B_T
+            target_rot_b = delta_R_b @ rest_rot_blender[bn]
+
+            p_n = parent_map[bn]
+            if p_n is None:
+                world_anim_mats[bn] = L_b.copy()
+                continue
+
+            M_p = world_anim_mats[p_n]
+            L_p = rest_mats_blender[p_n]
+
+            wp_anim = mathutils.Vector(f_bones[bn]["wp"])
+            delta_pos_b = M_U2B @ (wp_anim - u_rest_pos[bn])
+            target_pos_b = L_b.to_translation() + delta_pos_b
+
+            M_target = mathutils.Matrix.Translation(target_pos_b) @ target_rot_b.to_4x4()
+            world_anim_mats[bn] = M_target
+
+            basis = (rest_mats_inv[bn] @ L_p) @ (M_p.inverted() @ M_target)
+            bases_this_frame[bn] = basis
+            if basis.to_translation().length > 1e-4:
+                bones_with_loc.add(bn)
+
+        frame_bases.append(bases_this_frame)
+
+    for f_idx, bases_this_frame in enumerate(frame_bases):
+        scene.frame_set(f_idx)
+        for bn, basis in bases_this_frame.items():
+            pb = arm_obj.pose.bones[bn]
+            q = basis.to_quaternion().normalized()
+            if bn in prev_quats and q.dot(prev_quats[bn]) < 0.0:
+                q = -q
+            prev_quats[bn] = q.copy()
+
+            pb.rotation_quaternion = q
+            pb.keyframe_insert(data_path="rotation_quaternion", frame=f_idx)
+
+            if bn in bones_with_loc:
+                pb.location = basis.to_translation()
+                pb.keyframe_insert(data_path="location", frame=f_idx)
+
+    track = arm_obj.animation_data.nla_tracks.new()
+    track.name = f"Track_{glb_anim_name}"
+    strip = track.strips.new(glb_anim_name, 0, act)
+    strip.action_slot = slot
+    created_actions[glb_anim_name] = act
+    print(f"Baked {glb_anim_name} ({len(frames)} frames, {len(frames)/30.0:.2f}s)")
+
+# TPose
+reset_pose()
+act_tpose = bpy.data.actions.new(name="TPose")
+slot_tpose = act_tpose.slots.new(name="Armature", id_type="OBJECT")
+arm_obj.animation_data.action = act_tpose
+scene.frame_set(0)
+for pb in arm_obj.pose.bones:
+    pb.location = mathutils.Vector((0, 0, 0))
+    pb.rotation_quaternion = mathutils.Quaternion((1, 0, 0, 0))
+    pb.keyframe_insert(data_path="rotation_quaternion", frame=0)
+
+track_tpose = arm_obj.animation_data.nla_tracks.new()
+track_tpose.name = "Track_TPose"
+strip_tpose = track_tpose.strips.new("TPose", 0, act_tpose)
+strip_tpose.action_slot = slot_tpose
+
+arm_obj.animation_data.action = created_actions["Idle"]
+bpy.ops.object.mode_set(mode="OBJECT")
+
+bpy.ops.object.select_all(action="DESELECT")
+arm_obj.select_set(True)
+body.select_set(True)
+if face: face.select_set(True)
+if mouth: mouth.select_set(True)
+bpy.context.view_layer.objects.active = arm_obj
+
+bpy.ops.export_scene.gltf(
+    filepath=OUT_GLB,
+    export_format="GLB",
+    use_selection=True,
+    export_animations=True,
+    export_skins=True,
+    export_morph=True,
+    export_all_influences=False,
+    export_def_bones=True
+)
+print(f"Exported unified V3 GLB -> {OUT_GLB}")

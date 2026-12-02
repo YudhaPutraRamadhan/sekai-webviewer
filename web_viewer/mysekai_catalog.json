@@ -1,0 +1,293 @@
+{
+  "Leo_need": [
+    {
+      "id": "103",
+      "name": "Honami Mochizuki",
+      "code": "Honami_Mochizuki",
+      "icon": "\ud83e\udd41",
+      "is_vs": false,
+      "file": "models/MySEKAI/Leo_need/Honami_Mochizuki.glb",
+      "vertices": 4476
+    },
+    {
+      "id": "127",
+      "name": "Hatsune Miku (Leo/need)",
+      "code": "Hatsune_Miku_Leo_need",
+      "icon": "\ud83c\udfb8",
+      "is_vs": true,
+      "file": "models/MySEKAI/Leo_need/Hatsune_Miku_Leo_need.glb",
+      "vertices": 4729
+    },
+    {
+      "id": "142",
+      "name": "Megurine Luka (Leo/need)",
+      "code": "Megurine_Luka_Leo_need",
+      "icon": "\ud83d\udc1f",
+      "is_vs": true,
+      "file": "models/MySEKAI/Leo_need/Megurine_Luka_Leo_need.glb",
+      "vertices": 5394
+    },
+    {
+      "id": "102",
+      "name": "Saki Tenma",
+      "code": "Saki_Tenma",
+      "icon": "\ud83c\udfb9",
+      "is_vs": false,
+      "file": "models/MySEKAI/Leo_need/Saki_Tenma.glb",
+      "vertices": 4727
+    },
+    {
+      "id": "101",
+      "name": "Ichika Hoshino",
+      "code": "Ichika_Hoshino",
+      "icon": "\ud83c\udfb8",
+      "is_vs": false,
+      "file": "models/MySEKAI/Leo_need/Ichika_Hoshino.glb",
+      "vertices": 4517
+    },
+    {
+      "id": "104",
+      "name": "Shiho Hinomori",
+      "code": "Shiho_Hinomori",
+      "icon": "\ud83c\udfb8",
+      "is_vs": false,
+      "file": "models/MySEKAI/Leo_need/Shiho_Hinomori.glb",
+      "vertices": 4545
+    }
+  ],
+  "Virtual_Singer": [
+    {
+      "id": "121",
+      "name": "Hatsune Miku (Original)",
+      "code": "Hatsune_Miku_Original",
+      "icon": "\ud83c\udfb5",
+      "is_vs": true,
+      "file": "models/MySEKAI/Virtual_Singer/Hatsune_Miku_Original.glb",
+      "vertices": 4412
+    }
+  ],
+  "Wonderlands_Showtime": [
+    {
+      "id": "130",
+      "name": "Hatsune Miku (WxS)",
+      "code": "Hatsune_Miku_WxS",
+      "icon": "\ud83c\udfaa",
+      "is_vs": true,
+      "file": "models/MySEKAI/Wonderlands_Showtime/Hatsune_Miku_WxS.glb",
+      "vertices": 5142
+    },
+    {
+      "id": "115",
+      "name": "Nene Kusanagi",
+      "code": "Nene_Kusanagi",
+      "icon": "\ud83c\udfae",
+      "is_vs": false,
+      "file": "models/MySEKAI/Wonderlands_Showtime/Nene_Kusanagi.glb",
+      "vertices": 5084
+    },
+    {
+      "id": "116",
+      "name": "Rui Kamishiro",
+      "code": "Rui_Kamishiro",
+      "icon": "\ud83c\udf88",
+      "is_vs": false,
+      "file": "models/MySEKAI/Wonderlands_Showtime/Rui_Kamishiro.glb",
+      "vertices": 3870
+    },
+    {
+      "id": "155",
+      "name": "KAITO (WxS)",
+      "code": "KAITO_WxS",
+      "icon": "\ud83c\udf68",
+      "is_vs": true,
+      "file": "models/MySEKAI/Wonderlands_Showtime/KAITO_WxS.glb",
+      "vertices": 5276
+    },
+    {
+      "id": "113",
+      "name": "Tsukasa Tenma",
+      "code": "Tsukasa_Tenma",
+      "icon": "\ud83c\udf1f",
+      "is_vs": false,
+      "file": "models/MySEKAI/Wonderlands_Showtime/Tsukasa_Tenma.glb",
+      "vertices": 3867
+    },
+    {
+      "id": "114",
+      "name": "Emu Otori",
+      "code": "Emu_Otori",
+      "icon": "\ud83c\udf6c",
+      "is_vs": false,
+      "file": "models/MySEKAI/Wonderlands_Showtime/Emu_Otori.glb",
+      "vertices": 4050
+    }
+  ],
+  "Vivid_Bad_Squad": [
+    {
+      "id": "112",
+      "name": "Toya Aoyagi",
+      "code": "Toya_Aoyagi",
+      "icon": "\u2615",
+      "is_vs": false,
+      "file": "models/MySEKAI/Vivid_Bad_Squad/Toya_Aoyagi.glb",
+      "vertices": 4718
+    },
+    {
+      "id": "109",
+      "name": "Kohane Azusawa",
+      "code": "Kohane_Azusawa",
+      "icon": "\ud83d\udc39",
+      "is_vs": false,
+      "file": "models/MySEKAI/Vivid_Bad_Squad/Kohane_Azusawa.glb",
+      "vertices": 4005
+    },
+    {
+      "id": "110",
+      "name": "An Shiraishi",
+      "code": "An_Shiraishi",
+      "icon": "\ud83c\udfa7",
+      "is_vs": false,
+      "file": "models/MySEKAI/Vivid_Bad_Squad/An_Shiraishi.glb",
+      "vertices": 4575
+    },
+    {
+      "id": "149",
+      "name": "MEIKO (VBS)",
+      "code": "MEIKO_VBS",
+      "icon": "\ud83c\udf77",
+      "is_vs": true,
+      "file": "models/MySEKAI/Vivid_Bad_Squad/MEIKO_VBS.glb",
+      "vertices": 4479
+    },
+    {
+      "id": "111",
+      "name": "Akito Shinonome",
+      "code": "Akito_Shinonome",
+      "icon": "\ud83e\udd5e",
+      "is_vs": false,
+      "file": "models/MySEKAI/Vivid_Bad_Squad/Akito_Shinonome.glb",
+      "vertices": 4994
+    },
+    {
+      "id": "139",
+      "name": "Kagamine Len (VBS)",
+      "code": "Kagamine_Len_VBS",
+      "icon": "\ud83c\udf4c",
+      "is_vs": true,
+      "file": "models/MySEKAI/Vivid_Bad_Squad/Kagamine_Len_VBS.glb",
+      "vertices": 4371
+    },
+    {
+      "id": "129",
+      "name": "Hatsune Miku (VBS)",
+      "code": "Hatsune_Miku_VBS",
+      "icon": "\ud83c\udfa7",
+      "is_vs": true,
+      "file": "models/MySEKAI/Vivid_Bad_Squad/Hatsune_Miku_VBS.glb",
+      "vertices": 4492
+    }
+  ],
+  "Nightcord_25ji": [
+    {
+      "id": "131",
+      "name": "Hatsune Miku (25-ji)",
+      "code": "Hatsune_Miku_25ji",
+      "icon": "\ud83c\udf19",
+      "is_vs": true,
+      "file": "models/MySEKAI/Nightcord_25ji/Hatsune_Miku_25ji.glb",
+      "vertices": 5861
+    },
+    {
+      "id": "117",
+      "name": "Kanade Yoisaki",
+      "code": "Kanade_Yoisaki",
+      "icon": "\ud83c\udfbc",
+      "is_vs": false,
+      "file": "models/MySEKAI/Nightcord_25ji/Kanade_Yoisaki.glb",
+      "vertices": 4120
+    },
+    {
+      "id": "119",
+      "name": "Ena Shinonome",
+      "code": "Ena_Shinonome",
+      "icon": "\ud83c\udfa8",
+      "is_vs": false,
+      "file": "models/MySEKAI/Nightcord_25ji/Ena_Shinonome.glb",
+      "vertices": 4337
+    },
+    {
+      "id": "120",
+      "name": "Mizuki Akiyama",
+      "code": "Mizuki_Akiyama",
+      "icon": "\ud83c\udf80",
+      "is_vs": false,
+      "file": "models/MySEKAI/Nightcord_25ji/Mizuki_Akiyama.glb",
+      "vertices": 4673
+    },
+    {
+      "id": "118",
+      "name": "Mafuyu Asahina",
+      "code": "Mafuyu_Asahina",
+      "icon": "\u2744\ufe0f",
+      "is_vs": false,
+      "file": "models/MySEKAI/Nightcord_25ji/Mafuyu_Asahina.glb",
+      "vertices": 4209
+    }
+  ],
+  "More_More_Jump": [
+    {
+      "id": "107",
+      "name": "Airi Momoi",
+      "code": "Airi_Momoi",
+      "icon": "\ud83d\udc96",
+      "is_vs": false,
+      "file": "models/MySEKAI/More_More_Jump/Airi_Momoi.glb",
+      "vertices": 4588
+    },
+    {
+      "id": "133",
+      "name": "Kagamine Rin (MMJ)",
+      "code": "Kagamine_Rin_MMJ",
+      "icon": "\ud83c\udf4a",
+      "is_vs": true,
+      "file": "models/MySEKAI/More_More_Jump/Kagamine_Rin_MMJ.glb",
+      "vertices": 4862
+    },
+    {
+      "id": "108",
+      "name": "Shizuku Hinomori",
+      "code": "Shizuku_Hinomori",
+      "icon": "\ud83d\udca7",
+      "is_vs": false,
+      "file": "models/MySEKAI/More_More_Jump/Shizuku_Hinomori.glb",
+      "vertices": 4308
+    },
+    {
+      "id": "106",
+      "name": "Haruka Kiritani",
+      "code": "Haruka_Kiritani",
+      "icon": "\ud83d\udc27",
+      "is_vs": false,
+      "file": "models/MySEKAI/More_More_Jump/Haruka_Kiritani.glb",
+      "vertices": 4212
+    },
+    {
+      "id": "128",
+      "name": "Hatsune Miku (MMJ)",
+      "code": "Hatsune_Miku_MMJ",
+      "icon": "\ud83c\udf40",
+      "is_vs": true,
+      "file": "models/MySEKAI/More_More_Jump/Hatsune_Miku_MMJ.glb",
+      "vertices": 5017
+    },
+    {
+      "id": "105",
+      "name": "Minori Hanasato",
+      "code": "Minori_Hanasato",
+      "icon": "\ud83c\udf40",
+      "is_vs": false,
+      "file": "models/MySEKAI/More_More_Jump/Minori_Hanasato.glb",
+      "vertices": 4480
+    }
+  ]
+}
