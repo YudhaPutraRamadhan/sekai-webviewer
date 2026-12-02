@@ -32,19 +32,22 @@ function copyShareableUrl() {
 
 function updateTimelineUI() {
   const playBtn = document.getElementById('btn-timeline-playpause');
-  const speedLabel = document.getElementById('label-anim-speed');
-  const speedSlider = document.getElementById('slider-anim-speed');
   const scrub = document.getElementById('slider-anim-scrub');
   const timeLabel = document.getElementById('label-anim-time');
 
   if (playBtn) {
     playBtn.textContent = isAnimPaused ? 'Play' : 'Pause';
     playBtn.className = isAnimPaused
-      ? 'px-2.5 py-1 rounded-lg bg-emerald-600/30 border border-emerald-500/50 text-emerald-200 text-[10px] font-bold transition-colors'
-      : 'px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[10px] font-bold transition-colors';
+      ? 'h-7 px-3 rounded-lg bg-emerald-600/30 border border-emerald-500/50 text-emerald-200 text-[11px] font-bold transition-colors flex items-center justify-center shrink-0'
+      : 'h-7 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[11px] font-bold transition-colors flex items-center justify-center shrink-0';
   }
-  if (speedLabel) speedLabel.textContent = `${animSpeed.toFixed(2).replace(/\.00$/, '.0')}x`;
-  if (speedSlider && parseFloat(speedSlider.value) !== animSpeed) speedSlider.value = String(animSpeed);
+  document.querySelectorAll('.speed-btn').forEach(btn => {
+    const sp = parseFloat(btn.dataset.speed);
+    const active = Math.abs(sp - animSpeed) < 0.01;
+    btn.className = active
+      ? 'speed-btn px-1.5 py-1 rounded-md text-[10px] font-mono bg-sky-600/30 text-sky-200 font-bold transition-colors'
+      : 'speed-btn px-1.5 py-1 rounded-md text-[10px] font-mono text-slate-400 hover:text-white transition-colors';
+  });
 
   if (currentActionMySekai && scrub && timeLabel) {
     const clip = currentActionMySekai.getClip();

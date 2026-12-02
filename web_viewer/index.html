@@ -452,19 +452,22 @@
         </div>
       </div>
 
-      <!-- CENTER BOTTOM BAR: Timeline Control -->
-      <div id="panel-mysekai-timeline" class="absolute bottom-5 left-1/2 -translate-x-1/2 w-[min(460px,calc(100vw-44rem))] min-w-[320px] glass-panel rounded-2xl px-4 py-2.5 shadow-2xl z-20 transition-all duration-300 space-y-1.5">
+      <!-- CENTER BOTTOM BAR: Video-Player Style Timeline Control -->
+      <div id="panel-mysekai-timeline" class="absolute bottom-5 left-1/2 -translate-x-1/2 w-[min(520px,calc(100vw-44rem))] min-w-[360px] glass-panel rounded-2xl px-4 pt-3 pb-2.5 shadow-2xl z-20 transition-all duration-300 space-y-2">
+        <input type="range" id="slider-anim-scrub" min="0" max="1000" step="1" value="0" oninput="scrubAnimTimeline(this.value)"
+               class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-indigo-400 block">
         <div class="flex items-center justify-between gap-3">
-          <button onclick="toggleAnimPause()" id="btn-timeline-playpause" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[11px] font-bold transition-colors shrink-0">Pause</button>
-          <input type="range" id="slider-anim-scrub" min="0" max="1000" step="1" value="0" oninput="scrubAnimTimeline(this.value)"
-                 class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-indigo-400">
-          <span id="label-anim-time" class="text-[10px] font-mono text-slate-300 whitespace-nowrap shrink-0">0.00s / 0.00s</span>
-        </div>
-        <div class="flex items-center justify-end gap-2">
-          <span class="text-[10px] text-slate-400">Speed</span>
-          <input type="range" id="slider-anim-speed" min="0.25" max="2.0" step="0.25" value="1.0" oninput="setAnimSpeed(this.value)"
-                 class="w-28 h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-sky-400">
-          <span id="label-anim-speed" class="text-[10px] font-mono text-sky-300 w-9 text-right">1.0x</span>
+          <div class="flex items-center gap-2.5">
+            <button onclick="toggleAnimPause()" id="btn-timeline-playpause" class="h-7 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[11px] font-bold transition-colors flex items-center justify-center shrink-0">Pause</button>
+            <span id="label-anim-time" class="text-[11px] font-mono tabular-nums text-slate-300 whitespace-nowrap">0.00s / 0.00s</span>
+          </div>
+          <div class="flex items-center gap-0.5 bg-slate-900/70 border border-slate-800 rounded-lg p-0.5 shrink-0">
+            <button onclick="setAnimSpeed(0.25)" data-speed="0.25" class="speed-btn px-1.5 py-1 rounded-md text-[10px] font-mono text-slate-400 hover:text-white transition-colors">0.25x</button>
+            <button onclick="setAnimSpeed(0.5)" data-speed="0.5" class="speed-btn px-1.5 py-1 rounded-md text-[10px] font-mono text-slate-400 hover:text-white transition-colors">0.5x</button>
+            <button onclick="setAnimSpeed(1)" data-speed="1" class="speed-btn px-1.5 py-1 rounded-md text-[10px] font-mono bg-sky-600/30 text-sky-200 font-bold transition-colors">1x</button>
+            <button onclick="setAnimSpeed(1.5)" data-speed="1.5" class="speed-btn px-1.5 py-1 rounded-md text-[10px] font-mono text-slate-400 hover:text-white transition-colors">1.5x</button>
+            <button onclick="setAnimSpeed(2)" data-speed="2" class="speed-btn px-1.5 py-1 rounded-md text-[10px] font-mono text-slate-400 hover:text-white transition-colors">2x</button>
+          </div>
         </div>
       </div>
     </section>
