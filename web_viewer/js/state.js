@@ -11,6 +11,9 @@ let mixerMySekai = null;
 let currentActionMySekai = null;
 let availableAnimationsMySekai = {};
 let currentAnimNameMySekai = 'Idle';
+let isAnimPaused = false;
+let animSpeed = 1.0;
+let pendingUrlAnim = null;
 const clockMySekai = new THREE.Clock();
 
 // Living Animation State (Breathing, Auto-Blink, Look-at-Cursor)

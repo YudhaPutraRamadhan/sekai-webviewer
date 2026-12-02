@@ -35,13 +35,16 @@ function toggleSidebars() {
   sidebarsVisible = !sidebarsVisible;
   const l = document.getElementById('panel-mysekai-left');
   const r = document.getElementById('panel-mysekai-right');
+  const t = document.getElementById('panel-mysekai-timeline');
   if (l && r) {
     if (sidebarsVisible) {
       l.classList.remove('-translate-x-[120%]');
       r.classList.remove('translate-x-[120%]');
+      if (t) t.classList.remove('translate-y-[150%]', 'opacity-0', 'pointer-events-none');
     } else {
       l.classList.add('-translate-x-[120%]');
       r.classList.add('translate-x-[120%]');
+      if (t) t.classList.add('translate-y-[150%]', 'opacity-0', 'pointer-events-none');
     }
   }
 }

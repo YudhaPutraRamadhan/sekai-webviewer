@@ -21,6 +21,9 @@ function animate() {
       if (mixerMySekai) {
         const delta = Math.min(clockMySekai.getDelta(), 0.1);
         mixerMySekai.update(delta);
+        if (!isAnimPaused) {
+          updateTimelineUI();
+        }
       }
 
       // 1. Turntable Rotation

@@ -47,3 +47,6 @@ const ANIM_ORDER = [
   'Dance', 'Jump', 'Tyontyon', 'Pose', 'Tititi', 'Run', 'Wandahoi1', 'Wandahoi2', 'Bow',
   'Sing', 'FistBump', 'HighFive', 'Shrug', 'Doya', 'Bashful', 'Bashful2', 'Cheki', 'Compo', 'Scale', 'Shy', 'TPose'
 ];
+
+// Per-character curated presets: { Character_Code: [{ label, anim, mood, mouth }, ...] }
+const CHARACTER_PRESETS = {};

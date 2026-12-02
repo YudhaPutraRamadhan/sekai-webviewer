@@ -48,11 +48,36 @@ function initMySekaiThree() {
 
   window.addEventListener('resize', onWindowResizeMySekai);
 
-  // Initialize MySEKAI Catalog & Load Initial Model: Ena Shinonome
+  // Initialize MySEKAI Catalog & Load Initial Model (or restore from URL params)
   ensureMySekaiCatalogLoaded().then(() => {
+    const params = new URLSearchParams(window.location.search);
+    const urlChar = params.get('char');
+    const urlAnim = params.get('anim');
+    const urlEye = params.get('eye');
+    const urlMouth = params.get('mouth');
+
+    let initialFile = 'models/MySEKAI/Nightcord_25ji/Ena_Shinonome.glb';
+    let initialName = 'Ena Shinonome';
+
+    if (urlChar && mysekaiCatalog) {
+      for (const [uKey, list] of Object.entries(mysekaiCatalog)) {
+        const match = list.find(item => item.code === urlChar);
+        if (match) {
+          activeMySekaiUnit = uKey;
+          activeMySekaiCode = match.code;
+          initialFile = match.file;
+          initialName = match.name;
+          break;
+        }
+      }
+    }
+    if (urlAnim) pendingUrlAnim = urlAnim;
+    if (urlEye) currentMood = urlEye;
+    if (urlMouth) currentMouth = urlMouth;
+
     renderMySekaiUnits();
     filterMySekaiList();
-    loadMySekaiModel('models/MySEKAI/Nightcord_25ji/Ena_Shinonome.glb', 'Ena Shinonome');
+    loadMySekaiModel(initialFile, initialName);
   });
 }
 
@@ -93,20 +118,27 @@ function loadMySekaiModel(filePath, displayName) {
     currentAnimNameMySekai = 'Idle';
     if (gltf.animations && gltf.animations.length > 0) {
       mixerMySekai = new THREE.AnimationMixer(modelMySekai);
+      mixerMySekai.timeScale = animSpeed;
       gltf.animations.forEach((clip) => {
         availableAnimationsMySekai[clip.name] = mixerMySekai.clipAction(clip);
       });
-      const defaultClip = availableAnimationsMySekai['Idle'] || availableAnimationsMySekai[gltf.animations[0].name];
-      currentActionMySekai = defaultClip;
+      const targetAnim = (pendingUrlAnim && availableAnimationsMySekai[pendingUrlAnim])
+        ? pendingUrlAnim
+        : (availableAnimationsMySekai['Idle'] ? 'Idle' : gltf.animations[0].name);
+      pendingUrlAnim = null;
+      currentActionMySekai = availableAnimationsMySekai[targetAnim];
       currentAnimNameMySekai = currentActionMySekai.getClip().name;
       currentActionMySekai.play();
+      currentActionMySekai.paused = isAnimPaused || !isBreathing;
       clockMySekai.start();
       console.log('[MySEKAI] Loaded', gltf.animations.length, 'skeletal animations. Playing default:', currentAnimNameMySekai);
     } else {
+      pendingUrlAnim = null;
       mixerMySekai = null;
       currentActionMySekai = null;
     }
     updateAnimButtonsUI();
+    updateTimelineUI();
 
     modelMySekai.traverse((node) => {
       if (node.isMesh) {

@@ -329,6 +329,15 @@
             </label>
           </div>
 
+          <!-- Emote Combo Presets (Per-Character, User-Curated) -->
+          <div id="section-preset-selector" class="hidden space-y-1.5 pt-2 border-t border-slate-800/60">
+            <label class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
+              <i data-lucide="wand-2" class="w-3.5 h-3.5 text-amber-400"></i>
+              Preset Ekspresi
+            </label>
+            <div class="flex flex-wrap gap-1" id="preset-buttons-grid"></div>
+          </div>
+
           <!-- Pose & Motion Selector (Dynamically rendered per character) -->
           <div class="space-y-1.5 pt-2 border-t border-slate-800/60" id="section-anim-selector">
             <div class="flex items-center justify-between">
@@ -437,6 +446,25 @@
               <i data-lucide="download" class="w-4 h-4"></i> Unduh .GLB
             </button>
           </div>
+          <button onclick="copyShareableUrl()" id="btn-copy-link" class="w-full py-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700/80 text-sky-300 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all">
+            <i data-lucide="link" class="w-3.5 h-3.5"></i> Salin Link Pose
+          </button>
+        </div>
+      </div>
+
+      <!-- CENTER BOTTOM BAR: Timeline Control -->
+      <div id="panel-mysekai-timeline" class="absolute bottom-5 left-1/2 -translate-x-1/2 w-[min(460px,calc(100vw-44rem))] min-w-[320px] glass-panel rounded-2xl px-4 py-2.5 shadow-2xl z-20 transition-all duration-300 space-y-1.5">
+        <div class="flex items-center justify-between gap-3">
+          <button onclick="toggleAnimPause()" id="btn-timeline-playpause" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[11px] font-bold transition-colors shrink-0">Pause</button>
+          <input type="range" id="slider-anim-scrub" min="0" max="1000" step="1" value="0" oninput="scrubAnimTimeline(this.value)"
+                 class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-indigo-400">
+          <span id="label-anim-time" class="text-[10px] font-mono text-slate-300 whitespace-nowrap shrink-0">0.00s / 0.00s</span>
+        </div>
+        <div class="flex items-center justify-end gap-2">
+          <span class="text-[10px] text-slate-400">Speed</span>
+          <input type="range" id="slider-anim-speed" min="0.25" max="2.0" step="0.25" value="1.0" oninput="setAnimSpeed(this.value)"
+                 class="w-28 h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-sky-400">
+          <span id="label-anim-speed" class="text-[10px] font-mono text-sky-300 w-9 text-right">1.0x</span>
         </div>
       </div>
     </section>

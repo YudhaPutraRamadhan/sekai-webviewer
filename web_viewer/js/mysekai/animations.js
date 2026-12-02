@@ -1,8 +1,143 @@
-// MySEKAI Chibi animation playback & UI controls
+// MySEKAI Chibi animation playback, timeline, presets & shareable URL
+function syncUrlState() {
+  if (typeof window === 'undefined' || !window.history || !window.history.replaceState) return;
+  const params = new URLSearchParams(window.location.search);
+  if (activeMySekaiCode) params.set('char', activeMySekaiCode);
+  if (currentAnimNameMySekai) params.set('anim', currentAnimNameMySekai);
+  if (currentMood) params.set('eye', currentMood);
+  if (currentMouth) params.set('mouth', currentMouth);
+  const newUrl = `${window.location.pathname}?${params.toString()}`;
+  window.history.replaceState(null, '', newUrl);
+}
+
+function copyShareableUrl() {
+  syncUrlState();
+  const url = window.location.href;
+  const btn = document.getElementById('btn-copy-link');
+  const setCopied = () => {
+    if (!btn) return;
+    const orig = btn.dataset.origHtml || btn.innerHTML;
+    btn.dataset.origHtml = orig;
+    btn.innerHTML = '<span>Link Tersalin!</span>';
+    setTimeout(() => { btn.innerHTML = orig; }, 1600);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(setCopied).catch(() => {
+      window.prompt('Salin link pose ini:', url);
+    });
+  } else {
+    window.prompt('Salin link pose ini:', url);
+  }
+}
+
+function updateTimelineUI() {
+  const playBtn = document.getElementById('btn-timeline-playpause');
+  const speedLabel = document.getElementById('label-anim-speed');
+  const speedSlider = document.getElementById('slider-anim-speed');
+  const scrub = document.getElementById('slider-anim-scrub');
+  const timeLabel = document.getElementById('label-anim-time');
+
+  if (playBtn) {
+    playBtn.textContent = isAnimPaused ? 'Play' : 'Pause';
+    playBtn.className = isAnimPaused
+      ? 'px-2.5 py-1 rounded-lg bg-emerald-600/30 border border-emerald-500/50 text-emerald-200 text-[10px] font-bold transition-colors'
+      : 'px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[10px] font-bold transition-colors';
+  }
+  if (speedLabel) speedLabel.textContent = `${animSpeed.toFixed(2).replace(/\.00$/, '.0')}x`;
+  if (speedSlider && parseFloat(speedSlider.value) !== animSpeed) speedSlider.value = String(animSpeed);
+
+  if (currentActionMySekai && scrub && timeLabel) {
+    const clip = currentActionMySekai.getClip();
+    const dur = clip ? clip.duration : 0;
+    const t = dur > 0 ? (currentActionMySekai.time % dur) : 0;
+    scrub.value = dur > 0 ? String(Math.round((t / dur) * 1000)) : '0';
+    timeLabel.textContent = `${t.toFixed(2)}s / ${dur.toFixed(2)}s`;
+  }
+}
+
+function toggleAnimPause() {
+  isAnimPaused = !isAnimPaused;
+  if (currentActionMySekai) {
+    currentActionMySekai.paused = isAnimPaused || !isBreathing;
+  }
+  updateTimelineUI();
+}
+
+function setAnimSpeed(val) {
+  animSpeed = parseFloat(val) || 1.0;
+  if (mixerMySekai) {
+    mixerMySekai.timeScale = animSpeed;
+  }
+  updateTimelineUI();
+}
+
+function scrubAnimTimeline(val) {
+  if (!mixerMySekai || !currentActionMySekai) return;
+  const clip = currentActionMySekai.getClip();
+  const dur = clip ? clip.duration : 0;
+  if (dur <= 0) return;
+  isAnimPaused = true;
+  currentActionMySekai.paused = true;
+  currentActionMySekai.time = (parseFloat(val) / 1000) * dur;
+  mixerMySekai.update(0);
+  updateTimelineUI();
+}
+
+function renderCharacterPresets() {
+  const section = document.getElementById('section-preset-selector');
+  const grid = document.getElementById('preset-buttons-grid');
+  if (!section || !grid) return;
+
+  const list = (typeof CHARACTER_PRESETS !== 'undefined' && CHARACTER_PRESETS[activeMySekaiCode]) || [];
+  grid.innerHTML = '';
+  if (!list.length) {
+    section.classList.add('hidden');
+    return;
+  }
+
+  section.classList.remove('hidden');
+  list.forEach((preset, idx) => {
+    const btn = document.createElement('button');
+    btn.id = `btn-preset-${idx}`;
+    btn.onclick = () => applyEmotePreset(idx);
+    btn.className = 'preset-btn px-2 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 text-[10px] font-medium transition-colors';
+    btn.textContent = preset.label;
+    grid.appendChild(btn);
+  });
+}
+
+function applyEmotePreset(presetIndex) {
+  const list = (typeof CHARACTER_PRESETS !== 'undefined' && CHARACTER_PRESETS[activeMySekaiCode]) || [];
+  const preset = list[presetIndex];
+  if (!preset) return;
+  const charData = characterExpressionCatalog[activeMySekaiCode] || characterExpressionCatalog['Ena_Shinonome'];
+  const availEyes = (charData && charData.eyes) || {};
+  const availMouths = (charData && charData.mouths) || {};
+
+  if (preset.anim && availableAnimationsMySekai[preset.anim]) {
+    playMySekaiAnim(preset.anim);
+  }
+  if (preset.mood && availEyes[preset.mood]) {
+    setMood(preset.mood);
+  }
+  if (preset.mouth && availMouths[preset.mouth]) {
+    setMouth(preset.mouth);
+  }
+
+  document.querySelectorAll('.preset-btn').forEach(btn => {
+    btn.classList.remove('ring-1', 'ring-amber-400/70', 'bg-amber-500/20', 'text-amber-200');
+  });
+  const activeBtn = document.getElementById(`btn-preset-${presetIndex}`);
+  if (activeBtn) {
+    activeBtn.classList.add('ring-1', 'ring-amber-400/70', 'bg-amber-500/20', 'text-amber-200');
+  }
+  syncUrlState();
+}
+
 function toggleBreathing(enabled) {
   isBreathing = enabled;
   if (mixerMySekai && currentActionMySekai) {
-    currentActionMySekai.paused = !enabled;
+    currentActionMySekai.paused = isAnimPaused || !enabled;
   }
   if (!enabled && modelMySekai) {
     modelMySekai.scale.set(1, 1, 1);
@@ -23,13 +158,18 @@ function playMySekaiAnim(name) {
     currentActionMySekai.fadeOut(0.25);
   }
   nextAction.reset().fadeIn(0.25).play();
+  nextAction.paused = isAnimPaused || !isBreathing;
+  mixerMySekai.timeScale = animSpeed;
   currentActionMySekai = nextAction;
   currentAnimNameMySekai = name;
 
   updateAnimButtonsUI();
+  updateTimelineUI();
+  syncUrlState();
 }
 
 function updateAnimButtonsUI() {
+  renderCharacterPresets();
   const animSection = document.getElementById('section-anim-selector');
   const animGrid = document.getElementById('anim-buttons-grid');
   const badgeCount = document.getElementById('badge-anim-count');

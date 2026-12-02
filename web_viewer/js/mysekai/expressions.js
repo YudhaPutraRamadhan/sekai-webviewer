@@ -166,6 +166,7 @@ function setMood(mood) {
     eyeMaterial.map.offset.y = off.y;
     eyeMaterial.map.offset.x = off.x;
   }
+  syncUrlState();
 }
 
 function setMouth(mouth) {
@@ -192,6 +193,7 @@ function setMouth(mouth) {
     mouthMaterial.map.offset.y = off.y;
     mouthMaterial.map.offset.x = off.x;
   }
+  syncUrlState();
 }
 
 window.addEventListener('mousemove', (e) => {
