@@ -1,4 +1,11 @@
 # ==========================================
+# Local Agent / Personal Docs & Env Files
+# ==========================================
+AGENTS.md
+PROJECT_SEKAI_DATAMINING_GUIDE.md
+requirements.txt
+
+# ==========================================
 # Copyrighted Game Assets & Extracted Outputs (DO NOT PUSH)
 # ==========================================
 output/
