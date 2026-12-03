@@ -34,7 +34,6 @@ const ANIM_META = {
   Shrug:     { label: 'Angkat Bahu',      title: 'Pose Angkat Bahu Santai (Official)' },
   Doya:      { label: 'Percaya Diri',     title: 'Pose Percaya Diri (Official)' },
   Bashful:   { label: 'Malu-Malu',        title: 'Pose Malu-Malu Khas Karakter (Official)' },
-  Bashful2:  { label: 'Malu-Malu 2',      title: 'Pose Malu-Malu #2 Khas Nene (Official)' },
   Cheki:     { label: 'Pose Foto',        title: 'Pose Foto / Cheki Khas Karakter (Official)' },
   Compo:     { label: 'Pose Melukis',     title: 'Pose Khas Ena (Official)' },
   Scale:     { label: 'Ukur Skala',       title: 'Mengukur Perspektif Lukisan (Official)' },
@@ -45,8 +44,239 @@ const ANIM_ORDER = [
   'Idle', 'Clap', 'Nod', 'NodSoft', 'TiltHead', 'LookDown',
   'Joy', 'Happy', 'Fun', 'Laugh', 'Hawawa', 'Peace', 'Cutesy', 'Sky', 'LookAway', 'Hand', 'Greeting', 'ShakeHand', 'ThumbsUp',
   'Dance', 'Jump', 'Tyontyon', 'Pose', 'Tititi', 'Run', 'Wandahoi1', 'Wandahoi2', 'Bow',
-  'Sing', 'FistBump', 'HighFive', 'Shrug', 'Doya', 'Bashful', 'Bashful2', 'Cheki', 'Compo', 'Scale', 'Shy', 'TPose'
+  'Sing', 'FistBump', 'HighFive', 'Shrug', 'Doya', 'Bashful', 'Cheki', 'Compo', 'Scale', 'Shy', 'TPose'
 ];
 
 // Per-character curated presets: { Character_Code: [{ label, anim, mood, mouth }, ...] }
-const CHARACTER_PRESETS = {};
+const CHARACTER_PRESETS = {
+  // 25-ji, Nightcord de.
+  Hatsune_Miku_25ji: [
+    { label: 'Tepuk Tangan',           anim: 'Clap',     mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Mengangguk',             anim: 'Nod',      mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Mendengarkan Percakapan', anim: 'NodSoft', mood: 'netral', mouth: 'senyum_kecil' },
+  ],
+  Kanade_Yoisaki: [
+    { label: 'Tepuk Tangan',           anim: 'Clap',     mood: 'netral', mouth: 'diam' },
+    { label: 'Mengangguk',             anim: 'Nod',      mood: 'netral', mouth: 'diam' },
+    { label: 'Mendengarkan Percakapan', anim: 'NodSoft', mood: 'netral', mouth: 'diam' },
+  ],
+  Ena_Shinonome: [
+    { label: 'Tepuk Tangan',            anim: 'Clap',     mood: 'netral',       mouth: 'senyum_kecil' },
+    { label: 'Mengangguk',              anim: 'Nod',      mood: 'netral',       mouth: 'senyum_kecil' },
+    { label: 'Berpikir',                anim: 'TiltHead', mood: 'netral',       mouth: 'senyum_kecil' },
+    { label: 'Mengangguk Mata Tertutup', anim: 'Nod',     mood: 'senyum_tutup', mouth: 'senyum_kecil' },
+    { label: 'Pose Foto',               anim: 'Peace',    mood: 'wink',         mouth: 'senyum_lebar' },
+    { label: 'Serius Menggambar 1',     anim: 'Compo',    mood: 'netral3',      mouth: 'cemberut_kecil' },
+    { label: 'Serius Menggambar 2',     anim: 'Scale',    mood: 'netral3',      mouth: 'cemberut_kecil' },
+  ],
+  Mizuki_Akiyama: [
+    { label: 'Tepuk Tangan',            anim: 'Clap',     mood: 'netral',       mouth: 'senyum_lebar' },
+    { label: 'Mengangguk',              anim: 'Nod',      mood: 'senyum_tutup', mouth: 'senyum_lebar' },
+    { label: 'Berpikir',                anim: 'TiltHead', mood: 'netral',       mouth: 'senyum_lebar' },
+    { label: 'Mengangguk Mata Tertutup', anim: 'Nod',     mood: 'senyum_tutup', mouth: 'senyum_lebar' },
+    { label: 'Berpose Imut',            anim: 'Cutesy',   mood: 'senyum_tutup', mouth: 'senyum_kecil' },
+    { label: 'Malu-malu',               anim: 'Shy',      mood: 'senyum2',      mouth: 'senyum_kecil' },
+    { label: 'Pose Foto',               anim: 'Cheki',    mood: 'wink',         mouth: 'senyum_kecil' },
+  ],
+  Mafuyu_Asahina: [
+    { label: 'Tepuk Tangan',           anim: 'Clap',     mood: 'netral', mouth: 'diam' },
+    { label: 'Mengangguk',             anim: 'Nod',      mood: 'netral', mouth: 'diam' },
+    { label: 'Mendengarkan Percakapan', anim: 'NodSoft', mood: 'netral', mouth: 'diam' },
+  ],
+
+  // MORE MORE JUMP!
+  Airi_Momoi: [
+    { label: 'Tepuk Tangan', anim: 'Clap',  mood: 'netral3', mouth: 'senyum_kecil' },
+    { label: 'Mengangguk',   anim: 'Nod',   mood: 'netral3', mouth: 'senyum_kecil' },
+    { label: 'Kaget',        anim: 'Joy',   mood: 'netral3', mouth: 'kaget' },
+    { label: 'Pose Idol 1',  anim: 'Hand',  mood: 'netral3', mouth: 'senyum_kecil' },
+    { label: 'Pose Idol 2',  anim: 'Pose',  mood: 'netral3', mouth: 'senyum_kecil' },
+    { label: 'Pose Idol 3',  anim: 'Cheki', mood: 'netral3', mouth: 'senyum_kecil' },
+  ],
+  Kagamine_Rin_MMJ: [
+    { label: 'Tepuk Tangan', anim: 'Clap',     mood: 'netral',       mouth: 'senyum_kecil' },
+    { label: 'Mengangguk',   anim: 'Nod',      mood: 'netral',       mouth: 'senyum_kecil' },
+    { label: 'Gugup 1',      anim: 'Hawawa',   mood: 'malu_semangat', mouth: 'kaget' },
+    { label: 'Gugup 2',      anim: 'Tyontyon', mood: 'senyum2',      mouth: 'senyum_kecil' },
+    { label: 'Pose Idol 1',  anim: 'Cutesy',   mood: 'wink',         mouth: 'senyum_kecil' },
+    { label: 'Pose Idol 2',  anim: 'Cheki',    mood: 'senyum_tutup', mouth: 'senyum_kecil' },
+  ],
+  Shizuku_Hinomori: [
+    { label: 'Tepuk Tangan', anim: 'Clap',     mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Mengangguk',   anim: 'Nod',      mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Berpikir',     anim: 'TiltHead', mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Pose Idol',    anim: 'Cheki',    mood: 'netral', mouth: 'senyum_kecil' },
+  ],
+  Haruka_Kiritani: [
+    { label: 'Tepuk Tangan', anim: 'Clap',     mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Mengangguk',   anim: 'Nod',      mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Berpikir',     anim: 'TiltHead', mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Pose Idol',    anim: 'Cheki',    mood: 'netral', mouth: 'senyum_kecil' },
+  ],
+  Hatsune_Miku_MMJ: [
+    { label: 'Tepuk Tangan', anim: 'Clap',   mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Mengangguk',   anim: 'Nod',    mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Senang',       anim: 'Joy',    mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Pose Idol 1',  anim: 'Cutesy', mood: 'wink',   mouth: 'senyum_kecil' },
+    { label: 'Pose Idol 2',  anim: 'Cheki',  mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Menari',       anim: 'Dance',  mood: 'netral', mouth: 'senyum_kecil' },
+  ],
+  Minori_Hanasato: [
+    { label: 'Tepuk Tangan', anim: 'Clap',   mood: 'netral',        mouth: 'senyum_kecil' },
+    { label: 'Mengangguk',   anim: 'Nod',    mood: 'netral',        mouth: 'senyum_kecil' },
+    { label: 'Gugup',        anim: 'Hawawa', mood: 'malu_semangat', mouth: 'cemberut_kecil' },
+    { label: 'Pose Idol 1',  anim: 'Cutesy', mood: 'netral',        mouth: 'senyum_kecil' },
+    { label: 'Pose Idol 2',  anim: 'Pose',   mood: 'netral',        mouth: 'senyum_kecil' },
+    { label: 'Pose Idol 3',  anim: 'Cheki',  mood: 'netral',        mouth: 'senyum_kecil' },
+  ],
+
+  // Vivid BAD SQUAD
+  Toya_Aoyagi: [
+    { label: 'Tepuk Tangan', anim: 'Clap',     mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Mengangguk',   anim: 'Nod',      mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Berpikir',     anim: 'TiltHead', mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Tos 1',        anim: 'FistBump', mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Tos 2',        anim: 'HighFive', mood: 'netral', mouth: 'senyum_kecil' },
+  ],
+  Kohane_Azusawa: [
+    { label: 'Tepuk Tangan',           anim: 'Clap',     mood: 'netral',        mouth: 'senyum_kecil' },
+    { label: 'Mengangguk',             anim: 'Nod',      mood: 'netral',        mouth: 'senyum_kecil' },
+    { label: 'Mendengarkan Percakapan', anim: 'TiltHead', mood: 'netral',       mouth: 'senyum_kecil' },
+    { label: 'Gugup',                  anim: 'Bashful',  mood: 'malu_semangat', mouth: 'terbuka_dikit' },
+  ],
+  An_Shiraishi: [
+    { label: 'Tepuk Tangan', anim: 'Clap',     mood: 'netral',  mouth: 'senyum_kecil' },
+    { label: 'Mengangguk',   anim: 'Nod',      mood: 'netral',  mouth: 'senyum_kecil' },
+    { label: 'Berpikir',     anim: 'TiltHead', mood: 'netral',  mouth: 'senyum_kecil' },
+    { label: 'Semangat',     anim: 'Joy',      mood: 'netral',  mouth: 'senyum_kecil' },
+    { label: 'Gugup',        anim: 'Shy',      mood: 'senyum2', mouth: 'senyum_kecil' },
+  ],
+  MEIKO_VBS: [
+    { label: 'Tepuk Tangan', anim: 'Clap',     mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Mengangguk',   anim: 'Nod',      mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Berpikir',     anim: 'TiltHead', mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Berpose',      anim: 'Cheki',    mood: 'netral', mouth: 'senyum_kecil' },
+  ],
+  Akito_Shinonome: [
+    { label: 'Tepuk Tangan', anim: 'Clap',     mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Mengangguk',   anim: 'Nod',      mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Semangat',     anim: 'Joy',      mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Tos 1',        anim: 'FistBump', mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Acuh',         anim: 'Shrug',    mood: 'netral', mouth: 'senyum_kecil' },
+  ],
+  Kagamine_Len_VBS: [
+    { label: 'Tepuk Tangan', anim: 'Clap',     mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Mengangguk',   anim: 'Nod',      mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Semangat 1',   anim: 'Joy',      mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Semangat 2',   anim: 'Doya',     mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Tos',          anim: 'HighFive', mood: 'netral', mouth: 'senyum_kecil' },
+  ],
+  Hatsune_Miku_VBS: [
+    { label: 'Tepuk Tangan', anim: 'Clap',     mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Mengangguk',   anim: 'Nod',      mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Berpikir',     anim: 'TiltHead', mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Berpose',      anim: 'Cheki',    mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Gugup',        anim: 'Shy',      mood: 'netral', mouth: 'senyum_kecil' },
+  ],
+
+  // Wonderlands x Showtime
+  Hatsune_Miku_WxS: [
+    { label: 'Tepuk Tangan', anim: 'Clap', mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Mengangguk',   anim: 'Nod',  mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Kaget',        anim: 'Joy',  mood: 'kaget',  mouth: 'kaget' },
+    { label: 'Berpose 1',    anim: 'Hand', mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Berpose 2',    anim: 'Jump', mood: 'netral', mouth: 'senyum_kecil' },
+  ],
+  Nene_Kusanagi: [
+    { label: 'Tepuk Tangan', anim: 'Clap',    mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Mengangguk',   anim: 'Nod',     mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Semangat',     anim: 'Joy',     mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Gugup',        anim: 'Bashful', mood: 'marah',  mouth: 'cemberut_kecil' },
+  ],
+  Rui_Kamishiro: [
+    { label: 'Tepuk Tangan', anim: 'Clap',     mood: 'netral',       mouth: 'senyum_kecil' },
+    { label: 'Mengangguk',   anim: 'Nod',      mood: 'netral',       mouth: 'senyum_kecil' },
+    { label: 'Berpikir',     anim: 'TiltHead', mood: 'netral',       mouth: 'senyum_kecil' },
+    { label: 'Berpose 1',    anim: 'Joy',      mood: 'netral',       mouth: 'senyum_buka_kecil' },
+    { label: 'Berpose 2',    anim: 'Bow',      mood: 'senyum_tutup', mouth: 'senyum_kecil' },
+    { label: 'Semangat',     anim: 'Fun',      mood: 'netral',       mouth: 'senyum_kecil' },
+  ],
+  KAITO_WxS: [
+    { label: 'Tepuk Tangan',   anim: 'Clap',     mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Mengangguk',     anim: 'Nod',      mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Semangat',       anim: 'Joy',      mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Acungkan Jempol', anim: 'ThumbsUp', mood: 'netral', mouth: 'senyum_kecil' },
+  ],
+  Tsukasa_Tenma: [
+    { label: 'Tepuk Tangan',           anim: 'Clap',     mood: 'netral',       mouth: 'senyum_kecil' },
+    { label: 'Mengangguk',             anim: 'Nod',      mood: 'netral',       mouth: 'senyum_kecil' },
+    { label: 'Mendengarkan Percakapan', anim: 'TiltHead', mood: 'netral',      mouth: 'senyum_kecil' },
+    { label: 'Semangat',               anim: 'Joy',      mood: 'netral2',      mouth: 'senyum_kecil' },
+    { label: 'Semangat 2',             anim: 'Doya',     mood: 'marah_tutup',  mouth: 'senyum_lebar' },
+    { label: 'Berpose',                anim: 'Pose',     mood: 'senyum_tutup', mouth: 'senyum_buka_lebar' },
+    { label: 'Tos',                    anim: 'HighFive', mood: 'netral',       mouth: 'senyum_kecil' },
+  ],
+  Emu_Otori: [
+    { label: 'Tepuk Tangan', anim: 'Clap',      mood: 'netral',  mouth: 'senyum_kecil' },
+    { label: 'Mengangguk',   anim: 'Nod',       mood: 'netral',  mouth: 'senyum_kecil' },
+    { label: 'Kaget',        anim: 'Joy',       mood: 'kaget',   mouth: 'kaget' },
+    { label: 'Wonderhoy 1',  anim: 'Wandahoi1', mood: 'kaget',   mouth: 'senyum_buka_lebar' },
+    { label: 'Wonderhoy 2',  anim: 'Wandahoi2', mood: 'kaget',   mouth: 'senyum_buka_lebar' },
+    { label: 'Berpose',      anim: 'Cheki',     mood: 'netral3', mouth: 'senyum_buka_kecil' },
+  ],
+
+  // Leo/need
+  Honami_Mochizuki: [
+    { label: 'Tepuk Tangan', anim: 'Clap',     mood: 'netral',       mouth: 'senyum_kecil' },
+    { label: 'Mengangguk',   anim: 'Nod',      mood: 'netral',       mouth: 'senyum_kecil' },
+    { label: 'Berpikir',     anim: 'TiltHead', mood: 'netral',       mouth: 'senyum_kecil' },
+    { label: 'Senang',       anim: 'Happy',    mood: 'senyum_tutup', mouth: 'senyum_kecil' },
+    { label: 'Berpose',      anim: 'Cheki',    mood: 'netral',       mouth: 'senyum_kecil' },
+  ],
+  Hatsune_Miku_Leo_need: [
+    { label: 'Tepuk Tangan',   anim: 'Clap',     mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Mengangguk',     anim: 'Nod',      mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Berpikir',       anim: 'TiltHead', mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Menatap ke Atas', anim: 'Sky',     mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Berpose',        anim: 'Cheki',    mood: 'netral', mouth: 'senyum_kecil' },
+  ],
+  Megurine_Luka_Leo_need: [
+    { label: 'Tepuk Tangan', anim: 'Clap',     mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Mengangguk',   anim: 'Nod',      mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Berpikir',     anim: 'TiltHead', mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Berpose',      anim: 'Cheki',    mood: 'netral', mouth: 'senyum_kecil' },
+  ],
+  Saki_Tenma: [
+    { label: 'Tepuk Tangan',           anim: 'Clap',     mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Mengangguk',             anim: 'Nod',      mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Mendengarkan Percakapan', anim: 'TiltHead', mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Senang',                 anim: 'Fun',      mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Berpose 1',              anim: 'Cutesy',   mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Berpose 2',              anim: 'Cheki',    mood: 'netral', mouth: 'senyum_kecil' },
+  ],
+  Ichika_Hoshino: [
+    { label: 'Tepuk Tangan',   anim: 'Clap',     mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Mengangguk',     anim: 'Nod',      mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Semangat 1',     anim: 'Joy',      mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Semangat 2',     anim: 'TiltHead', mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Menatap ke Atas', anim: 'Sky',     mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Acungkan Jempol', anim: 'ThumbsUp', mood: 'netral', mouth: 'senyum_kecil' },
+  ],
+  Shiho_Hinomori: [
+    { label: 'Tepuk Tangan',     anim: 'Clap',     mood: 'netral',  mouth: 'senyum_kecil' },
+    { label: 'Mengangguk',       anim: 'Nod',      mood: 'netral',  mouth: 'senyum_kecil' },
+    { label: 'Berpikir',         anim: 'TiltHead', mood: 'netral',  mouth: 'senyum_kecil' },
+    { label: 'Melihat Sekeliling', anim: 'LookAway', mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Berpose',          anim: 'Cheki',    mood: 'netral',  mouth: 'senyum_kecil' },
+    { label: 'Gugup',            anim: 'Shy',      mood: 'senyum2', mouth: 'senyum_kecil' },
+  ],
+
+  // VIRTUAL SINGER
+  Hatsune_Miku_Original: [
+    { label: 'Tepuk Tangan', anim: 'Clap',  mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Mengangguk',   anim: 'Nod',   mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Semangat',     anim: 'Joy',   mood: 'kaget',  mouth: 'senyum_kecil' },
+    { label: 'Berpose 1',    anim: 'Dance', mood: 'netral', mouth: 'senyum_kecil' },
+    { label: 'Berpose 2',    anim: 'Cheki', mood: 'kaget',  mouth: 'senyum_kecil' },
+  ],
+};
