@@ -133,5 +133,6 @@ function animate() {
 window.addEventListener('DOMContentLoaded', () => {
   initMySekaiThree();
   ensureCatalogLoaded();
+  if (typeof initMusicPlayer === 'function') initMusicPlayer();
   animate();
 });

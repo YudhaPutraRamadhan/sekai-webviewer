@@ -1,0 +1,100 @@
+{
+  "tracks": [
+    {
+      "id": 1,
+      "title": "Tell Your World",
+      "composer": "kz",
+      "vocalType": "original_song",
+      "audio": "../output/Audio/Music/001_0001_01.mp3",
+      "jacket": "../output/Audio/Music/jacket_s_001.png"
+    },
+    {
+      "id": 2,
+      "title": "ロキ",
+      "composer": "みきとP",
+      "vocalType": "sekai",
+      "audio": "../output/Audio/Music/002_0002_02.mp3",
+      "jacket": "../output/Audio/Music/jacket_s_002.png"
+    },
+    {
+      "id": 3,
+      "title": "テオ",
+      "composer": "Omoi",
+      "vocalType": "sekai",
+      "audio": "../output/Audio/Music/003_0003_02.mp3",
+      "jacket": "../output/Audio/Music/jacket_s_003.png"
+    },
+    {
+      "id": 6,
+      "title": "ヒバナ -Reloaded-",
+      "composer": "DECO*27",
+      "vocalType": "sekai",
+      "audio": "../output/Audio/Music/006_0006_02.mp3",
+      "jacket": "../output/Audio/Music/jacket_s_006.png"
+    },
+    {
+      "id": 8,
+      "title": "タイムマシン",
+      "composer": "40mP",
+      "vocalType": "sekai",
+      "audio": "../output/Audio/Music/008_0008_02.mp3",
+      "jacket": "../output/Audio/Music/jacket_s_008.png"
+    },
+    {
+      "id": 10,
+      "title": "ハッピーシンセサイザ",
+      "composer": "EasyPop",
+      "vocalType": "sekai",
+      "audio": "../output/Audio/Music/010_0010_02.mp3",
+      "jacket": "../output/Audio/Music/jacket_s_010.png"
+    },
+    {
+      "id": 11,
+      "title": "ビバハピ",
+      "composer": "Mitchie M",
+      "vocalType": "sekai",
+      "audio": "../output/Audio/Music/011_0011_02.mp3",
+      "jacket": "../output/Audio/Music/jacket_s_011.png"
+    },
+    {
+      "id": 13,
+      "title": "Nostalogic",
+      "composer": "yuukiss",
+      "vocalType": "sekai",
+      "audio": "../output/Audio/Music/013_0013_02.mp3",
+      "jacket": "../output/Audio/Music/jacket_s_013.png"
+    },
+    {
+      "id": 15,
+      "title": "drop pop candy",
+      "composer": "ギガ",
+      "vocalType": "sekai",
+      "audio": "../output/Audio/Music/015_0015_02.mp3",
+      "jacket": "../output/Audio/Music/jacket_s_015.png"
+    },
+    {
+      "id": 18,
+      "title": "アスノヨゾラ哨戒班",
+      "composer": "Orangestar",
+      "vocalType": "sekai",
+      "audio": "../output/Audio/Music/018_0018_02.mp3",
+      "jacket": "../output/Audio/Music/jacket_s_018.png"
+    },
+    {
+      "id": 19,
+      "title": "シャルル",
+      "composer": "バルーン",
+      "vocalType": "sekai",
+      "audio": "../output/Audio/Music/019_0019_02.mp3",
+      "jacket": "../output/Audio/Music/jacket_s_019.png"
+    },
+    {
+      "id": 21,
+      "title": "脱法ロック",
+      "composer": "Neru",
+      "vocalType": "sekai",
+      "audio": "../output/Audio/Music/021_0021_02.mp3",
+      "jacket": "../output/Audio/Music/jacket_s_021.png"
+    }
+  ]
+}
