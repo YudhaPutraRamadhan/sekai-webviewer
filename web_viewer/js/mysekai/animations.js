@@ -88,30 +88,32 @@ function scrubAnimTimeline(val) {
 
 function renderCharacterPresets() {
   const section = document.getElementById('section-preset-selector');
-  const grid = document.getElementById('preset-buttons-grid');
-  if (!section || !grid) return;
+  const select = document.getElementById('select-emote-preset');
+  const badge = document.getElementById('badge-preset-count');
+  if (!section || !select) return;
 
   const list = (typeof CHARACTER_PRESETS !== 'undefined' && CHARACTER_PRESETS[activeMySekaiCode]) || [];
-  grid.innerHTML = '';
+  select.innerHTML = '<option value="">-- Pilih Preset Ekspresi --</option>';
   if (!list.length) {
     section.classList.add('hidden');
     return;
   }
 
   section.classList.remove('hidden');
+  if (badge) badge.textContent = `${list.length} Preset`;
   list.forEach((preset, idx) => {
-    const btn = document.createElement('button');
-    btn.id = `btn-preset-${idx}`;
-    btn.onclick = () => applyEmotePreset(idx);
-    btn.className = 'preset-btn px-2 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 text-[10px] font-medium transition-colors';
-    btn.textContent = preset.label;
-    grid.appendChild(btn);
+    const opt = document.createElement('option');
+    opt.value = String(idx);
+    opt.textContent = preset.label;
+    select.appendChild(opt);
   });
 }
 
 function applyEmotePreset(presetIndex) {
+  if (presetIndex === '' || presetIndex === null || presetIndex === undefined) return;
+  const idx = parseInt(presetIndex, 10);
   const list = (typeof CHARACTER_PRESETS !== 'undefined' && CHARACTER_PRESETS[activeMySekaiCode]) || [];
-  const preset = list[presetIndex];
+  const preset = list[idx];
   if (!preset) return;
   const charData = characterExpressionCatalog[activeMySekaiCode] || characterExpressionCatalog['Ena_Shinonome'];
   const availEyes = (charData && charData.eyes) || {};
@@ -127,12 +129,9 @@ function applyEmotePreset(presetIndex) {
     setMouth(preset.mouth);
   }
 
-  document.querySelectorAll('.preset-btn').forEach(btn => {
-    btn.classList.remove('ring-1', 'ring-amber-400/70', 'bg-amber-500/20', 'text-amber-200');
-  });
-  const activeBtn = document.getElementById(`btn-preset-${presetIndex}`);
-  if (activeBtn) {
-    activeBtn.classList.add('ring-1', 'ring-amber-400/70', 'bg-amber-500/20', 'text-amber-200');
+  const select = document.getElementById('select-emote-preset');
+  if (select && select.value !== String(idx)) {
+    select.value = String(idx);
   }
   syncUrlState();
 }
