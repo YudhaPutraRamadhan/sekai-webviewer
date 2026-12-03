@@ -550,7 +550,6 @@ const characterExpressionCatalog = {
           "lembut": { x: 0.50, y: 0.000 },
           "marah_tutup": { x: 0.25, y: 0.125 },
           "marah": { x: 0.25, y: 0.000 },
-          "netral2": { x: 0.00, y: 0.875 },
           "netral3": { x: 0.25, y: 0.500 },
           "netral4": { x: 0.00, y: 0.625 },
           "ngantuk": { x: 0.00, y: 0.500 },
