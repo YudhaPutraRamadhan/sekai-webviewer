@@ -86,7 +86,6 @@ JOBS = [
             ("TiltHead", seq("mov_cw_cute_tilthead002")),
             ("Joy", seq("mov_cw_cute_01joy001")),
             ("Bashful", seq("mov_u115_bashful001")),
-            ("Bashful2", seq("mov_u115_bashful002")),
             ("Sing", seq("mov_u115_sing001")),
         ],
     },

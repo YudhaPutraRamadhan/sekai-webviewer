@@ -78,6 +78,7 @@ JOBS = [
     {
         "name": "Honami Mochizuki",
         "rig_json": os.path.join(ROOT_DIR, r"scratch\rig_data\Honami_Mochizuki_rig.json"),
+        "skirt_thetas_json": os.path.join(ROOT_DIR, r"scratch\honami_skirt_thetas.json"),
         "clips": [
             ("Idle", seq("mov_cw_adult_idle001")),
             ("Clap", seq("mov_cw_adult_clap001")),
@@ -156,10 +157,26 @@ for job in JOBS:
                 print(f"FATAL: Missing clip {cname} for {job['name']}")
                 sys.exit(1)
 
+only_filter = None
+if "--" in sys.argv:
+    extra_args = sys.argv[sys.argv.index("--") + 1:]
+    if "--only" in extra_args:
+        only_filter = extra_args[extra_args.index("--only") + 1].lower()
+
 for job in JOBS:
+    if only_filter and only_filter not in job["name"].lower():
+        continue
     print(f"\n=== Processing {job['name']} ===")
     with open(job["rig_json"], "r", encoding="utf-8") as f:
         rig = json.load(f)
+
+    skirt_override = None
+    skirt_chain_map = {}
+    if "skirt_thetas_json" in job and os.path.exists(job["skirt_thetas_json"]):
+        with open(job["skirt_thetas_json"], "r", encoding="utf-8") as f:
+            skirt_override = json.load(f)
+        for ci, ch in enumerate(skirt_override["chains"]):
+            skirt_chain_map[ch["root_bone"]] = (ci, mathutils.Vector(ch["axis_hips"]))
 
     backup_glb = rig["backup_glb"]
     target_glb = rig["target_glb"]
@@ -393,6 +410,20 @@ for job in JOBS:
                 if bn not in f_bones or bn not in u_rest_rot:
                     M_pure = M_p_pure @ (rest_mats_inv[p_n] @ L_b)
                     M_target = M_p @ (rest_mats_inv[p_n] @ L_b)
+                    if skirt_override is not None and bn in skirt_chain_map and glb_anim_name in skirt_override["animations"]:
+                        ci, axis_vec = skirt_chain_map[bn]
+                        th = skirt_override["animations"][glb_anim_name][f_idx][ci]
+                        if abs(th) > 1e-6:
+                            M_hips = world_anim_mats["Hips"] @ rest_mats_inv["Hips"]
+                            R_hips_extra = mathutils.Matrix.Rotation(th, 3, axis_vec)
+                            M_in_hips = M_hips.inverted() @ M_target
+                            M_rot_hips = mathutils.Matrix.Translation(M_in_hips.to_translation()) @ (R_hips_extra @ M_in_hips.to_3x3()).to_4x4()
+                            M_target = M_hips @ M_rot_hips
+                        world_pure_mats[bn] = M_pure
+                        world_anim_mats[bn] = M_target
+                        basis = (rest_mats_inv[bn] @ L_p) @ (M_p.inverted() @ M_target)
+                        bases_this_frame[bn] = basis
+                        continue
                     world_pure_mats[bn] = M_pure
                     world_anim_mats[bn] = M_target
                     continue
