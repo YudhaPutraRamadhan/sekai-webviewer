@@ -130,6 +130,7 @@ function loadMySekaiModel(filePath, displayName) {
       currentAnimNameMySekai = currentActionMySekai.getClip().name;
       currentActionMySekai.play();
       currentActionMySekai.paused = isAnimPaused || !isBreathing;
+      mixerMySekai.update(0);
       clockMySekai.start();
       console.log('[MySEKAI] Loaded', gltf.animations.length, 'skeletal animations. Playing default:', currentAnimNameMySekai);
     } else {

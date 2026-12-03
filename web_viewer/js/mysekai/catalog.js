@@ -51,6 +51,13 @@ function renderMySekaiUnits() {
   });
 }
 
+function resetMySekaiControlsToDefault() {
+  isAnimPaused = true;
+  currentMood = 'netral';
+  currentMouth = 'diam';
+  pendingUrlAnim = null;
+}
+
 function filterMySekaiList() {
   if (!mysekaiCatalog) return;
   const query = (document.getElementById('mysekai-search-input')?.value || '').toLowerCase().trim();
@@ -97,6 +104,7 @@ function filterMySekaiList() {
     }`;
     btn.onclick = () => {
       activeMySekaiCode = char.code;
+      resetMySekaiControlsToDefault();
       loadMySekaiModel(char.file, char.name);
       filterMySekaiList();
     };
@@ -126,6 +134,7 @@ function openMySekaiUnit(unitKey) {
     const list = mysekaiCatalog[unitKey];
     if (list && list.length > 0) {
       activeMySekaiCode = list[0].code;
+      resetMySekaiControlsToDefault();
       loadMySekaiModel(list[0].file, list[0].name);
     }
   });
