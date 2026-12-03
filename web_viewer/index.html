@@ -552,6 +552,31 @@
           <div id="cards-unit-tabs" class="flex flex-wrap gap-2 pt-2 border-t border-slate-800">
             <!-- Dynamically populated -->
           </div>
+
+          <!-- Rarity & Attribute Filters -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800/60">
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="cards-rarity-filter" onchange="setCardRarityFilter(this.value)"
+                      class="px-3 py-1.5 rounded-xl bg-slate-900/80 border border-slate-700 text-xs text-slate-200 focus:outline-none focus:border-indigo-500 cursor-pointer">
+                <option value="all">Semua Rarity</option>
+                <option value="rarity_4">4★</option>
+                <option value="rarity_birthday">Birthday</option>
+                <option value="rarity_3">3★</option>
+                <option value="rarity_2">2★</option>
+                <option value="rarity_1">1★</option>
+              </select>
+              <select id="cards-attr-filter" onchange="setCardAttrFilter(this.value)"
+                      class="px-3 py-1.5 rounded-xl bg-slate-900/80 border border-slate-700 text-xs text-slate-200 focus:outline-none focus:border-indigo-500 cursor-pointer">
+                <option value="all">Semua Attribute</option>
+                <option value="cute">Cute</option>
+                <option value="cool">Cool</option>
+                <option value="pure">Pure</option>
+                <option value="happy">Happy</option>
+                <option value="mysterious">Mysterious</option>
+              </select>
+            </div>
+            <span id="cards-filtered-count" class="text-[11px] font-mono text-slate-400">0 kartu</span>
+          </div>
         </div>
 
         <!-- Character Filter Pills -->
@@ -606,11 +631,17 @@
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
       <img id="lightbox-img" src="" class="max-w-full max-h-[82vh] rounded-2xl object-contain shadow-2xl border border-slate-800">
-      <div class="mt-4 flex items-center justify-between w-full px-2">
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-3 w-full px-2">
         <span id="lightbox-title" class="text-sm font-semibold text-slate-200 truncate max-w-lg"></span>
-        <a id="lightbox-download" href="" download class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white flex items-center gap-2 shadow-lg shadow-indigo-600/30">
-          <i data-lucide="download" class="w-4 h-4"></i> Download Full Resolution
-        </a>
+        <div class="flex items-center gap-2">
+          <div id="lightbox-training-toggle" class="hidden items-center gap-1 bg-slate-900/90 border border-slate-700 rounded-xl p-1">
+            <button onclick="switchLightboxTraining('normal')" id="btn-lb-normal" class="px-2.5 py-1 rounded-lg text-xs font-bold transition-colors">Normal</button>
+            <button onclick="switchLightboxTraining('trained')" id="btn-lb-trained" class="px-2.5 py-1 rounded-lg text-xs font-bold transition-colors">Trained</button>
+          </div>
+          <a id="lightbox-download" href="" download class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white flex items-center gap-2 shadow-lg shadow-indigo-600/30">
+            <i data-lucide="download" class="w-4 h-4"></i> Download Full Resolution
+          </a>
+        </div>
       </div>
     </div>
   </div>
@@ -627,7 +658,7 @@
   <script src="js/mysekai/catalog.js?v=3"></script>
   <script src="js/three/viewer3d.js?v=4"></script>
   <script src="js/navigation.js?v=2"></script>
-  <script src="js/galleries/cardsAndStamps.js?v=2"></script>
+  <script src="js/galleries/cardsAndStamps.js?v=4"></script>
   <script src="js/app.js?v=2"></script>
 </body>
 </html>
