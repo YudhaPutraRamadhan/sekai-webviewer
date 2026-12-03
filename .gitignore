@@ -25,6 +25,7 @@ music_vocals_metadata.json
 
 # Sampled Game Mesh/Rig/Motion Data
 scratch/rig_data/
+scratch/tools/
 scratch/*.json
 scratch/unity_export_job.txt
 
