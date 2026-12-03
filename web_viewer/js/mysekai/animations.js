@@ -58,6 +58,15 @@ function updateTimelineUI() {
   }
 }
 
+function resumeMySekaiPlayback() {
+  if (!isAnimPaused) return;
+  isAnimPaused = false;
+  if (currentActionMySekai) {
+    currentActionMySekai.paused = !isBreathing;
+  }
+  updateTimelineUI();
+}
+
 function toggleAnimPause() {
   isAnimPaused = !isAnimPaused;
   if (currentActionMySekai) {
@@ -153,6 +162,7 @@ function playMySekaiAnim(name) {
     console.warn('[MySEKAI] Animation not available:', name);
     return;
   }
+  resumeMySekaiPlayback();
   const nextAction = availableAnimationsMySekai[name];
   if (nextAction === currentActionMySekai) return;
 

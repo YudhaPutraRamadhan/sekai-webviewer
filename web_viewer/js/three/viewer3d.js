@@ -191,8 +191,8 @@ function loadMySekaiModel(filePath, displayName) {
     document.getElementById('poly-badge-mysekai').innerText = `${totalVerts.toLocaleString()} verts`;
     applyWarmthMySekai();
     updateAvailableExpressions();
-    setMood(currentMood);
-    setMouth(currentMouth);
+    setMood(currentMood, false);
+    setMouth(currentMouth, false);
   });
 }
 

@@ -138,7 +138,7 @@ function toggleLookAt(enabled) {
   }
 }
 
-function setMood(mood) {
+function setMood(mood, autoResume = true) {
   if (mood === 'normal') mood = 'netral';
   if (mood === 'smile') mood = 'senyum_tutup';
   if (mood === 'sleepy') mood = 'tidur';
@@ -166,10 +166,13 @@ function setMood(mood) {
     eyeMaterial.map.offset.y = off.y;
     eyeMaterial.map.offset.x = off.x;
   }
+  if (autoResume && typeof resumeMySekaiPlayback === 'function') {
+    resumeMySekaiPlayback();
+  }
   syncUrlState();
 }
 
-function setMouth(mouth) {
+function setMouth(mouth, autoResume = true) {
   if (mouth === 'neutral') mouth = 'diam';
   if (mouth === 'open' || mouth === 'speak') mouth = 'terbuka_dikit';
   if (mouth === 'smile') mouth = 'senyum_kecil';
@@ -192,6 +195,9 @@ function setMouth(mouth) {
     const off = getMouthOffsets(mouth);
     mouthMaterial.map.offset.y = off.y;
     mouthMaterial.map.offset.x = off.x;
+  }
+  if (autoResume && typeof resumeMySekaiPlayback === 'function') {
+    resumeMySekaiPlayback();
   }
   syncUrlState();
 }
