@@ -46,7 +46,9 @@ Source code repository for **Project SEKAI: COLORFUL STAGE!** (`com.sega.pjsekai
 Place your own locally extracted `.glb` models in `web_viewer/models/` and start a static server from the repository root:
 
 ```bash
-python -m http.server 8080
+python scripts/serve_viewer.py
 ```
+
+*(Uses `Accept-Ranges` / `206 Partial Content` so audio seeking/rewinding works properly in the Music Player.)*
 
 Then open `http://localhost:8080/web_viewer/index.html` in your browser.
