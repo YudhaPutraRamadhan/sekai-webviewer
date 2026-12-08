@@ -21,6 +21,89 @@ let activeLive2DChar = 'All';
 let live2dLeftPanelOpen = true;
 let activeLive2DMood = 'Normal';
 let live2dLoopMotion = false;
+const live2dJsonCache = new Map();
+let live2dFacialState = { current: {}, prev: {}, target: {}, blendStart: 0, blendDur: 200 };
+let live2dBlinkState = { nextBlinkAt: 0, blinkStartAt: 0, isBlinking: false };
+
+function extractFacialTargetParams(motionJson) {
+  const params = {
+    ParamEyeballX: 0,
+    ParamEyeballY: 0,
+    ParamMouthOpenY: 0,
+  };
+  const curves = motionJson?.Curves || [];
+  curves.forEach(c => {
+    if (c.Target === 'Parameter' && c.Id && Array.isArray(c.Segments) && c.Segments.length >= 2) {
+      params[c.Id] = Number(c.Segments[c.Segments.length - 1]) || 0;
+    }
+  });
+  return params;
+}
+
+function attachLive2DFacialAndBlinkController(model) {
+  const im = model?.internalModel;
+  if (!im) return;
+  // Disable SDK eyeBlink so it never forces closed-eye facials open to 1.0
+  im.eyeBlink = undefined;
+
+  im.on('beforeModelUpdate', () => {
+    const core = im.coreModel;
+    if (!core || typeof core.setParameterValueById !== 'function') return;
+
+    const now = performance.now();
+    // 1. Multiplicative Auto-Blink factor (1.0 = open, 0.0 = blink closed)
+    let blinkFactor = 1.0;
+    if (live2dAutoBlink && !live2dIsPaused) {
+      if (live2dBlinkState.nextBlinkAt === 0) {
+        live2dBlinkState.nextBlinkAt = now + 3800;
+      }
+      if (!live2dBlinkState.isBlinking && now >= live2dBlinkState.nextBlinkAt) {
+        live2dBlinkState.isBlinking = true;
+        live2dBlinkState.blinkStartAt = now;
+      }
+      if (live2dBlinkState.isBlinking) {
+        const el = now - live2dBlinkState.blinkStartAt;
+        if (el < 55) {
+          blinkFactor = 1.0 - (el / 55);
+        } else if (el < 85) {
+          blinkFactor = 0.0;
+        } else if (el < 145) {
+          blinkFactor = (el - 85) / 60;
+        } else {
+          blinkFactor = 1.0;
+          live2dBlinkState.isBlinking = false;
+          live2dBlinkState.nextBlinkAt = now + 3800 + Math.random() * 1200;
+        }
+      }
+    } else {
+      live2dBlinkState.isBlinking = false;
+    }
+
+    // 2. Persistent Facial Parameter Layer with smooth crossfade
+    const targetKeys = Object.keys(live2dFacialState.target);
+    if (targetKeys.length === 0) return;
+
+    const alpha = Math.min(1, (now - live2dFacialState.blendStart) / live2dFacialState.blendDur);
+    const fx = live2dLookAtCursor && im.focusController ? (im.focusController.x || 0) : 0;
+    const fy = live2dLookAtCursor && im.focusController ? (im.focusController.y || 0) : 0;
+
+    targetKeys.forEach(pid => {
+      const tVal = live2dFacialState.target[pid];
+      const pVal = pid in live2dFacialState.prev ? live2dFacialState.prev[pid] : tVal;
+      let val = pVal + (tVal - pVal) * alpha;
+      live2dFacialState.current[pid] = val;
+
+      if (pid === 'ParamEyeLOpen' || pid === 'ParamEyeROpen') {
+        val = val * blinkFactor;
+      } else if (pid === 'ParamEyeballX') {
+        val = Math.max(-1, Math.min(1, val + fx));
+      } else if (pid === 'ParamEyeballY') {
+        val = Math.max(-1, Math.min(1, val + fy));
+      }
+      core.setParameterValueById(pid, val);
+    });
+  });
+}
 
 const LIVE2D_UNIT_LABELS = {
   All: 'All',
@@ -158,6 +241,12 @@ async function initLive2DViewer() {
       if (live2dModel && live2dLookAtCursor && currentSection === 'live2d') {
         const rect = canvas.getBoundingClientRect();
         if (rect.width > 0 && rect.height > 0) {
+          const inside = e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom;
+          const fc = live2dModel.internalModel?.focusController;
+          if (!inside) {
+            if (fc && typeof fc.focus === 'function') fc.focus(0, 0);
+            return;
+          }
           const px = e.clientX - rect.left;
           const py = e.clientY - rect.top;
           const bounds = live2dModel.getLocalBounds();
@@ -165,7 +254,6 @@ async function initLive2DViewer() {
           const faceY = live2dModel.y - (bounds.height * 0.28 * live2dModel.scale.y);
           const nx = Math.max(-1, Math.min(1, (px - faceX) / (rect.width * 0.32)));
           const ny = Math.max(-1, Math.min(1, -(py - faceY) / (rect.height * 0.32)));
-          const fc = live2dModel.internalModel?.focusController;
           if (fc && typeof fc.focus === 'function') {
             fc.focus(nx, ny);
           }
@@ -301,6 +389,8 @@ async function loadLive2DModel(modelId) {
   activeLive2DEntry = entry;
   activeMotionName = '';
   activeFacialName = '';
+  live2dFacialState = { current: {}, prev: {}, target: {}, blendStart: 0, blendDur: 200 };
+  live2dBlinkState = { nextBlinkAt: 0, blinkStartAt: 0, isBlinking: false };
   renderLive2DPanel();
 
   try {
@@ -316,6 +406,7 @@ async function loadLive2DModel(modelId) {
     });
 
     live2dModel = model;
+    attachLive2DFacialAndBlinkController(model);
     live2dApp.stage.addChild(model);
     fitLive2DModel(true);
     applyLive2DSceneSettings();
@@ -341,27 +432,29 @@ async function playLive2DMotionFile(kind, name, relFile) {
   const url = `${baseDir}/${relFile}`;
 
   try {
-    const res = await fetch(url);
-    if (!res.ok) return;
-    const motionJson = await res.json();
-    const internal = live2dModel.internalModel;
-    const mm = internal.motionManager;
-    const motion = mm.createMotion(motionJson, kind, name);
-    if (typeof motion.setLoop === 'function') {
-      motion.setLoop(kind === 'motion' ? live2dLoopMotion : false);
+    let motionJson = live2dJsonCache.get(url);
+    if (!motionJson) {
+      const res = await fetch(url);
+      if (!res.ok) return;
+      motionJson = await res.json();
+      live2dJsonCache.set(url, motionJson);
     }
 
     if (kind === 'facial') {
       activeFacialName = name;
-      // Play facial on separate priority / motion queue or expression slot
-      if (internal.coreModel && motionJson.Curves) {
-        motion.setFadeInTime(0.25);
-        motion.setFadeOutTime(0.25);
-      }
-      mm.queueManager.startMotion(motion, false, performance.now());
+      live2dFacialState.prev = { ...live2dFacialState.current };
+      live2dFacialState.target = extractFacialTargetParams(motionJson);
+      live2dFacialState.blendStart = performance.now();
     } else {
+      const internal = live2dModel.internalModel;
+      const mm = internal.motionManager;
+      const motion = mm.createMotion(motionJson, kind, name);
       activeMotionName = name;
-      mm.startMotionByPriority ? mm.startMotionByPriority(motion, 3) : mm.queueManager.startMotion(motion, false, performance.now());
+      if (mm.queueManager && typeof mm.queueManager.startMotionPriority === 'function') {
+        mm.queueManager.startMotionPriority(motion, false, 3);
+      } else {
+        mm.queueManager.startMotion(motion, false, performance.now() / 1000);
+      }
     }
     if (live2dIsPaused) toggleLive2DPlayPause();
     renderLive2DPanel();
@@ -392,18 +485,9 @@ function applyLive2DSceneSettings() {
   if (wrap) wrap.style.backgroundColor = live2dBgColor;
   if (!live2dModel || !live2dModel.internalModel) return;
   const im = live2dModel.internalModel;
-  if (!im._origEyeBlink && im.eyeBlink) {
-    im._origEyeBlink = im.eyeBlink;
-  }
-  if (live2dAutoBlink) {
-    im.eyeBlink = im._origEyeBlink;
-    if (im.eyeBlink) im.eyeBlink._blinkingInterval = 4.0;
-  } else {
-    im.eyeBlink = undefined;
-    if (im.coreModel && typeof im.coreModel.setParameterValueById === 'function') {
-      im.coreModel.setParameterValueById('ParamEyeLOpen', 1);
-      im.coreModel.setParameterValueById('ParamEyeROpen', 1);
-    }
+  im.eyeBlink = undefined;
+  if (!live2dAutoBlink) {
+    live2dBlinkState.isBlinking = false;
   }
   if (!live2dLookAtCursor && im.focusController) {
     im.focusController.focus(0, 0, true);
