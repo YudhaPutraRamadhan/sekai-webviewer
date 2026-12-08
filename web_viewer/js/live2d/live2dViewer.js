@@ -222,8 +222,29 @@ function setLive2DZoom(val) {
   if (lbl) lbl.textContent = `${Math.round(live2dZoom * 100)}%`;
 }
 
+async function applyDefaultLive2DMotionAndFacial() {
+  if (!live2dModel || !activeLive2DEntry) return;
+  const motions = activeLive2DEntry.motions || [];
+  const facials = activeLive2DEntry.facials || [];
+  const defMotion = motions.find(m => m.name === 'w-normal01-tilthead')
+    || motions.find(m => m.name.includes('normal01-tilthead'))
+    || motions.find(m => m.name.includes('normal01-pose'))
+    || motions[0];
+  const defFacial = facials.find(f => f.name === 'face_normal_01')
+    || facials.find(f => f.name.includes('normal_01'))
+    || facials[0];
+
+  if (defMotion) {
+    await playLive2DMotionFile('motion', defMotion.name, defMotion.file);
+  }
+  if (defFacial) {
+    await playLive2DMotionFile('facial', defFacial.name, defFacial.file);
+  }
+}
+
 function resetLive2DView() {
   fitLive2DModel(true);
+  applyDefaultLive2DMotionAndFacial();
 }
 
 function toggleLive2DPlayPause() {
@@ -272,6 +293,7 @@ async function loadLive2DModel(modelId) {
     live2dApp.stage.addChild(model);
     fitLive2DModel(true);
     applyLive2DSceneSettings();
+    await applyDefaultLive2DMotionAndFacial();
 
     if (badgeEl) {
       badgeEl.classList.remove('hidden');
