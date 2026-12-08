@@ -3,6 +3,7 @@ import hashlib
 import json
 import os
 import subprocess
+from concurrent.futures import ThreadPoolExecutor
 import UnityPy
 
 ADB = r"C:\Program Files\BlueStacks_nxt\HD-Adb.exe"
@@ -56,10 +57,24 @@ def extract_jacket_from_bundle(bundle_path: str, out_png: str) -> bool:
     return False
 
 
+def decode_audio_worker(tmp_aud_b: str, tmp_acb: str, tmp_wav: str, mp3_path: str):
+    try:
+        if extract_acb_from_bundle(tmp_aud_b, tmp_acb):
+            subprocess.run([VGMSTREAM, "-o", tmp_wav, tmp_acb], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            subprocess.run(["ffmpeg", "-y", "-i", tmp_wav, "-b:a", "192k", mp3_path], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except Exception as e:
+        print(f"WARN decode failed {mp3_path}: {e}", flush=True)
+    finally:
+        for tmp in (tmp_aud_b, tmp_acb, tmp_wav):
+            if os.path.exists(tmp):
+                os.remove(tmp)
+
+
 def main():
-    parser = argparse.ArgumentParser(description="Extract main-version Project SEKAI music previews and jackets.")
-    parser.add_argument("--limit", type=int, default=12, help="Max number of songs to extract.")
-    parser.add_argument("--mode", choices=["short", "long"], default="short", help="Audio bundle length (short or long).")
+    parser = argparse.ArgumentParser(description="Extract main-version Project SEKAI music and jackets.")
+    parser.add_argument("--limit", type=int, default=0, help="Max number of songs to extract (0 = all).")
+    parser.add_argument("--mode", choices=["short", "long"], default="long", help="Audio bundle length (short or long).")
+    parser.add_argument("--workers", type=int, default=4, help="Parallel audio decode workers.")
     args = parser.parse_args()
 
     os.makedirs(OUT_DIR, exist_ok=True)
@@ -77,61 +92,79 @@ def main():
         if vt in ("sekai", "original_song"):
             by_music.setdefault(v["musicId"], {})[vt] = v
 
-    catalog_tracks = []
+    targets = []
     for mid in sorted(by_music):
-        if len(catalog_tracks) >= args.limit:
-            break
         m = musics.get(mid)
         if not m:
             continue
         v = by_music[mid].get("sekai") or by_music[mid].get("original_song")
         ab = v["assetbundleName"]
         jb = m["assetbundleName"]
-
         h_aud = hashlib.md5(f"music/{args.mode}/{ab}".encode()).hexdigest()
         h_jac = hashlib.md5(f"music/jacket/{jb}".encode()).hexdigest()
-        if h_aud not in fmap or h_jac not in fmap:
-            continue
+        if h_aud in fmap and h_jac in fmap:
+            targets.append((mid, m, v, ab, jb, h_aud, h_jac))
+        if args.limit > 0 and len(targets) >= args.limit:
+            break
 
-        mp3_name = f"{mid:03d}_{ab}.mp3"
-        png_name = f"{jb}.png"
-        mp3_path = os.path.join(OUT_DIR, mp3_name)
-        png_path = os.path.join(OUT_DIR, png_name)
+    print(f"Total target songs ({args.mode}): {len(targets)}", flush=True)
+    futures = []
+    entries = []
 
-        tmp_aud_b = os.path.join("scratch", f"temp_aud_{ab}.bundle")
-        tmp_jac_b = os.path.join("scratch", f"temp_jac_{jb}.bundle")
-        tmp_acb = os.path.join("scratch", f"temp_{ab}.acb")
-        tmp_wav = os.path.join("scratch", f"temp_{ab}.wav")
+    with ThreadPoolExecutor(max_workers=args.workers) as pool:
+        for idx, (mid, m, v, ab, jb, h_aud, h_jac) in enumerate(targets, 1):
+            mp3_name = f"{mid:03d}_{ab}_{args.mode}.mp3"
+            png_name = f"{jb}.png"
+            mp3_path = os.path.join(OUT_DIR, mp3_name)
+            png_path = os.path.join(OUT_DIR, png_name)
 
-        try:
-            if not os.path.exists(mp3_path):
-                subprocess.run([ADB, "pull", fmap[h_aud], tmp_aud_b], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-                if extract_acb_from_bundle(tmp_aud_b, tmp_acb):
-                    subprocess.run([VGMSTREAM, "-o", tmp_wav, tmp_acb], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-                    subprocess.run(["ffmpeg", "-y", "-i", tmp_wav, "-b:a", "192k", mp3_path], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            tmp_aud_b = os.path.join("scratch", f"temp_aud_{ab}.bundle")
+            tmp_jac_b = os.path.join("scratch", f"temp_jac_{jb}.bundle")
+            tmp_acb = os.path.join("scratch", f"temp_{ab}.acb")
+            tmp_wav = os.path.join("scratch", f"temp_{ab}.wav")
 
             if not os.path.exists(png_path):
-                subprocess.run([ADB, "pull", fmap[h_jac], tmp_jac_b], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-                extract_jacket_from_bundle(tmp_jac_b, png_path)
+                try:
+                    subprocess.run([ADB, "pull", fmap[h_jac], tmp_jac_b], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                    extract_jacket_from_bundle(tmp_jac_b, png_path)
+                except Exception as e:
+                    print(f"WARN jacket failed {jb}: {e}", flush=True)
+                finally:
+                    if os.path.exists(tmp_jac_b):
+                        os.remove(tmp_jac_b)
 
-            if os.path.exists(mp3_path):
-                catalog_tracks.append({
-                    "id": mid,
-                    "title": m.get("title", f"Track {mid}"),
-                    "composer": m.get("composer", ""),
-                    "vocalType": v.get("musicVocalType", ""),
-                    "audio": f"../output/Audio/Music/{mp3_name}",
-                    "jacket": f"../output/Audio/Music/{png_name}" if os.path.exists(png_path) else "",
-                })
-                print(f"OK [{len(catalog_tracks):2d}/{args.limit}] {mid:03d} - {m.get('title')} ({v.get('musicVocalType')})")
-        finally:
-            for tmp in (tmp_aud_b, tmp_jac_b, tmp_acb, tmp_wav):
-                if os.path.exists(tmp):
-                    os.remove(tmp)
+            if not os.path.exists(mp3_path):
+                try:
+                    subprocess.run([ADB, "pull", fmap[h_aud], tmp_aud_b], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                    fut = pool.submit(decode_audio_worker, tmp_aud_b, tmp_acb, tmp_wav, mp3_path)
+                    futures.append(fut)
+                except Exception as e:
+                    print(f"WARN pull failed {ab}: {e}", flush=True)
+                    if os.path.exists(tmp_aud_b):
+                        os.remove(tmp_aud_b)
+
+            entries.append((mid, m, v, mp3_name, png_name, mp3_path, png_path))
+            if idx % 25 == 0 or idx == len(targets):
+                print(f"Queued/pulled {idx}/{len(targets)}...", flush=True)
+
+        for fut in futures:
+            fut.result()
+
+    catalog_tracks = []
+    for mid, m, v, mp3_name, png_name, mp3_path, png_path in entries:
+        if os.path.exists(mp3_path):
+            catalog_tracks.append({
+                "id": mid,
+                "title": m.get("title", f"Track {mid}"),
+                "composer": m.get("composer", ""),
+                "vocalType": v.get("musicVocalType", ""),
+                "audio": f"../output/Audio/Music/{mp3_name}",
+                "jacket": f"../output/Audio/Music/{png_name}" if os.path.exists(png_path) else "",
+            })
 
     with open(CATALOG_PATH, "w", encoding="utf-8") as f:
         json.dump({"tracks": catalog_tracks}, f, ensure_ascii=False, indent=2)
-    print(f"Saved {len(catalog_tracks)} tracks to {CATALOG_PATH}")
+    print(f"Saved {len(catalog_tracks)} tracks to {CATALOG_PATH}", flush=True)
 
 
 if __name__ == "__main__":
