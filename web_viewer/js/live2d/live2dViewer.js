@@ -232,24 +232,40 @@ function setLive2DZoom(val) {
   if (lbl) lbl.textContent = `${Math.round(live2dZoom * 100)}%`;
 }
 
-async function applyDefaultLive2DMotionAndFacial() {
-  if (!live2dModel || !activeLive2DEntry) return;
-  const motions = activeLive2DEntry.motions || [];
-  const facials = activeLive2DEntry.facials || [];
-  const defMotion = motions.find(m => m.name === 'w-normal01-tilthead')
-    || motions.find(m => m.name.includes('normal01-tilthead'))
+function getDefaultLive2DMotion(entry) {
+  const motions = entry?.motions || [];
+  return motions.find(m => m.name === 'w-normal01-nod')
+    || motions.find(m => m.name.includes('normal01-nod'))
     || motions.find(m => m.name.includes('normal01-pose'))
-    || motions[0];
-  const defFacial = facials.find(f => f.name === 'face_normal_01')
-    || facials.find(f => f.name.includes('normal_01'))
-    || facials[0];
+    || motions[0] || null;
+}
 
+function getDefaultLive2DFacial(entry) {
+  const facials = entry?.facials || [];
+  return facials.find(f => f.name === 'face_normal_01')
+    || facials.find(f => f.name.includes('normal_01'))
+    || facials[0] || null;
+}
+
+async function resetLive2DMotion() {
+  if (!live2dModel || !activeLive2DEntry) return;
+  const defMotion = getDefaultLive2DMotion(activeLive2DEntry);
   if (defMotion) {
     await playLive2DMotionFile('motion', defMotion.name, defMotion.file);
   }
+}
+
+async function resetLive2DFacial() {
+  if (!live2dModel || !activeLive2DEntry) return;
+  const defFacial = getDefaultLive2DFacial(activeLive2DEntry);
   if (defFacial) {
     await playLive2DMotionFile('facial', defFacial.name, defFacial.file);
   }
+}
+
+async function applyDefaultLive2DMotionAndFacial() {
+  await resetLive2DMotion();
+  await resetLive2DFacial();
 }
 
 function resetLive2DView() {
@@ -532,9 +548,10 @@ function renderLive2DPanel() {
 
     if (isFacial) {
       const stopBtn = document.createElement('button');
-      stopBtn.className = 'w-full mb-3 py-1.5 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300 border border-slate-700';
-      stopBtn.textContent = 'Reset Facial';
-      stopBtn.onclick = stopLive2DMotions;
+      stopBtn.id = 'btn-live2d-reset-facial';
+      stopBtn.className = 'w-full mb-3 py-1.5 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300 border border-slate-700 flex items-center justify-center gap-1.5';
+      stopBtn.textContent = 'Reset Facial (normal_01)';
+      stopBtn.onclick = resetLive2DFacial;
       body.appendChild(stopBtn);
 
       const grid = document.createElement('div');
@@ -561,7 +578,7 @@ function renderLive2DPanel() {
             <input type="checkbox" ${live2dLoopMotion ? 'checked' : ''} onchange="live2dLoopMotion=this.checked" class="w-4 h-4 rounded bg-slate-800 border-slate-700 text-sky-500">
             <span>Loop Motion</span>
           </label>
-          <button onclick="stopLive2DMotions()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-300 border border-slate-700">Stop</button>
+          <button id="btn-live2d-reset-motion" onclick="resetLive2DMotion()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-300 border border-slate-700">Reset Motion</button>
         </div>
       `;
 
