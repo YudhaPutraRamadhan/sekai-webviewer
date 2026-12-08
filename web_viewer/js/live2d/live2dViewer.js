@@ -88,11 +88,116 @@ function getEntryFacials(entry) {
   return list;
 }
 
+function discoverModelHandParams(core) {
+  const handL = [];
+  const handR = [];
+  const ids = core?._model?.parameters?.ids || core?._parameterIds;
+  if (Array.isArray(ids) && ids.length > 0) {
+    ids.forEach(id => {
+      if (/^ParamHandL[A-Z0-9]+$/.test(id)) handL.push(id);
+      else if (/^ParamHandR[A-Z0-9]+$/.test(id)) handR.push(id);
+    });
+  }
+  if (handL.length === 0 && handR.length === 0) {
+    'ABCDEFGHIJKLMNOPQRST'.split('').forEach(ch => {
+      const idL = `ParamHandL${ch}`;
+      const idR = `ParamHandR${ch}`;
+      if (!core || typeof core.getParameterIndex !== 'function' || core.getParameterIndex(idL) >= 0) handL.push(idL);
+      if (!core || typeof core.getParameterIndex !== 'function' || core.getParameterIndex(idR) >= 0) handR.push(idR);
+    });
+  }
+  return { handL, handR };
+}
+
+function enforceExclusiveHandPose(core, handGroups) {
+  if (!core || typeof core.getParameterValueById !== 'function') return;
+  const { handL, handR } = handGroups;
+
+  const activeL = handL
+    .map(id => ({ id, suffix: id.slice('ParamHandL'.length), val: core.getParameterValueById(id) || 0 }))
+    .filter(x => x.val > 0.01);
+  const activeR = handR
+    .map(id => ({ id, suffix: id.slice('ParamHandR'.length), val: core.getParameterValueById(id) || 0 }))
+    .filter(x => x.val > 0.01);
+
+  const pickWinner = (activeList, oppositeList) => {
+    if (activeList.length <= 1) return;
+    const oppSingleSuffix = oppositeList.length === 1 ? oppositeList[0].suffix : null;
+    let best = activeList[0];
+    for (let i = 1; i < activeList.length; i++) {
+      const cur = activeList[i];
+      if (cur.val > best.val + 1e-4) {
+        best = cur;
+      } else if (Math.abs(cur.val - best.val) <= 1e-4 && oppSingleSuffix) {
+        if (cur.suffix === oppSingleSuffix && best.suffix !== oppSingleSuffix) {
+          best = cur;
+        }
+      }
+    }
+    activeList.forEach(item => {
+      core.setParameterValueById(item.id, item.id === best.id ? 1.0 : 0.0);
+    });
+  };
+
+  pickWinner(activeL, activeR);
+  pickWinner(activeR, activeL);
+}
+
+function normalizeMotionHandCurves(motionJson, handGroups, forceZeroFade = false) {
+  if (!motionJson || !Array.isArray(motionJson.Curves)) return motionJson;
+  const dur = motionJson?.Meta?.Duration || 1.0;
+  const presentIds = new Set(motionJson.Curves.map(c => c.Id));
+  const hasAnyL = handGroups.handL.some(id => presentIds.has(id));
+  const hasAnyR = handGroups.handR.some(id => presentIds.has(id));
+
+  const newCurves = motionJson.Curves.map(c => {
+    const isHand = /^ParamHand[LR][A-Z0-9]+$/.test(c.Id || '');
+    if (forceZeroFade || isHand) {
+      return { ...c, FadeInTime: 0, FadeOutTime: isHand ? 0 : c.FadeOutTime };
+    }
+    return c;
+  });
+
+  // Reset omitted hand variant parameters to 0 so stale hands from prior motions never persist
+  if (hasAnyL) {
+    handGroups.handL.forEach(id => {
+      if (!presentIds.has(id)) {
+        newCurves.push({ Target: 'Parameter', Id: id, FadeInTime: 0, FadeOutTime: 0, Segments: [0, 0, 0, dur, 0] });
+      }
+    });
+  }
+  if (hasAnyR) {
+    handGroups.handR.forEach(id => {
+      if (!presentIds.has(id)) {
+        newCurves.push({ Target: 'Parameter', Id: id, FadeInTime: 0, FadeOutTime: 0, Segments: [0, 0, 0, dur, 0] });
+      }
+    });
+  }
+
+  const totalSegmentCount = newCurves.reduce(
+    (acc, c) => acc + Math.max(1, Math.floor(((c.Segments?.length || 2) - 2) / 3)),
+    0
+  );
+  const totalPointCount = newCurves.reduce((acc, c) => acc + (c.Segments?.length || 0), 0);
+
+  return {
+    ...motionJson,
+    Meta: {
+      ...(motionJson.Meta || {}),
+      CurveCount: newCurves.length,
+      TotalSegmentCount: totalSegmentCount,
+      TotalPointCount: totalPointCount,
+    },
+    Curves: newCurves,
+  };
+}
+
 function attachLive2DFacialAndBlinkController(model) {
   const im = model?.internalModel;
   if (!im) return;
   // Disable SDK eyeBlink so it never forces closed-eye facials open to 1.0
   im.eyeBlink = undefined;
+  im._handGroups = discoverModelHandParams(im.coreModel);
 
   im.on('beforeModelUpdate', () => {
     const core = im.coreModel;
@@ -105,7 +210,8 @@ function attachLive2DFacialAndBlinkController(model) {
       if (qm && typeof qm.isFinished === 'function' && qm.isFinished()) {
         const cached = live2dJsonCache.get(resolveLive2DClipUrl(activeLive2DEntry, activeMotionRelFile));
         if (cached) {
-          const replayMotion = mm.createMotion(cached, 'motion', activeMotionName);
+          const normCached = normalizeMotionHandCurves(cached, im._handGroups || { handL: [], handR: [] }, false);
+          const replayMotion = mm.createMotion(normCached, 'motion', activeMotionName);
           if (typeof qm.startMotionPriority === 'function') {
             qm.startMotionPriority(replayMotion, false, 3);
           } else {
@@ -142,6 +248,11 @@ function attachLive2DFacialAndBlinkController(model) {
       }
     } else {
       live2dBlinkState.isBlinking = false;
+    }
+
+    // 1.5 Enforce mutually-exclusive hand sprites so two hands never overlap on the same wrist
+    if (im._handGroups) {
+      enforceExclusiveHandPose(core, im._handGroups);
     }
 
     // 2. Persistent Facial Parameter Layer with smooth crossfade
@@ -535,13 +646,8 @@ async function playLive2DMotionFile(kind, name, relFile, instant = false) {
     } else {
       const internal = live2dModel.internalModel;
       const mm = internal.motionManager;
-      let jsonToCreate = motionJson;
-      if (instant && Array.isArray(motionJson.Curves)) {
-        jsonToCreate = {
-          ...motionJson,
-          Curves: motionJson.Curves.map(c => ({ ...c, FadeInTime: 0 })),
-        };
-      }
+      const handGroups = internal._handGroups || discoverModelHandParams(internal.coreModel);
+      const jsonToCreate = normalizeMotionHandCurves(motionJson, handGroups, instant);
       const motion = mm.createMotion(jsonToCreate, kind, name);
       if (instant && typeof motion.setFadeInTime === 'function') {
         motion.setFadeInTime(0);
