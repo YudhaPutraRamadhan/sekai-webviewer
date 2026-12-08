@@ -628,21 +628,34 @@
     <!-- ========================================== -->
     <section id="section-music" class="w-full h-full overflow-y-auto p-6 md:p-8 hidden">
       <div class="max-w-7xl mx-auto space-y-6">
-        <div class="bg-slate-900/90 border border-slate-800 p-6 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <h2 class="text-xl font-bold text-white flex items-center gap-2">
-              <i data-lucide="music" class="w-5 h-5 text-pink-400"></i>
-              Music Library
-              <span id="music-library-count" class="text-xs font-mono px-2 py-0.5 rounded-full bg-pink-500/15 text-pink-300 border border-pink-500/30">0 Lagu</span>
-            </h2>
-            <p class="text-xs text-slate-400 mt-1">Koleksi preview musik utama Project SEKAI (klik lagu untuk memutar)</p>
+        <div class="bg-slate-900/90 border border-slate-800 p-6 rounded-2xl space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-xl font-bold text-white flex items-center gap-2">
+                <i data-lucide="music" class="w-5 h-5 text-pink-400"></i>
+                Music Library
+                <span id="music-library-count" class="text-xs font-mono px-2 py-0.5 rounded-full bg-pink-500/15 text-pink-300 border border-pink-500/30">0 Lagu</span>
+              </h2>
+              <p class="text-xs text-slate-400 mt-1">Koleksi musik Project SEKAI (Game Size / versi utama — klik lagu untuk memutar)</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="music-sort-select" onchange="setMusicSort(this.value)"
+                      class="px-3 py-2 rounded-xl bg-slate-950/80 border border-slate-700 text-xs text-slate-200 focus:outline-none focus:border-pink-500 cursor-pointer">
+                <option value="id_asc">Urutan Default</option>
+                <option value="newest">Rilis Terbaru</option>
+                <option value="oldest">Rilis Terlama</option>
+              </select>
+              <div class="relative w-full md:w-64">
+                <input type="text" id="music-search-input" oninput="filterMusicLibrary()" placeholder="Cari judul lagu atau komposer..."
+                       class="w-full px-4 py-2 pl-9 rounded-xl bg-slate-950/80 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-pink-500">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+              </div>
+            </div>
           </div>
 
-          <div class="relative w-full md:w-72">
-            <input type="text" id="music-search-input" oninput="filterMusicLibrary()" placeholder="Cari judul lagu atau komposer..."
-                   class="w-full px-4 py-2 pl-9 rounded-xl bg-slate-950/80 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-pink-500">
-            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
-          </div>
+          <!-- Unit Filter Tabs -->
+          <div id="music-unit-tabs" class="flex flex-wrap gap-2 pt-3 border-t border-slate-800"></div>
         </div>
 
         <div id="music-library-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
@@ -686,8 +699,9 @@
 
       <!-- Progress Bar & Timestamps -->
       <div class="space-y-1">
-        <input type="range" id="music-scrub" min="0" max="1000" step="1" value="0" oninput="scrubMusic(this.value)"
-               class="w-full h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-white block">
+        <input type="range" id="music-scrub" min="0" max="1000" step="1" value="0"
+               onpointerdown="startMusicScrub()" oninput="previewMusicScrub(this.value)" onchange="commitMusicScrub(this.value)"
+               class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-white block">
         <div class="flex justify-between text-[10px] font-mono tabular-nums text-slate-400">
           <span id="music-time-cur">0:00</span>
           <span id="music-time-dur">0:00</span>
@@ -760,7 +774,7 @@
   <script src="js/three/viewer3d.js?v=4"></script>
   <script src="js/navigation.js?v=2"></script>
   <script src="js/galleries/cardsAndStamps.js?v=4"></script>
-  <script src="js/musicPlayer.js?v=3"></script>
+  <script src="js/musicPlayer.js?v=4"></script>
   <script src="js/app.js?v=3"></script>
 </body>
 </html>

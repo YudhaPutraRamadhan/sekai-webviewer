@@ -4,6 +4,19 @@ let currentTrackIndex = -1;
 let isMusicPlaying = false;
 let isMusicShuffle = false;
 let isMusicRepeat = false;
+let isScrubbingMusic = false;
+let activeMusicUnit = 'All';
+let activeMusicSort = 'id_asc';
+
+const MUSIC_UNIT_LABELS = {
+  All: 'Semua Unit',
+  Leo_need: 'Leo/need',
+  More_More_Jump: 'MORE MORE JUMP!',
+  Vivid_Bad_Squad: 'Vivid BAD SQUAD',
+  Wonderlands_Showtime: 'Wonderlands x Showtime',
+  Nightcord_25ji: '25-ji, Nightcord de.',
+  Virtual_Singer: 'VIRTUAL SINGER',
+};
 
 function formatMusicTime(sec) {
   if (!isFinite(sec) || sec < 0) return '0:00';
@@ -12,12 +25,20 @@ function formatMusicTime(sec) {
   return `${m}:${s < 10 ? '0' : ''}${s}`;
 }
 
+function formatReleaseDate(ts) {
+  if (!ts) return '';
+  const d = new Date(ts);
+  if (isNaN(d.getTime())) return '';
+  return d.toISOString().slice(0, 10);
+}
+
 async function initMusicPlayer() {
   const audio = document.getElementById('bgm-audio');
   if (!audio) return;
   audio.volume = 0.5;
 
   audio.addEventListener('timeupdate', () => {
+    if (isScrubbingMusic) return;
     const scrub = document.getElementById('music-scrub');
     const curLbl = document.getElementById('music-time-cur');
     const durLbl = document.getElementById('music-time-dur');
@@ -26,6 +47,11 @@ async function initMusicPlayer() {
     if (scrub && dur > 0) scrub.value = String(Math.round((cur / dur) * 1000));
     if (curLbl) curLbl.textContent = formatMusicTime(cur);
     if (durLbl) durLbl.textContent = formatMusicTime(dur);
+  });
+
+  audio.addEventListener('loadedmetadata', () => {
+    const durLbl = document.getElementById('music-time-dur');
+    if (durLbl) durLbl.textContent = formatMusicTime(audio.duration || 0);
   });
 
   audio.addEventListener('ended', () => {
@@ -49,7 +75,7 @@ async function initMusicPlayer() {
   });
 
   try {
-    const res = await fetch('music_catalog.json?v=2');
+    const res = await fetch('music_catalog.json?v=3');
     if (!res.ok) return;
     const data = await res.json();
     musicCatalog = data.tracks || [];
@@ -57,6 +83,36 @@ async function initMusicPlayer() {
   } catch (e) {
     console.warn('[BGM] music_catalog.json not loaded:', e);
   }
+}
+
+function setMusicUnitFilter(unitKey) {
+  activeMusicUnit = unitKey || 'All';
+  renderMusicSection();
+}
+
+function setMusicSort(sortKey) {
+  activeMusicSort = sortKey || 'id_asc';
+  filterMusicLibrary();
+}
+
+function renderMusicUnitTabs() {
+  const tabsEl = document.getElementById('music-unit-tabs');
+  if (!tabsEl) return;
+  tabsEl.innerHTML = '';
+
+  Object.entries(MUSIC_UNIT_LABELS).forEach(([uKey, label]) => {
+    const btn = document.createElement('button');
+    const active = activeMusicUnit === uKey;
+    const cnt = uKey === 'All'
+      ? musicCatalog.length
+      : musicCatalog.filter(t => t.unit === uKey).length;
+    btn.className = `px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+      active ? 'bg-pink-600 text-white shadow-md' : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700'
+    }`;
+    btn.textContent = `${label} (${cnt})`;
+    btn.onclick = () => setMusicUnitFilter(uKey);
+    tabsEl.appendChild(btn);
+  });
 }
 
 function showMusicPopup() {
@@ -105,15 +161,28 @@ function updateMusicUIState() {
 }
 
 function renderMusicSection(filterKeyword = '') {
+  renderMusicUnitTabs();
   const grid = document.getElementById('music-library-grid');
   const countEl = document.getElementById('music-library-count');
   if (!grid) return;
 
-  const q = filterKeyword.toLowerCase().trim();
-  const indexed = musicCatalog.map((tr, idx) => ({ ...tr, idx }));
-  const filtered = q
-    ? indexed.filter(tr => `${tr.title} ${tr.composer || ''}`.toLowerCase().includes(q))
-    : indexed;
+  const q = (filterKeyword || document.getElementById('music-search-input')?.value || '').toLowerCase().trim();
+  let filtered = musicCatalog.map((tr, idx) => ({ ...tr, idx }));
+
+  if (activeMusicUnit !== 'All') {
+    filtered = filtered.filter(tr => tr.unit === activeMusicUnit);
+  }
+  if (q) {
+    filtered = filtered.filter(tr => `${tr.title} ${tr.composer || ''}`.toLowerCase().includes(q));
+  }
+
+  if (activeMusicSort === 'newest') {
+    filtered.sort((a, b) => (b.publishedAt || 0) - (a.publishedAt || 0) || b.id - a.id);
+  } else if (activeMusicSort === 'oldest') {
+    filtered.sort((a, b) => (a.publishedAt || 0) - (b.publishedAt || 0) || a.id - b.id);
+  } else {
+    filtered.sort((a, b) => a.id - b.id);
+  }
 
   if (countEl) countEl.textContent = `${filtered.length} Lagu`;
   grid.innerHTML = '';
@@ -125,6 +194,8 @@ function renderMusicSection(filterKeyword = '') {
 
   filtered.forEach(tr => {
     const active = tr.idx === currentTrackIndex;
+    const relDate = formatReleaseDate(tr.publishedAt);
+    const unitName = MUSIC_UNIT_LABELS[tr.unit] || tr.unit || '';
     const card = document.createElement('button');
     card.className = `text-left p-3 rounded-2xl border transition-all flex items-center gap-3.5 ${
       active
@@ -137,8 +208,9 @@ function renderMusicSection(filterKeyword = '') {
       <div class="min-w-0 flex-1">
         <div class="text-xs font-bold truncate">${tr.title}</div>
         <div class="text-[11px] text-slate-400 truncate mt-0.5">${tr.composer || '-'}</div>
-        <div class="text-[9px] font-mono uppercase tracking-wider mt-1 ${active ? 'text-pink-300' : 'text-slate-500'}">
-          ${active && isMusicPlaying ? 'Sedang Diputar' : (tr.vocalType === 'original_song' ? 'Original' : 'SEKAI Ver.')}
+        <div class="flex items-center justify-between gap-2 mt-1 text-[9px] font-mono">
+          <span class="${active ? 'text-pink-300' : 'text-slate-500'} truncate">${active && isMusicPlaying ? 'SEDANG DIPUTAR' : unitName}</span>
+          ${relDate ? `<span class="text-slate-500 shrink-0">${relDate}</span>` : ''}
         </div>
       </div>
     `;
@@ -239,8 +311,21 @@ function setMusicVolume(val) {
   if (audio) audio.volume = Math.max(0, Math.min(1, parseFloat(val) || 0));
 }
 
-function scrubMusic(val) {
+function startMusicScrub() {
+  isScrubbingMusic = true;
+}
+
+function previewMusicScrub(val) {
   const audio = document.getElementById('bgm-audio');
+  const curLbl = document.getElementById('music-time-cur');
+  if (!audio || !audio.duration) return;
+  const t = (parseFloat(val) / 1000) * audio.duration;
+  if (curLbl) curLbl.textContent = formatMusicTime(t);
+}
+
+function commitMusicScrub(val) {
+  const audio = document.getElementById('bgm-audio');
+  isScrubbingMusic = false;
   if (!audio || !audio.duration) return;
   audio.currentTime = (parseFloat(val) / 1000) * audio.duration;
 }
