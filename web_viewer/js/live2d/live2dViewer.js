@@ -106,26 +106,104 @@ function discoverModelHandParams(core) {
       if (!core || typeof core.getParameterIndex !== 'function' || core.getParameterIndex(idR) >= 0) handR.push(idR);
     });
   }
-  return { handL, handR };
+
+  // Probe Cubism core drawables to detect which ParamHand* parameters actually render a visible hand mesh
+  let supportedL = [...handL];
+  let supportedR = [...handR];
+  const m = core?._model;
+  if (m && m.parameters?.values && m.drawables?.opacities && typeof core.update === 'function') {
+    const saved = Float32Array.from(m.parameters.values);
+    const probeSide = (list) => {
+      const valid = [];
+      list.forEach(id => core.setParameterValueById(id, 0));
+      core.update();
+      const baseOp = Float32Array.from(m.drawables.opacities);
+      list.forEach(id => {
+        core.setParameterValueById(id, 1.0);
+        core.update();
+        const curOp = m.drawables.opacities;
+        let hasVisibleMesh = false;
+        for (let i = 0; i < curOp.length; i++) {
+          if (curOp[i] - baseOp[i] > 0.05) {
+            hasVisibleMesh = true;
+            break;
+          }
+        }
+        core.setParameterValueById(id, 0);
+        if (hasVisibleMesh) valid.push(id);
+      });
+      return valid;
+    };
+    const probedL = probeSide(handL);
+    const probedR = probeSide(handR);
+    m.parameters.values.set(saved);
+    core.update();
+    if (probedL.length > 0) supportedL = probedL;
+    if (probedR.length > 0) supportedR = probedR;
+  }
+
+  return {
+    handL,
+    handR,
+    supportedL,
+    supportedR,
+    supportedLSet: new Set(supportedL),
+    supportedRSet: new Set(supportedR),
+  };
+}
+
+function pickFallbackHandId(requestedId, side, handGroups) {
+  const supportedSet = side === 'L' ? handGroups.supportedLSet : handGroups.supportedRSet;
+  const supportedList = side === 'L' ? handGroups.supportedL : handGroups.supportedR;
+  if (!supportedList || supportedList.length === 0) return requestedId;
+  if (supportedSet.has(requestedId)) return requestedId;
+
+  const letter = requestedId.slice(`ParamHand${side}`.length);
+  const specific = {
+    O: ['K', 'J', 'G', 'D', 'A'],
+    K: ['J', 'G', 'D', 'A'],
+    L: ['K', 'J', 'D', 'G', 'A'],
+    M: ['K', 'J', 'D', 'G', 'A'],
+    N: ['K', 'J', 'D', 'G', 'A'],
+    P: ['K', 'J', 'D', 'G', 'A'],
+    D: ['C', 'G', 'A'],
+  };
+  const order = [...(specific[letter] || []), 'A', 'D', 'G', 'J', 'C', 'B', 'E', 'F', 'H', 'I', 'K'];
+  for (const ch of order) {
+    const cand = `ParamHand${side}${ch}`;
+    if (supportedSet.has(cand)) return cand;
+  }
+  return supportedList[0];
 }
 
 function enforceExclusiveHandPose(core, handGroups) {
   if (!core || typeof core.getParameterValueById !== 'function') return;
-  const { handL, handR } = handGroups;
+  const { handL, handR, supportedL, supportedR } = handGroups;
 
-  const activeL = handL
-    .map(id => ({ id, suffix: id.slice('ParamHandL'.length), val: core.getParameterValueById(id) || 0 }))
-    .filter(x => x.val > 0.01);
-  const activeR = handR
-    .map(id => ({ id, suffix: id.slice('ParamHandR'.length), val: core.getParameterValueById(id) || 0 }))
-    .filter(x => x.val > 0.01);
+  const enforceSide = (allList, validList, side, oppositeValidList) => {
+    // Zero out unsupported hand parameters that lack drawables in this moc3
+    const validSet = new Set(validList);
+    allList.forEach(id => {
+      if (!validSet.has(id)) core.setParameterValueById(id, 0.0);
+    });
 
-  const pickWinner = (activeList, oppositeList) => {
-    if (activeList.length <= 1) return;
-    const oppSingleSuffix = oppositeList.length === 1 ? oppositeList[0].suffix : null;
-    let best = activeList[0];
-    for (let i = 1; i < activeList.length; i++) {
-      const cur = activeList[i];
+    const activeValid = validList
+      .map(id => ({ id, suffix: id.slice(`ParamHand${side}`.length), val: core.getParameterValueById(id) || 0 }))
+      .filter(x => x.val > 0.01);
+
+    if (activeValid.length === 0 && validList.length > 0) {
+      // Never leave a wrist completely without a hand sprite
+      const fb = pickFallbackHandId(`ParamHand${side}A`, side, handGroups);
+      core.setParameterValueById(fb, 1.0);
+      return;
+    }
+    if (activeValid.length <= 1) return;
+
+    const oppActive = oppositeValidList.filter(id => (core.getParameterValueById(id) || 0) > 0.01);
+    const oppSingleSuffix = oppActive.length === 1 ? oppActive[0].slice(10) : null;
+    let best = activeValid[0];
+    for (let i = 1; i < activeValid.length; i++) {
+      const cur = activeValid[i];
       if (cur.val > best.val + 1e-4) {
         best = cur;
       } else if (Math.abs(cur.val - best.val) <= 1e-4 && oppSingleSuffix) {
@@ -134,29 +212,62 @@ function enforceExclusiveHandPose(core, handGroups) {
         }
       }
     }
-    activeList.forEach(item => {
+    activeValid.forEach(item => {
       core.setParameterValueById(item.id, item.id === best.id ? 1.0 : 0.0);
     });
   };
 
-  pickWinner(activeL, activeR);
-  pickWinner(activeR, activeL);
+  enforceSide(handL, supportedL || handL, 'L', supportedR || handR);
+  enforceSide(handR, supportedR || handR, 'R', supportedL || handL);
 }
 
 function normalizeMotionHandCurves(motionJson, handGroups, forceZeroFade = false) {
   if (!motionJson || !Array.isArray(motionJson.Curves)) return motionJson;
   const dur = motionJson?.Meta?.Duration || 1.0;
-  const presentIds = new Set(motionJson.Curves.map(c => c.Id));
+
+  // Detect any active (>0.5) hand curve whose ParamHand* is unsupported by this model's moc3 drawables
+  const curveMax = (c) => {
+    const segs = c.Segments || [0, 0];
+    let mx = segs[1] || 0;
+    for (let i = 4; i < segs.length; i += 3) mx = Math.max(mx, segs[i] || 0);
+    return mx;
+  };
+
+  const remappedIds = new Map();
+  motionJson.Curves.forEach(c => {
+    const cid = c.Id || '';
+    const m = cid.match(/^ParamHand([LR])([A-Z0-9]+)$/);
+    if (!m) return;
+    const side = m[1];
+    const supSet = side === 'L' ? handGroups.supportedLSet : handGroups.supportedRSet;
+    if (supSet && !supSet.has(cid) && curveMax(c) > 0.5) {
+      const fb = pickFallbackHandId(cid, side, handGroups);
+      if (fb && fb !== cid) remappedIds.set(cid, fb);
+    }
+  });
+
+  // Replace unsupported active hand curves with their fallback target (and drop old zero curve for that target)
+  const replacedTargets = new Set(remappedIds.values());
+  const newCurves = [];
+  motionJson.Curves.forEach(c => {
+    let cid = c.Id || '';
+    if (replacedTargets.has(cid) && curveMax(c) <= 0.1) {
+      return; // overridden by remapped active curve
+    }
+    if (remappedIds.has(cid)) {
+      cid = remappedIds.get(cid);
+    }
+    const isHand = /^ParamHand[LR][A-Z0-9]+$/.test(cid);
+    if (forceZeroFade || isHand) {
+      newCurves.push({ ...c, Id: cid, FadeInTime: 0, FadeOutTime: isHand ? 0 : c.FadeOutTime });
+    } else {
+      newCurves.push({ ...c, Id: cid });
+    }
+  });
+
+  const presentIds = new Set(newCurves.map(c => c.Id));
   const hasAnyL = handGroups.handL.some(id => presentIds.has(id));
   const hasAnyR = handGroups.handR.some(id => presentIds.has(id));
-
-  const newCurves = motionJson.Curves.map(c => {
-    const isHand = /^ParamHand[LR][A-Z0-9]+$/.test(c.Id || '');
-    if (forceZeroFade || isHand) {
-      return { ...c, FadeInTime: 0, FadeOutTime: isHand ? 0 : c.FadeOutTime };
-    }
-    return c;
-  });
 
   // Reset omitted hand variant parameters to 0 so stale hands from prior motions never persist
   if (hasAnyL) {
