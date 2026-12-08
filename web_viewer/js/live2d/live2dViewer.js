@@ -158,7 +158,17 @@ async function initLive2DViewer() {
       if (live2dModel && live2dLookAtCursor && currentSection === 'live2d') {
         const rect = canvas.getBoundingClientRect();
         if (rect.width > 0 && rect.height > 0) {
-          live2dModel.focus(e.clientX - rect.left, e.clientY - rect.top);
+          const px = e.clientX - rect.left;
+          const py = e.clientY - rect.top;
+          const bounds = live2dModel.getLocalBounds();
+          const faceX = live2dModel.x;
+          const faceY = live2dModel.y - (bounds.height * 0.28 * live2dModel.scale.y);
+          const nx = Math.max(-1, Math.min(1, (px - faceX) / (rect.width * 0.32)));
+          const ny = Math.max(-1, Math.min(1, -(py - faceY) / (rect.height * 0.32)));
+          const fc = live2dModel.internalModel?.focusController;
+          if (fc && typeof fc.focus === 'function') {
+            fc.focus(nx, ny);
+          }
         }
       }
     });
@@ -354,19 +364,33 @@ function stopLive2DMotions() {
   renderLive2DPanel();
 }
 
+function setLive2DLookAtCursor(enabled) {
+  live2dLookAtCursor = !!enabled;
+  if (!live2dLookAtCursor && live2dModel?.internalModel?.focusController) {
+    live2dModel.internalModel.focusController.focus(0, 0, true);
+  }
+}
+
 function applyLive2DSceneSettings() {
   const wrap = document.getElementById('live2d-canvas-wrap');
   if (wrap) wrap.style.backgroundColor = live2dBgColor;
   if (!live2dModel || !live2dModel.internalModel) return;
   const im = live2dModel.internalModel;
-  if (im.eyeBlink) {
-    im.eyeBlink._blinkingInterval = live2dAutoBlink ? 4.0 : 999999;
+  if (!im._origEyeBlink && im.eyeBlink) {
+    im._origEyeBlink = im.eyeBlink;
   }
-  if (im.breath) {
-    im.breath = live2dAutoBreath ? im.breath : null;
+  if (live2dAutoBlink) {
+    im.eyeBlink = im._origEyeBlink;
+    if (im.eyeBlink) im.eyeBlink._blinkingInterval = 4.0;
+  } else {
+    im.eyeBlink = undefined;
+    if (im.coreModel && typeof im.coreModel.setParameterValueById === 'function') {
+      im.coreModel.setParameterValueById('ParamEyeLOpen', 1);
+      im.coreModel.setParameterValueById('ParamEyeROpen', 1);
+    }
   }
-  if ('physics' in im && im._physicsDisabled !== undefined) {
-    im._physicsDisabled = !live2dPhysicsEnabled;
+  if (!live2dLookAtCursor && im.focusController) {
+    im.focusController.focus(0, 0, true);
   }
 }
 
@@ -614,7 +638,7 @@ function renderLive2DPanel() {
           </label>
           <label class="flex items-center justify-between text-xs text-slate-300 cursor-pointer">
             <span>Look at Cursor</span>
-            <input type="checkbox" ${live2dLookAtCursor ? 'checked' : ''} onchange="live2dLookAtCursor=this.checked" class="w-4 h-4 rounded bg-slate-800 border-slate-700 text-sky-500">
+            <input type="checkbox" ${live2dLookAtCursor ? 'checked' : ''} onchange="setLive2DLookAtCursor(this.checked)" class="w-4 h-4 rounded bg-slate-800 border-slate-700 text-sky-500">
           </label>
         </div>
         <div class="pt-3 border-t border-slate-800">
