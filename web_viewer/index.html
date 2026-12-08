@@ -213,6 +213,12 @@
     <section id="section-mysekai" class="relative w-full h-full">
       <!-- 3D Canvas -->
       <div id="canvas-container-mysekai" class="w-full h-full cursor-grab active:cursor-grabbing"></div>
+      <div id="mysekai-empty-state" class="pointer-events-none absolute inset-0 flex items-center justify-center z-10">
+        <div class="px-6 py-4 rounded-2xl bg-slate-900/85 border border-slate-700/80 text-center shadow-xl backdrop-blur-sm max-w-xs">
+          <div class="text-sm font-bold text-white">Belum Ada Karakter Dipilih</div>
+          <div class="text-xs text-slate-400 mt-1">Pilih unit dan karakter di panel kiri untuk memuat model 3D.</div>
+        </div>
+      </div>
 
       <!-- LEFT SIDEBAR: Character Roster -->
       <div id="panel-mysekai-left" class="absolute top-5 left-5 w-80 glass-panel rounded-2xl p-4 shadow-2xl space-y-3 max-h-[calc(100vh-100px)] overflow-y-auto z-20 transition-transform duration-300">
@@ -487,6 +493,12 @@
     <section id="section-live3d" class="relative w-full h-full hidden">
       <!-- 3D Canvas -->
       <div id="canvas-container-live3d" class="w-full h-full cursor-grab active:cursor-grabbing"></div>
+      <div id="live3d-empty-state" class="pointer-events-none absolute inset-0 flex items-center justify-center z-10">
+        <div class="px-6 py-4 rounded-2xl bg-slate-900/85 border border-slate-700/80 text-center shadow-xl backdrop-blur-sm max-w-xs">
+          <div class="text-sm font-bold text-white">Belum Ada Model Dipilih</div>
+          <div class="text-xs text-slate-400 mt-1">Pilih model 3D Live di panel kiri untuk memuat.</div>
+        </div>
+      </div>
 
       <!-- Controls & Roster Floating Header -->
       <div class="absolute top-5 left-5 glass-panel rounded-2xl p-4 shadow-2xl space-y-3 z-20 w-72">
@@ -496,7 +508,7 @@
         </h2>
         <div class="space-y-1.5">
           <button onclick="loadLive3DModel('Kanade_Yoisaki_Full.glb', 'Kanade Yoisaki (Witch)')" id="btn-live-kanade"
-                  class="live-btn w-full text-left p-2.5 rounded-xl border border-indigo-500/50 bg-indigo-500/10 flex items-center gap-3">
+                  class="live-btn w-full text-left p-2.5 rounded-xl border border-slate-800 bg-slate-900/40 flex items-center gap-3">
             <div class="w-9 h-9 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center font-bold text-xs shrink-0">🧙‍♀️</div>
             <div class="min-w-0 flex-1">
               <div class="text-xs font-bold text-white truncate">Kanade Yoisaki</div>
@@ -769,16 +781,16 @@
   <!-- JAVASCRIPT APPLICATION CODE                -->
   <!-- ========================================== -->
   <!-- Modular App Scripts -->
-  <script src="js/state.js?v=2"></script>
+  <script src="js/state.js?v=3"></script>
   <script src="js/data/expressionOffsets.js?v=2"></script>
   <script src="js/data/animMeta.js?v=2"></script>
   <script src="js/mysekai/animations.js?v=4"></script>
   <script src="js/mysekai/expressions.js?v=4"></script>
   <script src="js/mysekai/catalog.js?v=3"></script>
-  <script src="js/three/viewer3d.js?v=4"></script>
+  <script src="js/three/viewer3d.js?v=5"></script>
   <script src="js/navigation.js?v=2"></script>
-  <script src="js/galleries/cardsAndStamps.js?v=4"></script>
+  <script src="js/galleries/cardsAndStamps.js?v=5"></script>
   <script src="js/musicPlayer.js?v=5"></script>
-  <script src="js/app.js?v=3"></script>
+  <script src="js/app.js?v=4"></script>
 </body>
 </html>

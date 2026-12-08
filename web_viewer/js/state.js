@@ -30,12 +30,12 @@ let blinkStartTime = 0;
 let isDoubleBlink = false;
 let mousePos = { x: 0, y: 0 };
 let baseMySekaiPosY = 0;
-let currentMySekaiFile = 'models/MySEKAI/Nightcord_25ji/Ena_Shinonome.glb';
-let currentMySekaiName = 'Ena Shinonome';
+let currentMySekaiFile = '';
+let currentMySekaiName = '';
 
 let mysekaiCatalog = null;
-let activeMySekaiUnit = 'Nightcord_25ji';
-let activeMySekaiCode = 'Ena_Shinonome';
+let activeMySekaiUnit = 'All';
+let activeMySekaiCode = null;
 
 const unitStyles = {
   'Nightcord_25ji': { name: '25-ji, Nightcord de.', short: '25-ji', color: '#bb66cc', border: 'border-[#bb66cc50]', bg: 'bg-[#bb66cc15]', text: 'text-[#bb66cc]' },
@@ -53,8 +53,8 @@ let isTurntableLive3D = false;
 
 // 2D Catalog Data
 let catalog = null;
-let activeUnit = 'Nightcord_25ji';
-let activeChar = 'Ena_Shinonome';
+let activeUnit = null;
+let activeChar = null;
 
 let sidebarsVisible = true;
 

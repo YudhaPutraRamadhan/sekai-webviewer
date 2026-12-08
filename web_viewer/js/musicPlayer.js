@@ -80,7 +80,9 @@ async function initMusicPlayer() {
     if (!res.ok) return;
     const data = await res.json();
     musicCatalog = data.tracks || [];
-    renderMusicSection();
+    if (typeof currentSection === 'undefined' || currentSection === 'music') {
+      renderMusicSection();
+    }
   } catch (e) {
     console.warn('[BGM] music_catalog.json not loaded:', e);
   }

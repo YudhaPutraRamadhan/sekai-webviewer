@@ -56,8 +56,8 @@ function initMySekaiThree() {
     const urlEye = params.get('eye');
     const urlMouth = params.get('mouth');
 
-    let initialFile = 'models/MySEKAI/Nightcord_25ji/Ena_Shinonome.glb';
-    let initialName = 'Ena Shinonome';
+    let initialFile = null;
+    let initialName = null;
 
     if (urlChar && mysekaiCatalog) {
       for (const [uKey, list] of Object.entries(mysekaiCatalog)) {
@@ -77,7 +77,9 @@ function initMySekaiThree() {
 
     renderMySekaiUnits();
     filterMySekaiList();
-    loadMySekaiModel(initialFile, initialName);
+    if (initialFile && initialName) {
+      loadMySekaiModel(initialFile, initialName);
+    }
   });
 }
 
@@ -90,6 +92,8 @@ function onWindowResizeMySekai() {
 }
 
 function loadMySekaiModel(filePath, displayName) {
+  const emptyOverlay = document.getElementById('mysekai-empty-state');
+  if (emptyOverlay) emptyOverlay.classList.add('hidden');
   const loader = new THREE.GLTFLoader();
   const rawPath = filePath.startsWith('models/') ? filePath : `models/${filePath}`;
   const actualPath = `${rawPath}?t=${Date.now()}`;
@@ -235,8 +239,6 @@ function initLive3DThree() {
   sceneLive3D.add(shadowPlane);
 
   window.addEventListener('resize', onWindowResizeLive3D);
-
-  loadLive3DModel('Kanade_Yoisaki_Full.glb', 'Kanade Yoisaki (Witch)');
 }
 
 function onWindowResizeLive3D() {
@@ -248,6 +250,8 @@ function onWindowResizeLive3D() {
 }
 
 function loadLive3DModel(fileName, displayName) {
+  const emptyOverlay = document.getElementById('live3d-empty-state');
+  if (emptyOverlay) emptyOverlay.classList.add('hidden');
   const loader = new THREE.GLTFLoader();
 
   document.querySelectorAll('.live-btn').forEach(btn => {

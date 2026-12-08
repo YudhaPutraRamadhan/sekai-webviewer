@@ -4,6 +4,7 @@ lucide.createIcons();
 // ==========================================
 function animate() {
   requestAnimationFrame(animate);
+  if (document.hidden) return;
 
   frameCount++;
   const now = performance.now();
@@ -14,8 +15,8 @@ function animate() {
     lastTime = now;
   }
 
-  // MySEKAI Chibi Render & Living Animations
-  if (currentSection === 'mysekai' && rendererMySekai && sceneMySekai && cameraMySekai) {
+  // MySEKAI Chibi Render & Living Animations (skip GPU render when no model loaded)
+  if (currentSection === 'mysekai' && rendererMySekai && sceneMySekai && cameraMySekai && modelMySekai) {
     if (modelMySekai) {
       // 0. Update Skeletal Animation Mixer
       if (mixerMySekai) {
@@ -121,9 +122,9 @@ function animate() {
     rendererMySekai.render(sceneMySekai, cameraMySekai);
   }
 
-  // Live 3D Render
-  if (currentSection === 'live3d' && rendererLive3D && sceneLive3D && cameraLive3D) {
-    if (isTurntableLive3D && modelLive3D) modelLive3D.rotation.y += 0.008;
+  // Live 3D Render (skip GPU render when no model loaded)
+  if (currentSection === 'live3d' && rendererLive3D && sceneLive3D && cameraLive3D && modelLive3D) {
+    if (isTurntableLive3D) modelLive3D.rotation.y += 0.008;
     controlsLive3D.update();
     rendererLive3D.render(sceneLive3D, cameraLive3D);
   }
@@ -132,7 +133,6 @@ function animate() {
 // Startup
 window.addEventListener('DOMContentLoaded', () => {
   initMySekaiThree();
-  ensureCatalogLoaded();
   if (typeof initMusicPlayer === 'function') initMusicPlayer();
   animate();
 });

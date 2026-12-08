@@ -35,6 +35,7 @@ async function ensureCatalogLoaded() {
 
 function openCardsUnit(unit) {
   activeUnit = unit;
+  activeChar = null;
   switchSection('cards');
 }
 
@@ -56,7 +57,7 @@ function renderCardsSection() {
   unitTabs.innerHTML = '';
 
   const unitList = Object.keys(catalog.units);
-  if (!unitList.includes(activeUnit)) activeUnit = unitList[0];
+  if (activeUnit && !unitList.includes(activeUnit)) activeUnit = null;
 
   unitList.forEach(unit => {
     const btn = document.createElement('button');
@@ -67,6 +68,7 @@ function renderCardsSection() {
     btn.innerText = unit.replace(/_/g, ' ');
     btn.onclick = () => {
       activeUnit = unit;
+      activeChar = null;
       renderCardsSection();
     };
     unitTabs.appendChild(btn);
@@ -76,8 +78,8 @@ function renderCardsSection() {
   const charPills = document.getElementById('cards-character-pills');
   charPills.innerHTML = '';
 
-  const chars = Object.keys(catalog.units[activeUnit] || {});
-  if (!chars.includes(activeChar) && chars.length > 0) activeChar = chars[0];
+  const chars = activeUnit ? Object.keys(catalog.units[activeUnit] || {}) : [];
+  if (activeChar && !chars.includes(activeChar)) activeChar = null;
 
   chars.forEach(char => {
     const btn = document.createElement('button');
@@ -101,6 +103,12 @@ function renderCardsGrid(filterKeyword = '') {
   const grid = document.getElementById('cards-grid');
   const countBadge = document.getElementById('cards-filtered-count');
   grid.innerHTML = '';
+
+  if (!activeUnit || !activeChar) {
+    if (countBadge) countBadge.textContent = '0 kartu';
+    grid.innerHTML = '<div class="col-span-full py-12 text-center text-xs text-slate-400">Pilih Unit dan Karakter di atas untuk menampilkan koleksi kartu.</div>';
+    return;
+  }
 
   const charData = catalog.units[activeUnit]?.[activeChar];
   if (!charData || !charData.cards) {
