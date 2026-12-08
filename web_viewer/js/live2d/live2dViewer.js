@@ -19,6 +19,8 @@ let live2dDragOffset = { x: 0, y: 0 };
 let activeLive2DUnit = 'All';
 let activeLive2DChar = 'All';
 let live2dLeftPanelOpen = true;
+let activeLive2DMood = 'Normal';
+let live2dLoopMotion = false;
 
 const LIVE2D_UNIT_LABELS = {
   All: 'All',
@@ -297,6 +299,9 @@ async function playLive2DMotionFile(kind, name, relFile) {
     const internal = live2dModel.internalModel;
     const mm = internal.motionManager;
     const motion = mm.createMotion(motionJson, kind, name);
+    if (typeof motion.setLoop === 'function') {
+      motion.setLoop(kind === 'motion' ? live2dLoopMotion : false);
+    }
 
     if (kind === 'facial') {
       activeFacialName = name;
@@ -371,20 +376,64 @@ function switchLive2DTab(tab) {
   renderLive2DPanel();
 }
 
-function categorizeMotion(name) {
-  const low = name.toLowerCase();
-  if (low.includes('tilthead')) return 'Head Tilt';
-  if (low.includes('shakehead')) return 'Head Shake';
-  if (low.includes('nod')) return 'Nod';
-  if (low.includes('pose')) return 'Pose';
-  if (low.includes('glad') || low.includes('happy') || low.includes('guts')) return 'Glad / Happy';
-  if (low.includes('shy') || low.includes('blush') || low.includes('trouble') || low.includes('sad')) return 'Emotion';
-  if (low.includes('forward') || low.includes('look')) return 'Look / Lean';
-  return 'Other';
+function parseMotionMeta(name) {
+  const m = name.match(/^w-(noromal|normal|cute|cool|happy|adult|pure|animal|special)([^-]+)-(.+)$/i);
+  if (!m) {
+    return { mood: 'Other', action: 'Other', code: name.replace(/^w-/, '') };
+  }
+  let mood = m[1].toLowerCase();
+  if (mood === 'noromal') mood = 'normal';
+  mood = mood[0].toUpperCase() + mood.slice(1);
+  const variant = m[2];
+  const rawAct = m[3];
+
+  let action = 'Other';
+  let suffix = '';
+  const actRules = [
+    [/^(nb)?tilthead(.*)$/i, 'Head tilt'],
+    [/^(nb)?shakehead(.*)$/i, 'Head shake'],
+    [/^(nb)?nodshakehead(.*)$/i, 'Nod + Shake'],
+    [/^(nb)?nod(.*)$/i, 'Nod'],
+    [/^pose(.*)$/i, 'Pose'],
+    [/^(nb)?glad(.*)$/i, 'Glad'],
+    [/^(nb)?shy(.*)$/i, 'Shy'],
+    [/^blushed(.*)$/i, 'Blushed'],
+    [/^trouble(.*)$/i, 'Trouble'],
+    [/^sad(.*)$/i, 'Sad'],
+    [/^(nb)?forward(.*)$/i, 'Forward'],
+    [/^look(.*)$/i, 'Look'],
+    [/^angry(.*)$/i, 'Angry'],
+    [/^sigh(.*)$/i, 'Sigh'],
+    [/^guts(.*)$/i, 'Guts'],
+    [/^piece(.*)$/i, 'Peace'],
+    [/^relief(.*)$/i, 'Relief'],
+    [/^fidget(.*)$/i, 'Fidget'],
+    [/^shakehand(.*)$/i, 'Wave'],
+    [/^sleep(.*)$/i, 'Sleep'],
+    [/^think(.*)$/i, 'Think'],
+    [/^thumb(.*)$/i, 'Thumb'],
+    [/^smug(.*)$/i, 'Smug'],
+    [/^purpose(.*)$/i, 'Purpose'],
+    [/^greeting(.*)$/i, 'Greeting'],
+    [/^musical(.*)$/i, 'Musical'],
+    [/^cheek(.*)$/i, 'Cheek'],
+  ];
+  for (const [rx, label] of actRules) {
+    const am = rawAct.match(rx);
+    if (am) {
+      action = label;
+      const parts = am.slice(1).filter(Boolean);
+      suffix = parts.join('');
+      break;
+    }
+  }
+  if (action === 'Other') suffix = rawAct;
+  const code = suffix ? `${variant}-${suffix}` : variant;
+  return { mood, action, code };
 }
 
-function formatClipLabel(name) {
-  return name.replace(/^face_/, '').replace(/^w-[a-z0-9]+-/, '');
+function formatFacialLabel(name) {
+  return name.replace(/^face_/, '');
 }
 
 function renderLive2DPanel() {
@@ -435,13 +484,13 @@ function renderLive2DPanel() {
     const searchVal = document.getElementById('live2d-panel-search')?.value.toLowerCase().trim() || '';
     const filtered = list.filter(it => !searchVal || it.name.toLowerCase().includes(searchVal));
 
-    const stopBtn = document.createElement('button');
-    stopBtn.className = 'w-full mb-3 py-1.5 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300 border border-slate-700';
-    stopBtn.textContent = 'Reset / Stop Motion';
-    stopBtn.onclick = stopLive2DMotions;
-    body.appendChild(stopBtn);
-
     if (isFacial) {
+      const stopBtn = document.createElement('button');
+      stopBtn.className = 'w-full mb-3 py-1.5 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300 border border-slate-700';
+      stopBtn.textContent = 'Reset Facial';
+      stopBtn.onclick = stopLive2DMotions;
+      body.appendChild(stopBtn);
+
       const grid = document.createElement('div');
       grid.className = 'grid grid-cols-2 gap-1.5';
       filtered.forEach(it => {
@@ -451,38 +500,83 @@ function renderLive2DPanel() {
           active ? 'bg-pink-600/25 border-pink-500 text-white' : 'bg-slate-900/60 border-slate-800 text-slate-300 hover:border-slate-600'
         }`;
         b.title = it.name;
-        b.textContent = formatClipLabel(it.name);
+        b.textContent = formatFacialLabel(it.name);
         b.onclick = () => playLive2DMotionFile('facial', it.name, it.file);
         grid.appendChild(b);
       });
       body.appendChild(grid);
     } else {
-      const groups = {};
-      filtered.forEach(it => {
-        const cat = categorizeMotion(it.name);
-        if (!groups[cat]) groups[cat] = [];
-        groups[cat].push(it);
+      // Loop toggle + Mood filter chips
+      const topControls = document.createElement('div');
+      topControls.className = 'space-y-2.5 pb-2 border-b border-slate-800';
+      topControls.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+            <input type="checkbox" ${live2dLoopMotion ? 'checked' : ''} onchange="live2dLoopMotion=this.checked" class="w-4 h-4 rounded bg-slate-800 border-slate-700 text-sky-500">
+            <span>Loop Motion</span>
+          </label>
+          <button onclick="stopLive2DMotions()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-300 border border-slate-700">Stop</button>
+        </div>
+      `;
+
+      const parsedAll = filtered.map(it => ({ ...it, meta: parseMotionMeta(it.name) }));
+      const moodCounts = { All: parsedAll.length };
+      parsedAll.forEach(it => {
+        moodCounts[it.meta.mood] = (moodCounts[it.meta.mood] || 0) + 1;
       });
+      if (activeLive2DMood !== 'All' && !moodCounts[activeLive2DMood]) {
+        activeLive2DMood = 'All';
+      }
+
+      const moodBar = document.createElement('div');
+      moodBar.className = 'flex items-center gap-1 overflow-x-auto pb-1';
+      const moodOrder = ['All', 'Normal', 'Cute', 'Cool', 'Happy', 'Adult', 'Pure', 'Animal', 'Special', 'Other'];
+      moodOrder.filter(m => moodCounts[m]).forEach(mood => {
+        const mb = document.createElement('button');
+        const isM = activeLive2DMood === mood;
+        mb.className = `px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap transition-all ${
+          isM ? 'bg-teal-500 text-slate-950 shadow-sm' : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700'
+        }`;
+        mb.textContent = `${mood === 'All' ? 'Semua' : mood} ${moodCounts[mood]}`;
+        mb.onclick = () => {
+          activeLive2DMood = mood;
+          renderLive2DPanel();
+        };
+        moodBar.appendChild(mb);
+      });
+      topControls.appendChild(moodBar);
+      body.appendChild(topControls);
+
+      const moodFiltered = activeLive2DMood === 'All'
+        ? parsedAll
+        : parsedAll.filter(it => it.meta.mood === activeLive2DMood);
+
+      const groups = {};
+      moodFiltered.forEach(it => {
+        if (!groups[it.meta.action]) groups[it.meta.action] = [];
+        groups[it.meta.action].push(it);
+      });
+
       Object.entries(groups).forEach(([cat, items]) => {
         const header = document.createElement('div');
         header.className = 'text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-3 mb-1.5';
         header.textContent = `${cat} (${items.length})`;
         body.appendChild(header);
 
-        const grid = document.createElement('div');
-        grid.className = 'grid grid-cols-2 gap-1.5';
+        const wrap = document.createElement('div');
+        wrap.className = 'flex flex-wrap gap-1.5';
         items.forEach(it => {
           const active = activeMotionName === it.name;
           const b = document.createElement('button');
-          b.className = `px-2 py-1.5 rounded-lg text-[10px] font-medium truncate border text-left transition-all ${
-            active ? 'bg-sky-600/25 border-sky-500 text-white' : 'bg-slate-900/60 border-slate-800 text-slate-300 hover:border-slate-600'
+          b.className = `px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold border transition-all ${
+            active ? 'bg-teal-500 text-slate-950 border-teal-400 shadow-sm' : 'bg-slate-900/70 border-slate-800 text-slate-300 hover:border-slate-600'
           }`;
           b.title = it.name;
-          b.textContent = formatClipLabel(it.name);
+          b.textContent = activeLive2DMood === 'All' ? `${it.meta.mood[0]}:${it.meta.code}` : it.meta.code;
           b.onclick = () => playLive2DMotionFile('motion', it.name, it.file);
-          grid.appendChild(b);
+          wrap.appendChild(b);
         });
-        body.appendChild(grid);
+        body.appendChild(wrap);
       });
     }
     return;
