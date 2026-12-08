@@ -69,11 +69,16 @@ COSTUME_LABELS = {
     "yukata": "Yukata",
     "pajama": "Pajamas",
     "pajamas": "Pajamas",
+    "parttime": "Part-Time Uniform",
+    "tenniswear": "Tennis Wear",
+    "wedding": "Wedding",
+    "yumeyume": "YumeYume",
     "black": "Silhouette",
     "april2022": "April Fools' 2022",
     "april2023": "April Fools' 2023",
     "april2024": "April Fools' 2024",
     "april2025": "April Fools' 2025",
+    "april2025_school": "April Fools' 2025 (School)",
     "april2026": "April Fools' 2026",
 }
 
@@ -491,7 +496,7 @@ def main():
         except Exception:
             pass
 
-    target_chars = list(CHARACTER_REGISTRY.keys()) if args.char == "all" else [args.char]
+    target_chars = list(CHARACTER_REGISTRY.keys()) if args.char == "all" else [c.strip() for c in args.char.split(",") if c.strip()]
     extracted_sets = dict(catalog["motionSets"])
 
     for ccode in target_chars:
