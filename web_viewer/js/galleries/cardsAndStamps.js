@@ -4,7 +4,19 @@
 // ==========================================
 let activeCardRarity = 'all';
 let activeCardAttr = 'all';
+let activeStampUnit = null;
 let lightboxCardPair = null;
+
+const STAMP_UNIT_LABELS = {
+  All: 'Semua Unit',
+  Leo_need: 'Leo/need',
+  More_More_Jump: 'MORE MORE JUMP!',
+  Vivid_Bad_Squad: 'Vivid BAD SQUAD',
+  Wonderlands_Showtime: 'Wonderlands x Showtime',
+  Nightcord_25ji: '25-ji, Nightcord de.',
+  Virtual_Singer: 'VIRTUAL SINGER',
+  Other: 'Other / Group',
+};
 
 const RARITY_LABELS = {
   rarity_1: '1★',
@@ -25,7 +37,7 @@ const ATTR_COLORS = {
 async function ensureCatalogLoaded() {
   if (!catalog) {
     try {
-      const res = await fetch('cards_catalog.json?v=2');
+      const res = await fetch('cards_catalog.json?v=3');
       catalog = await res.json();
     } catch (e) {
       console.error('Failed to load cards catalog:', e);
@@ -187,21 +199,75 @@ function filterCards() {
 // ==========================================
 // STAMPS SECTION (952 STAMPS)
 // ==========================================
+function renderStampUnitTabs() {
+  const tabsEl = document.getElementById('stamps-unit-tabs');
+  if (!tabsEl || !catalog || !catalog.stamps) return;
+  tabsEl.innerHTML = '';
+
+  const stampList = catalog.stamps.stamps || [];
+  const metaMap = catalog.stamps.meta || {};
+
+  Object.entries(STAMP_UNIT_LABELS).forEach(([uKey, label]) => {
+    const cnt = uKey === 'All'
+      ? stampList.length
+      : stampList.filter(fn => (metaMap[fn]?.unit || 'Other') === uKey).length;
+    const btn = document.createElement('button');
+    const isActive = activeStampUnit === uKey;
+    btn.className = `px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+      isActive ? 'bg-sky-600 text-white shadow-md' : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700'
+    }`;
+    btn.textContent = `${label} (${cnt})`;
+    btn.onclick = () => {
+      activeStampUnit = uKey;
+      renderStampsSection();
+    };
+    tabsEl.appendChild(btn);
+  });
+}
+
 function renderStampsSection(filterKeyword = '') {
   if (!catalog || !catalog.stamps || !catalog.stamps.stamps) return;
 
+  renderStampUnitTabs();
   const grid = document.getElementById('stamps-grid');
+  const countBadge = document.getElementById('stamps-filtered-count');
   grid.innerHTML = '';
 
-  const q = filterKeyword.toLowerCase().trim();
-  const stampList = catalog.stamps.stamps;
-  const filtered = q ? stampList.filter(f => f.toLowerCase().includes(q)) : stampList;
+  const q = (filterKeyword || document.getElementById('stamps-search-input')?.value || '').toLowerCase().trim();
+  if (!activeStampUnit && !q) {
+    if (countBadge) countBadge.textContent = '0 stamp';
+    grid.innerHTML = '<div class="col-span-full py-12 text-center text-xs text-slate-400">Pilih Unit di atas (atau cari nama/nomor stamp) untuk menampilkan stiker.</div>';
+    return;
+  }
 
-  filtered.slice(0, 144).forEach(stName => {
+  const stampList = catalog.stamps.stamps;
+  const metaMap = catalog.stamps.meta || {};
+  const filtered = stampList.filter(stName => {
+    const stMeta = metaMap[stName] || {};
+    if (activeStampUnit && activeStampUnit !== 'All' && (stMeta.unit || 'Other') !== activeStampUnit) {
+      return false;
+    }
+    if (q) {
+      const hay = `${stName} ${stMeta.name || ''}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (countBadge) countBadge.textContent = `${filtered.length} stamp`;
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '<div class="col-span-full py-12 text-center text-xs text-slate-500">Tidak ada stamp yang cocok.</div>';
+    return;
+  }
+
+  filtered.forEach(stName => {
     const item = document.createElement('div');
     item.className = 'group p-2 rounded-xl glass-panel-subtle border border-slate-800/80 hover:border-sky-500/60 hover:-translate-y-1 transition-all cursor-pointer flex flex-col items-center';
 
     const imgPath = `${catalog.stamps.dir}/${stName}`;
+    const stMeta = metaMap[stName] || {};
+    const titleText = stMeta.name ? `${stMeta.name} (${stName})` : stName;
 
     item.innerHTML = `
       <div class="w-16 h-16 flex items-center justify-center">
@@ -210,7 +276,7 @@ function renderStampsSection(filterKeyword = '') {
       <span class="text-[9px] font-mono text-slate-400 mt-1">${stName.replace('.png', '').replace('stamp_', '#')}</span>
     `;
 
-    item.onclick = () => openLightbox(imgPath, stName, null);
+    item.onclick = () => openLightbox(imgPath, titleText, null);
     grid.appendChild(item);
   });
 }

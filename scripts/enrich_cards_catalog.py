@@ -52,10 +52,51 @@ def main():
                     matched += 1
             char_obj["meta"] = meta
 
+    # Enrich stamps metadata with unit & title
+    req_st = urllib.request.Request(
+        "https://raw.githubusercontent.com/Sekai-World/sekai-master-db-diff/main/stamps.json",
+        headers={"User-Agent": "Mozilla/5.0"},
+    )
+    stamps_db = json.loads(urllib.request.urlopen(req_st, timeout=20).read().decode("utf-8"))
+    st_by_ab = {s.get("assetbundleName"): s for s in stamps_db if s.get("assetbundleName")}
+
+    def cid_to_unit(cid):
+        if not cid:
+            return "Other"
+        if 1 <= cid <= 4:
+            return "Leo_need"
+        if 5 <= cid <= 8:
+            return "More_More_Jump"
+        if 9 <= cid <= 12:
+            return "Vivid_Bad_Squad"
+        if 13 <= cid <= 16:
+            return "Wonderlands_Showtime"
+        if 17 <= cid <= 20:
+            return "Nightcord_25ji"
+        if 21 <= cid <= 26:
+            return "Virtual_Singer"
+        return "Other"
+
+    st_meta = {}
+    st_matched = 0
+    for fn in catalog.get("stamps", {}).get("stamps", []):
+        ab = fn.replace("stamp_", "stamp").replace(".png", "")
+        info = st_by_ab.get(ab)
+        if info:
+            st_matched += 1
+            st_meta[fn] = {
+                "unit": cid_to_unit(info.get("characterId1")),
+                "name": info.get("name", ""),
+            }
+        else:
+            st_meta[fn] = {"unit": "Other", "name": ""}
+    if "stamps" in catalog:
+        catalog["stamps"]["meta"] = st_meta
+
     with open("web_viewer/cards_catalog.json", "w", encoding="utf-8") as f:
         json.dump(catalog, f, ensure_ascii=False, indent=2)
 
-    print(f"Enriched cards_catalog.json: matched {matched} / {total_files} card files.")
+    print(f"Enriched cards_catalog.json: matched {matched} / {total_files} card files, {st_matched} / {len(st_meta)} stamps.")
 
 if __name__ == "__main__":
     main()

@@ -11032,6 +11032,3816 @@
       "stamp_0997.png",
       "stamp_0998.png",
       "stamp_0999.png"
-    ]
+    ],
+    "meta": {
+      "stamp_0001.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ミク：よろしく"
+      },
+      "stamp_0002.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]リン：がんばろー！"
+      },
+      "stamp_0003.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]司：もちろんフルコンだな！"
+      },
+      "stamp_0004.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ルカ：うれしいわ"
+      },
+      "stamp_0005.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]KAITO：うぅ..."
+      },
+      "stamp_0006.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]レン：えっ！？"
+      },
+      "stamp_0007.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]MEIKO：すごいね"
+      },
+      "stamp_0008.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]一歌：ありがとう"
+      },
+      "stamp_0009.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]こはね：ごめんね...！"
+      },
+      "stamp_0010.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]奏：じゃ..."
+      },
+      "stamp_0011.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]みのり：もう1回！"
+      },
+      "stamp_0012.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]一歌：ずっと一緒にいようね"
+      },
+      "stamp_0013.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]咲希：たっくさん青春したい！"
+      },
+      "stamp_0014.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]穂波：ごめん…行くね"
+      },
+      "stamp_0015.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]志歩：うん、上達してる"
+      },
+      "stamp_0016.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]みのり：もっともっともーっと！"
+      },
+      "stamp_0017.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]遥：希望をみんなに！"
+      },
+      "stamp_0018.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]愛莉：全力でやらなくちゃ！"
+      },
+      "stamp_0019.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]雫：リラックスよ"
+      },
+      "stamp_0020.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]こはね：歌うよ！"
+      },
+      "stamp_0021.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]杏：最高の相棒だよ！"
+      },
+      "stamp_0022.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]彰人：必要だって言ってる！"
+      },
+      "stamp_0023.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]冬弥：歌うのが好きだ"
+      },
+      "stamp_0024.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]司：あいつらがいたからだ"
+      },
+      "stamp_0025.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]えむ：約束、してくれたよね"
+      },
+      "stamp_0026.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]寧々：なんか文句あんの？"
+      },
+      "stamp_0027.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]類：素晴らしい"
+      },
+      "stamp_0028.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]奏：わたしが作らなくちゃ…"
+      },
+      "stamp_0029.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]まふゆ：いい子、ね…"
+      },
+      "stamp_0030.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]絵名：いいねついてる♪"
+      },
+      "stamp_0031.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]瑞希：ボクはずっとボクだよ"
+      },
+      "stamp_0032.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ミク：ミュージックスタート！"
+      },
+      "stamp_0038.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]リン：早く歌いたーい！"
+      },
+      "stamp_0040.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]レン：はやく歌いたいな"
+      },
+      "stamp_0042.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ルカ：準備はいいかしら"
+      },
+      "stamp_0044.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]KAITO：楽しんでくれてる？"
+      },
+      "stamp_0046.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]MEIKO：応援ありがとう"
+      },
+      "stamp_0048.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]一歌：よろしく"
+      },
+      "stamp_0049.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]一歌：一緒にがんばろう"
+      },
+      "stamp_0050.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]一歌：びっくりした..."
+      },
+      "stamp_0051.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]一歌：ふふ"
+      },
+      "stamp_0052.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]一歌：はぁ..."
+      },
+      "stamp_0053.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]一歌：いい歌だったよ"
+      },
+      "stamp_0054.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]一歌：ごめん..."
+      },
+      "stamp_0055.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]一歌：また今度"
+      },
+      "stamp_0056.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]一歌：みんなすごいね"
+      },
+      "stamp_0057.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]咲希：よろしくね～♪"
+      },
+      "stamp_0058.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]咲希：いいライブになるよ♪"
+      },
+      "stamp_0059.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]咲希：びっくりした！"
+      },
+      "stamp_0060.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]咲希：やった！"
+      },
+      "stamp_0061.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]咲希：うーん..."
+      },
+      "stamp_0062.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]咲希：すごーい！"
+      },
+      "stamp_0063.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]咲希：ありがとう♪"
+      },
+      "stamp_0064.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]咲希：ごめんね！"
+      },
+      "stamp_0065.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]穂波：よろしくね"
+      },
+      "stamp_0066.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]穂波：がんばれ♪"
+      },
+      "stamp_0067.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]穂波：うわぁ！"
+      },
+      "stamp_0068.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]穂波：ふふ"
+      },
+      "stamp_0069.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]穂波：あ..."
+      },
+      "stamp_0070.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]穂波：えらいえらい"
+      },
+      "stamp_0071.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]穂波：ありがとう！"
+      },
+      "stamp_0072.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]穂波：ごめんなさい！"
+      },
+      "stamp_0073.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]穂波：またね"
+      },
+      "stamp_0074.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]穂波：おつかれさま"
+      },
+      "stamp_0075.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]穂波：準備できた？"
+      },
+      "stamp_0076.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]志歩：どうも"
+      },
+      "stamp_0077.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]志歩：がんばろう"
+      },
+      "stamp_0078.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]志歩：...っ！"
+      },
+      "stamp_0079.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]志歩：いい感じ"
+      },
+      "stamp_0080.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]志歩：はぁ..."
+      },
+      "stamp_0081.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]志歩：いい音だったよ"
+      },
+      "stamp_0082.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]志歩：ありがと"
+      },
+      "stamp_0083.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]志歩：ごめん"
+      },
+      "stamp_0084.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]志歩：じゃ"
+      },
+      "stamp_0085.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]志歩：なにがしたいの"
+      },
+      "stamp_0086.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]志歩：余裕でしょ"
+      },
+      "stamp_0087.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]みのり：よろしくね"
+      },
+      "stamp_0088.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]みのり：がんばろう！"
+      },
+      "stamp_0089.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]みのり：はっ！"
+      },
+      "stamp_0090.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]みのり：えへへ"
+      },
+      "stamp_0091.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]みのり：えーん"
+      },
+      "stamp_0092.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]みのり：さすが！"
+      },
+      "stamp_0093.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]みのり：ありがとう"
+      },
+      "stamp_0094.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]みのり：ごめんなさい"
+      },
+      "stamp_0095.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]みのり：またね！"
+      },
+      "stamp_0096.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]みのり：もっともっとがんばるよ"
+      },
+      "stamp_0097.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]みのり：届けたいな"
+      },
+      "stamp_0098.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]遥：よろしく"
+      },
+      "stamp_0099.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]遥：頑張りましょう"
+      },
+      "stamp_0100.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]遥：驚いた"
+      },
+      "stamp_0101.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]遥：ふふ"
+      },
+      "stamp_0102.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]遥：そう…"
+      },
+      "stamp_0103.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]遥：よくできたね"
+      },
+      "stamp_0104.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]遥：ありがとう"
+      },
+      "stamp_0105.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]遥：すみません..."
+      },
+      "stamp_0106.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]遥：さようなら"
+      },
+      "stamp_0107.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]愛莉：よろしくね！"
+      },
+      "stamp_0108.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]愛莉：ファイト！"
+      },
+      "stamp_0109.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]愛莉：うわぁ！"
+      },
+      "stamp_0110.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]愛莉：えへへ"
+      },
+      "stamp_0111.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]愛莉：むむむ..."
+      },
+      "stamp_0112.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]愛莉：やるじゃない！"
+      },
+      "stamp_0113.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]愛莉：ありがとうね"
+      },
+      "stamp_0114.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]愛莉：ごめん！"
+      },
+      "stamp_0115.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]愛莉：また一緒に歌いましょ"
+      },
+      "stamp_0116.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]雫：よろしくね"
+      },
+      "stamp_0117.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]雫：がんばりましょう"
+      },
+      "stamp_0118.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]雫：あら..."
+      },
+      "stamp_0119.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]雫：ふふっ"
+      },
+      "stamp_0120.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]雫：そんな..."
+      },
+      "stamp_0121.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]雫：よかったわ"
+      },
+      "stamp_0122.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]雫：助かりました"
+      },
+      "stamp_0123.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]雫：ごめんなさい"
+      },
+      "stamp_0124.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]雫：それじゃまた"
+      },
+      "stamp_0125.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]こはね：こ、こんにちは"
+      },
+      "stamp_0126.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]杏：やっほー！"
+      },
+      "stamp_0127.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]彰人：よっ"
+      },
+      "stamp_0128.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]彰人：やるぞ！"
+      },
+      "stamp_0129.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]彰人：は！？"
+      },
+      "stamp_0130.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]彰人：ははは"
+      },
+      "stamp_0131.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]彰人：くそ..."
+      },
+      "stamp_0132.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]彰人：ちょっと見直したぜ"
+      },
+      "stamp_0133.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]彰人：サンキュー"
+      },
+      "stamp_0134.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]彰人：わるい..."
+      },
+      "stamp_0135.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]彰人：じゃな"
+      },
+      "stamp_0136.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]彰人：面白そうじゃん"
+      },
+      "stamp_0137.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]彰人：盛り上がろうぜ！"
+      },
+      "stamp_0138.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]冬弥：どうも"
+      },
+      "stamp_0139.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]冬弥：うまくいくといいな"
+      },
+      "stamp_0140.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]冬弥：...っ！"
+      },
+      "stamp_0141.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]冬弥：...よかった"
+      },
+      "stamp_0142.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]冬弥：…"
+      },
+      "stamp_0143.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]冬弥：いいと思う"
+      },
+      "stamp_0144.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]冬弥：ありがとう"
+      },
+      "stamp_0145.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]冬弥：悪かった"
+      },
+      "stamp_0146.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]冬弥：…じゃあ"
+      },
+      "stamp_0147.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]冬弥：やりすぎだ"
+      },
+      "stamp_0148.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]冬弥：一緒に歌うか？"
+      },
+      "stamp_0149.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]司：オレだ！"
+      },
+      "stamp_0150.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]司：もっとできるだろ！"
+      },
+      "stamp_0151.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]司：なぬっ！？"
+      },
+      "stamp_0152.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]司：ハッハッハッ！"
+      },
+      "stamp_0153.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]司：く..."
+      },
+      "stamp_0154.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]司：いい調子じゃないか！"
+      },
+      "stamp_0155.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]司：感謝する！"
+      },
+      "stamp_0156.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]司：すまん…"
+      },
+      "stamp_0157.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]司：さらば！"
+      },
+      "stamp_0158.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]えむ：よろしくねっ☆"
+      },
+      "stamp_0159.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]えむ：えいえいおー！"
+      },
+      "stamp_0160.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]えむ：ええーっ！？"
+      },
+      "stamp_0161.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]えむ：わっはっはー！"
+      },
+      "stamp_0162.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]えむ：困ったな〜"
+      },
+      "stamp_0163.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]えむ：えらいえらい！"
+      },
+      "stamp_0164.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]えむ：楽しかったね！"
+      },
+      "stamp_0165.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]えむ：ごめんなさい！"
+      },
+      "stamp_0166.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]えむ：またねっ☆"
+      },
+      "stamp_0167.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]えむ：わーいわーい！"
+      },
+      "stamp_0168.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]えむ：わんだほーい！"
+      },
+      "stamp_0169.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]寧々：…なに"
+      },
+      "stamp_0170.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]寧々：やれるでしょ"
+      },
+      "stamp_0171.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]寧々：え..."
+      },
+      "stamp_0172.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]寧々：ふふ"
+      },
+      "stamp_0173.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]寧々：ん…"
+      },
+      "stamp_0174.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]寧々：いい歌だった"
+      },
+      "stamp_0175.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]寧々：…ありがと"
+      },
+      "stamp_0176.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]寧々：ごめん…"
+      },
+      "stamp_0177.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]寧々：じゃあね"
+      },
+      "stamp_0178.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]寧々：…ふーん"
+      },
+      "stamp_0179.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]寧々：ネネロボ"
+      },
+      "stamp_0180.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]類：よろしく"
+      },
+      "stamp_0181.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]類：おや？"
+      },
+      "stamp_0182.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]類：フフフ"
+      },
+      "stamp_0183.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]類：ふーん..."
+      },
+      "stamp_0184.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]類：素晴らしいね！"
+      },
+      "stamp_0185.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]類：ありがとう"
+      },
+      "stamp_0186.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]類：悪かったね"
+      },
+      "stamp_0187.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]類：またお会いしよう！"
+      },
+      "stamp_0188.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]類：ショウタイムだ"
+      },
+      "stamp_0189.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]類：じゃあね！"
+      },
+      "stamp_0190.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]奏：...よろしく"
+      },
+      "stamp_0191.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]奏：がんばって"
+      },
+      "stamp_0192.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]奏：...え"
+      },
+      "stamp_0193.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]奏：...いいね"
+      },
+      "stamp_0194.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]奏：…そう"
+      },
+      "stamp_0195.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]奏：いい音だったよ"
+      },
+      "stamp_0196.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]奏：ありがとう"
+      },
+      "stamp_0197.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]奏：…ごめん"
+      },
+      "stamp_0198.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]奏：曲、作らないと..."
+      },
+      "stamp_0199.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]奏：…"
+      },
+      "stamp_0200.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]奏：もう少し…"
+      },
+      "stamp_0201.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]まふゆ：よろしくね"
+      },
+      "stamp_0202.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]まふゆ：いっしょにがんばろうね！"
+      },
+      "stamp_0203.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]まふゆ：きゃっ！"
+      },
+      "stamp_0204.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]まふゆ：うれしいな"
+      },
+      "stamp_0205.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]まふゆ：あ…"
+      },
+      "stamp_0206.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]まふゆ：よかったね！"
+      },
+      "stamp_0207.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]まふゆ：ありがとう"
+      },
+      "stamp_0208.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]まふゆ：ごめんなさい"
+      },
+      "stamp_0209.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]まふゆ：またね！"
+      },
+      "stamp_0210.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]絵名：よろしく♪"
+      },
+      "stamp_0211.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]絵名：ほどほどにがんばろ？"
+      },
+      "stamp_0212.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]絵名：きゃっ！"
+      },
+      "stamp_0213.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]絵名：えへへ"
+      },
+      "stamp_0214.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]絵名：うん..."
+      },
+      "stamp_0215.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]絵名：よかったね♪"
+      },
+      "stamp_0216.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]絵名：ありがとう！"
+      },
+      "stamp_0217.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]絵名：…ごめんってば"
+      },
+      "stamp_0218.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]絵名：またね～"
+      },
+      "stamp_0219.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]絵名：ねむい..."
+      },
+      "stamp_0220.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]絵名：自撮り"
+      },
+      "stamp_0221.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]瑞希：よろしく～"
+      },
+      "stamp_0222.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]瑞希：いけるよね？"
+      },
+      "stamp_0223.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]瑞希：へー！"
+      },
+      "stamp_0224.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]瑞希：ふふっ"
+      },
+      "stamp_0225.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]瑞希：そんな..."
+      },
+      "stamp_0226.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]瑞希：いいね！"
+      },
+      "stamp_0227.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]瑞希：楽しかったね"
+      },
+      "stamp_0228.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]瑞希：ごめんね！"
+      },
+      "stamp_0229.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]瑞希：じゃあね～♪"
+      },
+      "stamp_0230.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]瑞希：かわいいでしょ？"
+      },
+      "stamp_0231.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]瑞希：ちょっとー！"
+      },
+      "stamp_0232.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ミク：がんばろう！"
+      },
+      "stamp_0233.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ミク：わっ！"
+      },
+      "stamp_0234.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ミク：えへへ"
+      },
+      "stamp_0235.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ミク：うぅ..."
+      },
+      "stamp_0236.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ミク：楽しいライブだったね！"
+      },
+      "stamp_0237.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ミク：ありがとう！"
+      },
+      "stamp_0238.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ミク：ごめんなさい..."
+      },
+      "stamp_0239.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ミク：またね～"
+      },
+      "stamp_0240.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ミク：いっしょに歌おう！"
+      },
+      "stamp_0241.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ミク：39♪"
+      },
+      "stamp_0242.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ミク：いいステージだったね！"
+      },
+      "stamp_0243.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]リン：ええっ！？"
+      },
+      "stamp_0244.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]リン：イェーイ！！"
+      },
+      "stamp_0245.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]リン：しくしく..."
+      },
+      "stamp_0246.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]リン：よかったね！"
+      },
+      "stamp_0247.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]リン：ありがとう！"
+      },
+      "stamp_0248.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]リン：ごめんなさ～い！"
+      },
+      "stamp_0249.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]リン：またねー！"
+      },
+      "stamp_0250.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]リン：元気にいこー！"
+      },
+      "stamp_0251.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]リン：えへへ"
+      },
+      "stamp_0252.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]リン：いいね！"
+      },
+      "stamp_0253.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]レン：よろしく！"
+      },
+      "stamp_0254.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]レン：がんばろうな！"
+      },
+      "stamp_0255.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]レン：うわっ！"
+      },
+      "stamp_0256.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]レン：イェーイ！！"
+      },
+      "stamp_0257.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]レン：えぇ…"
+      },
+      "stamp_0258.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]レン：サンキュー！"
+      },
+      "stamp_0259.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]レン：ごめん！"
+      },
+      "stamp_0260.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]レン：バイバーイ！"
+      },
+      "stamp_0261.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]レン：まかせろー！"
+      },
+      "stamp_0262.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]レン：へへっ"
+      },
+      "stamp_0263.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]レン：いいね！"
+      },
+      "stamp_0264.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ルカ：よろしくね"
+      },
+      "stamp_0265.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ルカ：頑張りましょう"
+      },
+      "stamp_0266.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ルカ：あら"
+      },
+      "stamp_0267.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ルカ：あ…"
+      },
+      "stamp_0268.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ルカ：よくできました"
+      },
+      "stamp_0269.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ルカ：感謝するわ"
+      },
+      "stamp_0270.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ルカ：ごめんなさい"
+      },
+      "stamp_0271.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ルカ：また会えるといいわね"
+      },
+      "stamp_0272.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ルカ：一緒に歌いましょう"
+      },
+      "stamp_0273.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ルカ：ふふ"
+      },
+      "stamp_0274.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ルカ：どうだったかしら"
+      },
+      "stamp_0275.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]KAITO：よろしく"
+      },
+      "stamp_0276.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]KAITO：がんばろう！"
+      },
+      "stamp_0277.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]KAITO：わあっ！"
+      },
+      "stamp_0278.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]KAITO：ははっ！"
+      },
+      "stamp_0279.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]KAITO：いいね！"
+      },
+      "stamp_0280.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]KAITO：ありがとう"
+      },
+      "stamp_0281.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]KAITO：ごめん！"
+      },
+      "stamp_0282.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]KAITO：またね"
+      },
+      "stamp_0283.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]KAITO：そんな…"
+      },
+      "stamp_0284.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]KAITO：楽しかったよ"
+      },
+      "stamp_0285.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]KAITO：大丈夫だよ"
+      },
+      "stamp_0286.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]MEIKO：よろしくね♪"
+      },
+      "stamp_0287.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]MEIKO：ファイト！"
+      },
+      "stamp_0288.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]MEIKO：えっ！？"
+      },
+      "stamp_0289.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]MEIKO：ふふ"
+      },
+      "stamp_0290.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]MEIKO：はぁ..."
+      },
+      "stamp_0291.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]MEIKO：ありがとう！"
+      },
+      "stamp_0292.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]MEIKO：ごめんね"
+      },
+      "stamp_0293.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]MEIKO：じゃあね"
+      },
+      "stamp_0294.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]MEIKO：楽しい時間だったわね"
+      },
+      "stamp_0295.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]MEIKO：一息つきましょ"
+      },
+      "stamp_0296.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]MEIKO：始めましょ"
+      },
+      "stamp_0333.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]一歌！"
+      },
+      "stamp_0334.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]咲希！"
+      },
+      "stamp_0335.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]穂波！"
+      },
+      "stamp_0336.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]志歩！"
+      },
+      "stamp_0337.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]みのり！"
+      },
+      "stamp_0338.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]遥！"
+      },
+      "stamp_0339.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]愛莉！"
+      },
+      "stamp_0340.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]雫！"
+      },
+      "stamp_0341.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]こはね！"
+      },
+      "stamp_0342.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]杏！"
+      },
+      "stamp_0343.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]彰人！"
+      },
+      "stamp_0344.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]冬弥！"
+      },
+      "stamp_0345.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]司！"
+      },
+      "stamp_0346.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]えむ！"
+      },
+      "stamp_0347.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]寧々！"
+      },
+      "stamp_0348.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]類！"
+      },
+      "stamp_0349.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]奏！"
+      },
+      "stamp_0350.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]まふゆ！"
+      },
+      "stamp_0351.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]絵名！"
+      },
+      "stamp_0352.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]瑞希！"
+      },
+      "stamp_0353.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]ミク！"
+      },
+      "stamp_0354.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]リン！"
+      },
+      "stamp_0355.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]レン！"
+      },
+      "stamp_0356.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]ルカ！"
+      },
+      "stamp_0357.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]MEIKO！"
+      },
+      "stamp_0358.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]KAITO！"
+      },
+      "stamp_0359.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]かわいい！"
+      },
+      "stamp_0360.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]カッコイイ！"
+      },
+      "stamp_0361.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]尊い…"
+      },
+      "stamp_0362.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]美しい…"
+      },
+      "stamp_0363.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]最高！！"
+      },
+      "stamp_0364.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]神曲！！！"
+      },
+      "stamp_0365.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]楽しみー！"
+      },
+      "stamp_0366.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]アンコール！"
+      },
+      "stamp_0367.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]回って！"
+      },
+      "stamp_0368.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]こっち見て！"
+      },
+      "stamp_0369.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]キターーー！！"
+      },
+      "stamp_0370.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]うれしい！"
+      },
+      "stamp_0371.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]うおおおお"
+      },
+      "stamp_0372.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]ざわざわ..."
+      },
+      "stamp_0373.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]愛してる！！"
+      },
+      "stamp_0374.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]大好き！！"
+      },
+      "stamp_0375.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]楽しかったー"
+      },
+      "stamp_0376.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]がんばって！"
+      },
+      "stamp_0377.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]こんにちは"
+      },
+      "stamp_0378.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]こんばんは"
+      },
+      "stamp_0379.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]バイバイ～！"
+      },
+      "stamp_0380.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]さようなら"
+      },
+      "stamp_0381.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]一歌：一緒にできてよかった"
+      },
+      "stamp_0382.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]一歌：じゃあ、いこうか"
+      },
+      "stamp_0383.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]咲希：またね～"
+      },
+      "stamp_0384.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]咲希：てへっ☆"
+      },
+      "stamp_0385.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]咲希：いいライブだったね！"
+      },
+      "stamp_0386.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]遥：かわいい...！"
+      },
+      "stamp_0387.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]遥：練習しないと"
+      },
+      "stamp_0388.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]愛莉：目指せてっぺん！"
+      },
+      "stamp_0389.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]愛莉：任せなさい！"
+      },
+      "stamp_0390.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]雫：うまく歌えたかしら"
+      },
+      "stamp_0391.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]雫：あなたのおかげよ"
+      },
+      "stamp_0392.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]こはね：がんばって！"
+      },
+      "stamp_0393.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]こはね：ひゃっ！"
+      },
+      "stamp_0394.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]こはね：やったね"
+      },
+      "stamp_0395.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]こはね：うぅ..."
+      },
+      "stamp_0396.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]こはね：す、すごい！"
+      },
+      "stamp_0397.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]こはね：ありがとう"
+      },
+      "stamp_0398.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]こはね：歌おうね"
+      },
+      "stamp_0399.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]こはね：ど、どうしよう…"
+      },
+      "stamp_0400.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]こはね：ドキドキする…！"
+      },
+      "stamp_0401.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]こはね：ガタガタガタ"
+      },
+      "stamp_0402.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]杏：いっしょにがんばろうね！"
+      },
+      "stamp_0403.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]杏：わっ！？"
+      },
+      "stamp_0404.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]杏：いいじゃん！"
+      },
+      "stamp_0405.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]杏：そんな...！"
+      },
+      "stamp_0406.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]杏：いいね！"
+      },
+      "stamp_0407.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]杏：ありがとう！"
+      },
+      "stamp_0408.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]杏：ごめん！"
+      },
+      "stamp_0409.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]杏：じゃあね！"
+      },
+      "stamp_0410.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]杏：たよっていいからね♪"
+      },
+      "stamp_0411.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]杏：へー"
+      },
+      "stamp_0412.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]司：ショウの時間だ！"
+      },
+      "stamp_0413.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]司：オイィィ！！"
+      },
+      "stamp_0414.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]類：共にいこう！"
+      },
+      "stamp_0415.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]まふゆ：…"
+      },
+      "stamp_0416.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]まふゆ：ひとりになりたい..."
+      },
+      "stamp_0417.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]リン：よろしく！"
+      },
+      "stamp_0418.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]ありがとー！！"
+      },
+      "stamp_0419.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]すごーい！"
+      },
+      "stamp_0420.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]よかった！"
+      },
+      "stamp_0421.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]咲希：おつかれさま！"
+      },
+      "stamp_0422.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]まふゆ：よくわからない"
+      },
+      "stamp_0423.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]類：派手にいこう！"
+      },
+      "stamp_0424.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]愛莉：ここからスタートよ"
+      },
+      "stamp_0425.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]杏：信じるよ！"
+      },
+      "stamp_0426.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]寧々：わたしが一番楽しもう！"
+      },
+      "stamp_0427.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]穂波：全力をつくします！"
+      },
+      "stamp_0428.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]雫：期待に応えるわ"
+      },
+      "stamp_0429.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]冬弥：俺は俺の道を進む"
+      },
+      "stamp_0430.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]絵名：まだ諦めたくない"
+      },
+      "stamp_0431.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]えむ：ポカポカするよ！"
+      },
+      "stamp_0432.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]咲希：うぇ～ん"
+      },
+      "stamp_0433.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]みのり：初めて見た…！"
+      },
+      "stamp_0434.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]チームでがんばろう！"
+      },
+      "stamp_0435.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]連勝していこう！"
+      },
+      "stamp_0436.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]ライブボーナスがない…"
+      },
+      "stamp_0437.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]ライブボーナスあげるね！"
+      },
+      "stamp_0438.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]ありがとう！"
+      },
+      "stamp_0439.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]もう一回行こう！"
+      },
+      "stamp_0440.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]そろそろ落ちる"
+      },
+      "stamp_0441.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]フレンドになろう！"
+      },
+      "stamp_0442.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]またね！"
+      },
+      "stamp_0443.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]一歌：もっと歌っていたいな"
+      },
+      "stamp_0444.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]瑞希：…あーあ"
+      },
+      "stamp_0445.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]志歩：後悔しても知らないよ"
+      },
+      "stamp_0446.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]彰人：いくぞ、お前ら！"
+      },
+      "stamp_0447.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]愛莉：信じて待ちましょ！"
+      },
+      "stamp_0448.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]遥：いただきます"
+      },
+      "stamp_0449.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]類：いいねえ！"
+      },
+      "stamp_0450.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]司：素晴らしいな！"
+      },
+      "stamp_0451.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]奏：こういうことなんだね"
+      },
+      "stamp_0452.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]咲希：わかっちゃった！"
+      },
+      "stamp_0453.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]こはね：もっといける！"
+      },
+      "stamp_0454.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]絵名：やるじゃん"
+      },
+      "stamp_0455.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]穂波：もう１回やってみよう！"
+      },
+      "stamp_0456.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]愛莉：余裕よっ！"
+      },
+      "stamp_0457.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]寧々：死ぬかと思った…"
+      },
+      "stamp_0458.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]志歩：たくさんもらったよ"
+      },
+      "stamp_0459.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]一歌：最後までいこう！"
+      },
+      "stamp_0460.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]まふゆ：う…"
+      },
+      "stamp_0461.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]みのり：歌おうと思いましゅ！"
+      },
+      "stamp_0462.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]わくわく"
+      },
+      "stamp_0463.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]ドキドキした"
+      },
+      "stamp_0464.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]ぎゃあああ！"
+      },
+      "stamp_0465.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]てぇてぇ"
+      },
+      "stamp_0466.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]しゅき…"
+      },
+      "stamp_0467.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]んんんん！"
+      },
+      "stamp_0468.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]イエーイ！"
+      },
+      "stamp_0469.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]はーい！"
+      },
+      "stamp_0470.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]え〜〜〜"
+      },
+      "stamp_0471.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]世界一かわいい！"
+      },
+      "stamp_0472.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]世界一かっこいい！"
+      },
+      "stamp_0473.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]ハイ！ハイ！"
+      },
+      "stamp_0474.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]おい！おい！"
+      },
+      "stamp_0475.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]なになに？"
+      },
+      "stamp_0476.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]ずっと応援する！"
+      },
+      "stamp_0477.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]一生推す！"
+      },
+      "stamp_0478.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]えっ！？"
+      },
+      "stamp_0479.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]もちろん！"
+      },
+      "stamp_0480.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]よろしく！"
+      },
+      "stamp_0481.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]うんうん"
+      },
+      "stamp_0482.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]もっと歌って"
+      },
+      "stamp_0483.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]今来たばっかり！！"
+      },
+      "stamp_0484.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]また会おう！"
+      },
+      "stamp_0485.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]レオ二ミク：その想い大事にしてね"
+      },
+      "stamp_0486.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]モモジャンミク：かわいくいくよっ"
+      },
+      "stamp_0487.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ビビバスミク：ここで止まっていいの？"
+      },
+      "stamp_0488.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ワンダショミク：セカイにようこそ～"
+      },
+      "stamp_0489.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ニーゴミク：はやく来て…"
+      },
+      "stamp_0490.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]杏：やるしかない！"
+      },
+      "stamp_0491.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]類：楽しみだなぁ"
+      },
+      "stamp_0492.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]瑞希：おかしいな…"
+      },
+      "stamp_0493.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]穂波：一緒にやらせて！"
+      },
+      "stamp_0494.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]こはね：任せて！"
+      },
+      "stamp_0495.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]一歌：照れるな"
+      },
+      "stamp_0496.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]みのり：みんなでやろう！"
+      },
+      "stamp_0497.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]冬弥：いい経験になった"
+      },
+      "stamp_0498.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]遥：全力でやろう！"
+      },
+      "stamp_0499.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]えむ：勉強するぞ～！"
+      },
+      "stamp_0500.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]奏：やらなくちゃ"
+      },
+      "stamp_0501.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]一歌：大好きな友達だよ"
+      },
+      "stamp_0502.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]咲希：はりきっていくよ！"
+      },
+      "stamp_0503.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]穂波：あらためてよろしくね"
+      },
+      "stamp_0504.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]志歩：今回だけだよ"
+      },
+      "stamp_0505.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]みのり：同じ空気吸ってる！"
+      },
+      "stamp_0506.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]遥：みんなで乗り越えよう！"
+      },
+      "stamp_0507.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]愛莉：覚悟しなさい！"
+      },
+      "stamp_0508.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]雫：応援するわ"
+      },
+      "stamp_0509.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]こはね：できるかな…"
+      },
+      "stamp_0510.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]杏：最高のイベントを作ろう"
+      },
+      "stamp_0511.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]彰人：真っ向勝負だ！"
+      },
+      "stamp_0512.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]冬弥：照れるな"
+      },
+      "stamp_0513.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]司：オレについてこい！"
+      },
+      "stamp_0514.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]えむ：み～んな笑顔だねっ"
+      },
+      "stamp_0515.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]寧々：ビームの的にするから"
+      },
+      "stamp_0516.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]類：悪くないね"
+      },
+      "stamp_0517.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]奏：25時、ナイトコードで。"
+      },
+      "stamp_0518.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]まふゆ：見つけてくれてありがとう"
+      },
+      "stamp_0519.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]絵名：馬鹿にしやがって"
+      },
+      "stamp_0520.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]瑞希：今を楽しもう♪"
+      },
+      "stamp_0521.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ミク：みんなと歌えてうれしい♪"
+      },
+      "stamp_0522.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]リン：めいっぱい楽しもう"
+      },
+      "stamp_0523.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]レン：ノリノリじゃん！"
+      },
+      "stamp_0524.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ルカ：期待していてくださいね"
+      },
+      "stamp_0525.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]MEIKO：まだまだいくわよ！"
+      },
+      "stamp_0526.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]KAITO：もっと盛り上がろう！"
+      },
+      "stamp_0527.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]えむ：ジャジャーン！"
+      },
+      "stamp_0528.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]こはね：いいんですか？"
+      },
+      "stamp_0529.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]志歩：頼りにしてるよ"
+      },
+      "stamp_0530.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]１"
+      },
+      "stamp_0531.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]２"
+      },
+      "stamp_0532.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]３"
+      },
+      "stamp_0533.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]４"
+      },
+      "stamp_0534.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]５"
+      },
+      "stamp_0535.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]司：ハッピーエンドにするぞ！"
+      },
+      "stamp_0536.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]雫：魔法みたいだわ！"
+      },
+      "stamp_0537.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]絵名：逃げたくない…"
+      },
+      "stamp_0538.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ミク：あ…"
+      },
+      "stamp_0539.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]司：待たせたな！"
+      },
+      "stamp_0540.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]一歌：届いて…！"
+      },
+      "stamp_0541.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]遥：よかった…！"
+      },
+      "stamp_0542.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]瑞希：ボクからも…お願い！"
+      },
+      "stamp_0543.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]彰人：よくわからねえな"
+      },
+      "stamp_0544.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]杏：あー！"
+      },
+      "stamp_0545.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]まふゆ：…あったかいんだ"
+      },
+      "stamp_0546.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]寧々：やるしかないの…！？"
+      },
+      "stamp_0547.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]奏：…楽しいな"
+      },
+      "stamp_0548.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]杏：みんな、大好き！"
+      },
+      "stamp_0549.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]咲希：まだ——できる！"
+      },
+      "stamp_0550.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]冬弥：手加減はしない"
+      },
+      "stamp_0551.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]愛莉：実力を見せてもらうわ"
+      },
+      "stamp_0552.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]瑞希：楽しいよ　すごく"
+      },
+      "stamp_0553.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]志歩：最後まで全力で！"
+      },
+      "stamp_0554.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]絵名：うっ…！"
+      },
+      "stamp_0555.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]冬弥：今度は俺の番だ"
+      },
+      "stamp_0556.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]一歌：挑戦してみたい"
+      },
+      "stamp_0557.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]咲希：一緒にやりたいの！"
+      },
+      "stamp_0558.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]穂波：信じて見守ろう"
+      },
+      "stamp_0559.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]志歩：無理はダメだからね"
+      },
+      "stamp_0560.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]みのり：幸せな時間だった…"
+      },
+      "stamp_0561.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]遥：みんなと走り抜けるよ"
+      },
+      "stamp_0562.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]愛莉：MVPよ！"
+      },
+      "stamp_0563.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]雫：やりきらなくちゃ"
+      },
+      "stamp_0564.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]こはね：絶対勝とう！"
+      },
+      "stamp_0565.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]杏：やっと笑ってくれた"
+      },
+      "stamp_0566.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]彰人：覚悟はできてるな？"
+      },
+      "stamp_0567.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]冬弥：もっと頼ってくれ"
+      },
+      "stamp_0568.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]司：一緒になんとかしよう"
+      },
+      "stamp_0569.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]えむ：おちついてー！！"
+      },
+      "stamp_0570.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]寧々：わたしも力になりたい"
+      },
+      "stamp_0571.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]類：これは…ただの奇跡さ"
+      },
+      "stamp_0572.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]奏：…笑ってほしいんだ"
+      },
+      "stamp_0573.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]まふゆ：もう、自由なんだね"
+      },
+      "stamp_0574.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]絵名：まだ描いてていいかな"
+      },
+      "stamp_0575.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]瑞希：ボクは救われたよ"
+      },
+      "stamp_0576.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ミク：楽しいよ"
+      },
+      "stamp_0577.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]リン：できるって信じてるよ"
+      },
+      "stamp_0578.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]レン：特訓だーっ！"
+      },
+      "stamp_0579.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ルカ：焦らなくていいのよ"
+      },
+      "stamp_0580.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]MEIKO：のんびりしていってね"
+      },
+      "stamp_0581.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]KAITO：イッツショウタイム！"
+      },
+      "stamp_0582.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]リン：グッときちゃった！"
+      },
+      "stamp_0583.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]リン：元気をお届け！"
+      },
+      "stamp_0584.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]リン：最高の相棒だね！"
+      },
+      "stamp_0585.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]リン：ニコニコ笑顔だよっ☆"
+      },
+      "stamp_0586.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]リン：悪くないんじゃない"
+      },
+      "stamp_0587.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]レン：一緒に練習するか"
+      },
+      "stamp_0588.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]レン：どういたしまして"
+      },
+      "stamp_0589.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]レン：オレ達相棒だろ"
+      },
+      "stamp_0590.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]レン：ボクが笑顔にするよ！"
+      },
+      "stamp_0591.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]レン：ひとりじゃないよ"
+      },
+      "stamp_0592.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ルカ：音に正解はないのよ"
+      },
+      "stamp_0593.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ルカ：内緒にしてね？"
+      },
+      "stamp_0594.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ルカ：歌っちゃおっか！"
+      },
+      "stamp_0595.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ルカ：すーすー♪"
+      },
+      "stamp_0596.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ルカ：おもしろそうね♪"
+      },
+      "stamp_0597.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]MEIKO：きっとできるよ"
+      },
+      "stamp_0598.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]MEIKO：いい顔になったわね♪"
+      },
+      "stamp_0599.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]MEIKO：ご注文は？"
+      },
+      "stamp_0600.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]MEIKO：パーッといきましょ！"
+      },
+      "stamp_0601.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]MEIKO：私にかまわないで"
+      },
+      "stamp_0602.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]KAITO：…"
+      },
+      "stamp_0603.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]KAITO：うーん、最高！"
+      },
+      "stamp_0604.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]KAITO：ひどいな～"
+      },
+      "stamp_0605.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]KAITO：次も一緒にやろう"
+      },
+      "stamp_0606.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]KAITO：落ち着け"
+      },
+      "stamp_0607.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]まふゆ：痛いの痛いのとんでけ"
+      },
+      "stamp_0608.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]みのり：ライブいっくよ～！"
+      },
+      "stamp_0609.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]類：大事にしよう"
+      },
+      "stamp_0610.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]こはね：待って～！"
+      },
+      "stamp_0611.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]一歌：ミクと歌いたい…！"
+      },
+      "stamp_0612.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]絵名：お礼にあげる"
+      },
+      "stamp_0613.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]遥：ずっと憧れだよ"
+      },
+      "stamp_0614.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]彰人：何はしゃいでんだ"
+      },
+      "stamp_0615.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]雫：この一瞬のために！"
+      },
+      "stamp_0616.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]司：学びがあったな！"
+      },
+      "stamp_0617.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]えむ：フレーッ！フレーッ！"
+      },
+      "stamp_0618.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]穂波：力が抜けちゃった"
+      },
+      "stamp_0619.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]寧々：落ち着くね…"
+      },
+      "stamp_0620.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]雫：認めてもらえたかしら"
+      },
+      "stamp_0621.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]こはね：今、褒められた！"
+      },
+      "stamp_0622.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]冬弥：くっ…もう一度か…"
+      },
+      "stamp_0623.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]奏：違う…！"
+      },
+      "stamp_0624.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]司：目を背けるな！"
+      },
+      "stamp_0625.png": {
+        "unit": "Other",
+        "name": "[スタンプ]ライブ見よ！"
+      },
+      "stamp_0626.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]志歩：じゃ、始めよっか"
+      },
+      "stamp_0627.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]咲希：もう、迷わない"
+      },
+      "stamp_0628.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]愛莉：ふふ、仲良いのね"
+      },
+      "stamp_0629.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]瑞希：逃げていいんだよ"
+      },
+      "stamp_0630.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]遥：作戦大成功だね"
+      },
+      "stamp_0631.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]寧々：この、歌なら…！"
+      },
+      "stamp_0632.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]穂波：そばにいます"
+      },
+      "stamp_0633.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]杏：本能で、直感で！"
+      },
+      "stamp_0634.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]みのり：アイドルまっしぐらで！"
+      },
+      "stamp_0635.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]類：予知できたよ"
+      },
+      "stamp_0636.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]まふゆ：どうしよう…"
+      },
+      "stamp_0637.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]一歌：一緒なら…！"
+      },
+      "stamp_0638.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]愛莉：とってもおいしいわ♪"
+      },
+      "stamp_0639.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]こはね：…悔しいな"
+      },
+      "stamp_0640.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]えむ：きっといつか…"
+      },
+      "stamp_0641.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]レオニ！"
+      },
+      "stamp_0642.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]モモジャン！"
+      },
+      "stamp_0643.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]ビビバス！"
+      },
+      "stamp_0644.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]ワンダショ！"
+      },
+      "stamp_0645.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]ニーゴ！"
+      },
+      "stamp_0647.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]ライブボーナス交換しよう！"
+      },
+      "stamp_0648.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]ライブボーナスいりません"
+      },
+      "stamp_0649.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]ちょっと抜けるね"
+      },
+      "stamp_0650.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]これで最後！"
+      },
+      "stamp_0651.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]ちょっと待って！"
+      },
+      "stamp_0652.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]気にしないで！"
+      },
+      "stamp_0653.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]おまたせ！"
+      },
+      "stamp_0654.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]おめでとう！"
+      },
+      "stamp_0655.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]間違えた！"
+      },
+      "stamp_0656.png": {
+        "unit": "Other",
+        "name": "[テキストスタンプ]大丈夫だよ！"
+      },
+      "stamp_0657.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ミク：楽しい～☆"
+      },
+      "stamp_0658.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]咲希：おねが～いっ！"
+      },
+      "stamp_0659.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]杏：バッチリ花丸！"
+      },
+      "stamp_0660.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]一歌：これからもよろしく"
+      },
+      "stamp_0661.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]一歌：出会えて良かったな"
+      },
+      "stamp_0662.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]咲希：成長期だし♪"
+      },
+      "stamp_0663.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]穂波：支えさせてほしいな"
+      },
+      "stamp_0664.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]志歩：一緒にやってくれる？"
+      },
+      "stamp_0665.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]みのり：またやりたいな！"
+      },
+      "stamp_0666.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]遥：負けてられないな"
+      },
+      "stamp_0667.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]愛莉：すっごく嬉しいの！"
+      },
+      "stamp_0668.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]雫：甘えてほしいの"
+      },
+      "stamp_0669.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]こはね：ずっと隣で歌いたいから"
+      },
+      "stamp_0670.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]杏：この歌が…大好き"
+      },
+      "stamp_0671.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]彰人：ぶちかますぞ！"
+      },
+      "stamp_0672.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]冬弥：生涯忘れないだろう"
+      },
+      "stamp_0673.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]司：星が…綺麗だな"
+      },
+      "stamp_0674.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]えむ：おいしい顔～☆"
+      },
+      "stamp_0675.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]寧々：勇気をださなくちゃ"
+      },
+      "stamp_0676.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]類：僕は本当に幸せ者だね"
+      },
+      "stamp_0677.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]奏：…手、握ってるね"
+      },
+      "stamp_0678.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]まふゆ：よかったと思う"
+      },
+      "stamp_0679.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]絵名：ずっと待ってるから"
+      },
+      "stamp_0680.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]瑞希：みんなを助けたいんだ"
+      },
+      "stamp_0681.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ミク：バッチリ優勝だよっ☆"
+      },
+      "stamp_0682.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]リン：…調子が狂うだけ"
+      },
+      "stamp_0683.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]レン：すごいすごい！"
+      },
+      "stamp_0684.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ルカ：いつでも笑顔でね♪"
+      },
+      "stamp_0685.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]MEIKO：みんな準備はいい？"
+      },
+      "stamp_0686.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]KAITO：食べていってね！"
+      },
+      "stamp_0687.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]一歌：歌でつながろう"
+      },
+      "stamp_0688.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]咲希：アタシたちらしく！"
+      },
+      "stamp_0689.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]穂波：わたしに任せて"
+      },
+      "stamp_0690.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]志歩：ここから始めよう"
+      },
+      "stamp_0691.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]みのり：絶対諦めない…！"
+      },
+      "stamp_0692.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]遥：私が守るよ"
+      },
+      "stamp_0693.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]愛莉：まだまだいくわよ！"
+      },
+      "stamp_0694.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]雫：一歩ずつ進みましょう"
+      },
+      "stamp_0695.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]こはね：超えたい！"
+      },
+      "stamp_0696.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]杏：この先に行くんだ！"
+      },
+      "stamp_0697.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]彰人：後戻りはしねえ"
+      },
+      "stamp_0698.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]冬弥：力がついてきたな"
+      },
+      "stamp_0699.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]司：この感覚は…！"
+      },
+      "stamp_0700.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]えむ：みんなで考えよう！"
+      },
+      "stamp_0701.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]寧々：負けたくない！"
+      },
+      "stamp_0702.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]類：君の力を引き出すよ"
+      },
+      "stamp_0703.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]奏：願ってもいいかな…"
+      },
+      "stamp_0704.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]まふゆ：みんなといたい"
+      },
+      "stamp_0705.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]絵名：向き合わなきゃ"
+      },
+      "stamp_0706.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]瑞希：ボクも…"
+      },
+      "stamp_0707.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ミク：頑張って！"
+      },
+      "stamp_0708.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]リン：一緒にやろうよ！"
+      },
+      "stamp_0709.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]レン：大丈夫だよ！"
+      },
+      "stamp_0710.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ルカ：見守ってるわ"
+      },
+      "stamp_0711.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]MEIKO：応援するわ！"
+      },
+      "stamp_0712.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]KAITO：力になりたいな"
+      },
+      "stamp_0713.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]彰人：火をつけてやる！"
+      },
+      "stamp_0714.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]志歩：あの姿に…届くように"
+      },
+      "stamp_0715.png": {
+        "unit": "Other",
+        "name": "[スタンプ]Happy Halloween"
+      },
+      "stamp_0716.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]雫：気持ちはわかるわ"
+      },
+      "stamp_0717.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]KAITO：手放すなよ"
+      },
+      "stamp_0718.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]司：どわーっ！"
+      },
+      "stamp_0719.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]彰人：ハードな設定だな"
+      },
+      "stamp_0720.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]みのり：どうぞどうぞっ！"
+      },
+      "stamp_0721.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]奏：…嬉しかったな"
+      },
+      "stamp_0722.png": {
+        "unit": "Other",
+        "name": "[スタンプ]Merry Christmas"
+      },
+      "stamp_0723.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]瑞希：大満足だよ！"
+      },
+      "stamp_0724.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]MEIKO：支えるわ"
+      },
+      "stamp_0725.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]類：原因は一体…"
+      },
+      "stamp_0726.png": {
+        "unit": "Other",
+        "name": "[スタンプ]Happy New Year"
+      },
+      "stamp_0727.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]こはね：私も負けません！"
+      },
+      "stamp_0728.png": {
+        "unit": "Other",
+        "name": "[スタンプ]Happy Valentine"
+      },
+      "stamp_0729.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]穂波：みんなを導くんだ…！"
+      },
+      "stamp_0730.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]みのり：だ、大丈夫ですかっ？"
+      },
+      "stamp_0731.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]奏：…！"
+      },
+      "stamp_0732.png": {
+        "unit": "Other",
+        "name": "[スタンプ]Happy White Day"
+      },
+      "stamp_0733.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]レン：かっこいいな！"
+      },
+      "stamp_0734.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]冬弥：俺は戦える"
+      },
+      "stamp_0735.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]彰人：ビビるな…！"
+      },
+      "stamp_0736.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]絵名：あと５分…"
+      },
+      "stamp_0737.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]咲希：どうしたらいいんだろ"
+      },
+      "stamp_0738.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]杏：私が勝つよ"
+      },
+      "stamp_0739.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ルカ：気になるでしょ？"
+      },
+      "stamp_0740.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]えむ：むむむむむ～"
+      },
+      "stamp_0741.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ミク：こんにちは！"
+      },
+      "stamp_0742.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ミク：ありがとう！"
+      },
+      "stamp_0743.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]リン：お願い…！"
+      },
+      "stamp_0744.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]レン：来たよ！"
+      },
+      "stamp_0745.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ルカ：うーん…"
+      },
+      "stamp_0746.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]MEIKO：ふふっ"
+      },
+      "stamp_0747.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]KAITO：ん？"
+      },
+      "stamp_0748.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ミク：ごめん"
+      },
+      "stamp_0749.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]一歌：よしっ"
+      },
+      "stamp_0750.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]咲希：えーん"
+      },
+      "stamp_0751.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]穂波：わあ…！"
+      },
+      "stamp_0752.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]志歩：だめ"
+      },
+      "stamp_0753.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ミク：頑張って！"
+      },
+      "stamp_0754.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]みのり：やるぞ～！"
+      },
+      "stamp_0755.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]遥：ううっ…"
+      },
+      "stamp_0756.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]愛莉：むっ"
+      },
+      "stamp_0757.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]雫：うふふ"
+      },
+      "stamp_0758.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ミク：オッケー"
+      },
+      "stamp_0759.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]こはね：美味しい…！"
+      },
+      "stamp_0760.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]杏：おやすみ"
+      },
+      "stamp_0761.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]彰人：おいおい"
+      },
+      "stamp_0762.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]冬弥：う…"
+      },
+      "stamp_0763.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ミク：わーいっ☆"
+      },
+      "stamp_0764.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]司：ふふん"
+      },
+      "stamp_0765.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]えむ：かわいい～！"
+      },
+      "stamp_0766.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]寧々：じー…"
+      },
+      "stamp_0767.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]類：仕方がないなあ"
+      },
+      "stamp_0768.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ミク：！"
+      },
+      "stamp_0769.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]奏：うーん…"
+      },
+      "stamp_0770.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]まふゆ：なに？"
+      },
+      "stamp_0771.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]絵名：…"
+      },
+      "stamp_0772.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]瑞希：べーっ"
+      },
+      "stamp_0773.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]咲希：あけおめ～！"
+      },
+      "stamp_0774.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]愛莉：はいどうぞ！"
+      },
+      "stamp_0775.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]こはね：あけましておめでとう"
+      },
+      "stamp_0776.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]寧々：縁起がいいかも"
+      },
+      "stamp_0777.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]瑞希：ありがとね♪"
+      },
+      "stamp_0778.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]穂波：一緒に頑張ろうね"
+      },
+      "stamp_0779.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]雫：素敵ね！"
+      },
+      "stamp_0780.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]彰人：しまった…"
+      },
+      "stamp_0781.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]司：行け！"
+      },
+      "stamp_0782.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]絵名：おめでと"
+      },
+      "stamp_0783.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]リン：わたしとそっくり！"
+      },
+      "stamp_0784.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]レン：一緒に遊ぼう！"
+      },
+      "stamp_0785.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ルカ：一緒に食べましょう"
+      },
+      "stamp_0786.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]MEIKO：ぴょんぴょん♪"
+      },
+      "stamp_0787.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]KAITO：まだかな…"
+      },
+      "stamp_0788.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]志歩：…ハッピーハロウィン"
+      },
+      "stamp_0789.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]みのり：お菓子だよ～！"
+      },
+      "stamp_0790.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]冬弥：いたずらは駄目だぞ"
+      },
+      "stamp_0791.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]えむ：早くもらいたいな！"
+      },
+      "stamp_0792.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]まふゆ：…トリックオアトリート"
+      },
+      "stamp_0793.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]一歌：賑やかになったね"
+      },
+      "stamp_0794.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]遥：準備できたよ"
+      },
+      "stamp_0795.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]杏：サンタ来るかな！？"
+      },
+      "stamp_0796.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]類：メリークリスマス！"
+      },
+      "stamp_0797.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]奏：もうだめ…"
+      },
+      "stamp_0798.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]みのり：じゃじゃ～ん！"
+      },
+      "stamp_0799.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]遥：任せてください"
+      },
+      "stamp_0800.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]まふゆ：…ありがとう"
+      },
+      "stamp_0801.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]こはね：最高に楽しいから！"
+      },
+      "stamp_0802.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]司：ぬうおおおおお！"
+      },
+      "stamp_0803.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]リン：嬉しい～っ！"
+      },
+      "stamp_0804.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]愛莉：憧れの景色に…！"
+      },
+      "stamp_0805.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]冬弥：いらっしゃいませ…！"
+      },
+      "stamp_0806.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ミク：見守ってるよ"
+      },
+      "stamp_0807.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]えむ：はい、ぎゅっ！"
+      },
+      "stamp_0808.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]遥：負荷を上げるよ"
+      },
+      "stamp_0809.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]一歌：歌ってほしい"
+      },
+      "stamp_0810.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]一歌：いつでも力になるよ"
+      },
+      "stamp_0811.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]咲希：すごいすご～い！"
+      },
+      "stamp_0812.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]穂波：まだやれます"
+      },
+      "stamp_0813.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]志歩：かわいい…"
+      },
+      "stamp_0814.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]みのり：モアモアジャンプしたい！"
+      },
+      "stamp_0815.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]遥：一緒に行こう！"
+      },
+      "stamp_0816.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]愛莉：スーパーアイドルよ！"
+      },
+      "stamp_0817.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]雫：勇気をもらったわ"
+      },
+      "stamp_0818.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]こはね：この壁を壊すんだ！"
+      },
+      "stamp_0819.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]杏：追いつくから！"
+      },
+      "stamp_0820.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]彰人：こじ開けるぞ！"
+      },
+      "stamp_0821.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]冬弥：信じています"
+      },
+      "stamp_0822.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]司：光栄です！！"
+      },
+      "stamp_0823.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]えむ：モリモリやるよ～！"
+      },
+      "stamp_0824.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]寧々：親近感わくかも"
+      },
+      "stamp_0825.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]類：…面白いな"
+      },
+      "stamp_0826.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]奏：一緒に探そう"
+      },
+      "stamp_0827.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]まふゆ：捨てたくない"
+      },
+      "stamp_0828.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]絵名：一歩ずつ進もう"
+      },
+      "stamp_0829.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]瑞希：頑張ってみるよ"
+      },
+      "stamp_0830.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ミク：私に見せてよ"
+      },
+      "stamp_0831.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]リン：お願いしま～す♪"
+      },
+      "stamp_0832.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]レン：かっこよく決まったね"
+      },
+      "stamp_0833.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ルカ：一緒にすやすやしたいわ"
+      },
+      "stamp_0834.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]MEIKO：きっと助かったはずよ"
+      },
+      "stamp_0835.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]KAITO：え、えっと…"
+      },
+      "stamp_0836.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]寧々：わたしの歌で…！"
+      },
+      "stamp_0837.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]瑞希：……ごめんね"
+      },
+      "stamp_0838.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]彰人：世界を見てみてえ"
+      },
+      "stamp_0839.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]一歌：HAPPY BIRTHDAY"
+      },
+      "stamp_0840.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]咲希：HAPPY BIRTHDAY"
+      },
+      "stamp_0841.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]穂波：HAPPY BIRTHDAY"
+      },
+      "stamp_0842.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]志歩：HAPPY BIRTHDAY"
+      },
+      "stamp_0843.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]みのり：HAPPY BIRTHDAY"
+      },
+      "stamp_0844.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]遥：HAPPY BIRTHDAY"
+      },
+      "stamp_0845.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]愛莉：HAPPY BIRTHDAY"
+      },
+      "stamp_0846.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]雫：HAPPY BIRTHDAY"
+      },
+      "stamp_0847.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]こはね：HAPPY BIRTHDAY"
+      },
+      "stamp_0848.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]杏：HAPPY BIRTHDAY"
+      },
+      "stamp_0849.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]彰人：HAPPY BIRTHDAY"
+      },
+      "stamp_0850.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]冬弥：HAPPY BIRTHDAY"
+      },
+      "stamp_0851.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]司：HAPPY BIRTHDAY"
+      },
+      "stamp_0852.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]えむ：HAPPY BIRTHDAY"
+      },
+      "stamp_0853.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]寧々：HAPPY BIRTHDAY"
+      },
+      "stamp_0854.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]類：HAPPY BIRTHDAY"
+      },
+      "stamp_0855.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]奏：HAPPY BIRTHDAY"
+      },
+      "stamp_0856.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]まふゆ：HAPPY BIRTHDAY"
+      },
+      "stamp_0857.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]絵名：HAPPY BIRTHDAY"
+      },
+      "stamp_0858.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]瑞希：HAPPY BIRTHDAY"
+      },
+      "stamp_0859.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ミク：HAPPY ANNIVERSARY"
+      },
+      "stamp_0860.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]リン：HAPPY ANNIVERSARY"
+      },
+      "stamp_0861.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]レン：HAPPY ANNIVERSARY"
+      },
+      "stamp_0862.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ルカ：HAPPY ANNIVERSARY"
+      },
+      "stamp_0863.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]MEIKO：HAPPY ANNIVERSARY"
+      },
+      "stamp_0864.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]KAITO：HAPPY ANNIVERSARY"
+      },
+      "stamp_0865.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]咲希：せーのっ！"
+      },
+      "stamp_0866.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]志歩：…綺麗だね"
+      },
+      "stamp_0867.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]寧々：これが今の実力"
+      },
+      "stamp_0868.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]絵名：一緒にいよう"
+      },
+      "stamp_0869.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]雫：背負いたい！"
+      },
+      "stamp_0870.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]類：それが僕の役目だ"
+      },
+      "stamp_0871.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]彰人：いいスタートかもな"
+      },
+      "stamp_0872.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]冬弥：心が震えるな"
+      },
+      "stamp_0873.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]奏：…着こなせるかな？"
+      },
+      "stamp_0874.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ミク：私の想い、届くといいな"
+      },
+      "stamp_0875.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]雫：ひと針ひと針、丁寧に"
+      },
+      "stamp_0876.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]遥：もう折れない"
+      },
+      "stamp_0877.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]穂波：めでたしめでたし"
+      },
+      "stamp_0878.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]彰人：ついてこいよ"
+      },
+      "stamp_0879.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]冬弥：会えてよかった"
+      },
+      "stamp_0880.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]司：いい笑顔だな！"
+      },
+      "stamp_0881.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]類：とっておきだよ"
+      },
+      "stamp_0882.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]咲希：いつもありがとう！"
+      },
+      "stamp_0883.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]司：お前もヒーローだな！"
+      },
+      "stamp_0884.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]奏：待ってて"
+      },
+      "stamp_0885.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]志歩：最高に楽しい…！"
+      },
+      "stamp_0886.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]えむ：挑戦する価値はあります"
+      },
+      "stamp_0887.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]まふゆ：信じたい…"
+      },
+      "stamp_0888.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]愛莉：ハートを胸に！"
+      },
+      "stamp_0889.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]こはね：あの熱さを私達で…！"
+      },
+      "stamp_0890.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]類：限界を超えよう"
+      },
+      "stamp_0891.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]穂波：わたし、今…"
+      },
+      "stamp_0892.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]みのり：ファンになりました！"
+      },
+      "stamp_0893.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]杏：聴かせてよ！"
+      },
+      "stamp_0894.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]瑞希：めちゃくちゃ照れる…"
+      },
+      "stamp_0895.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]司：ライバルとして！"
+      },
+      "stamp_0896.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]杏：歌いまくるぞ～！"
+      },
+      "stamp_0897.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]一歌：夢みたいだな…"
+      },
+      "stamp_0898.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]雫：こっちに来て！"
+      },
+      "stamp_0899.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]一歌：いってきます！"
+      },
+      "stamp_0900.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]咲希：大丈夫だよ！"
+      },
+      "stamp_0901.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]穂波：強くなろう"
+      },
+      "stamp_0902.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]志歩：みんなと行くんだ"
+      },
+      "stamp_0903.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]みのり：一緒に深呼吸です！"
+      },
+      "stamp_0904.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]遥：休憩しちゃうんだ？"
+      },
+      "stamp_0905.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]愛莉：頑張りなさい"
+      },
+      "stamp_0906.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]雫：最高のステージにしよう"
+      },
+      "stamp_0907.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]こはね：みんな行こう、一緒に"
+      },
+      "stamp_0908.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]杏：新しい伝説を始めるよ"
+      },
+      "stamp_0909.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]彰人：燃え尽きるまで！"
+      },
+      "stamp_0910.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]冬弥：俺達の夢を、叶えよう"
+      },
+      "stamp_0911.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]司：信じるだけだ"
+      },
+      "stamp_0912.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]えむ：あたしも協力するよ☆"
+      },
+      "stamp_0913.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]寧々：よかったね"
+      },
+      "stamp_0914.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]類：演出家パワ～をお届けだ"
+      },
+      "stamp_0915.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]奏：おかえり"
+      },
+      "stamp_0916.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]まふゆ：大事だから"
+      },
+      "stamp_0917.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]絵名：大切な友達なの！！"
+      },
+      "stamp_0918.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]瑞希：ただいま！"
+      },
+      "stamp_0919.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ミク：輝いてるね"
+      },
+      "stamp_0920.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]リン：すごいなあ…"
+      },
+      "stamp_0921.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]レン：音楽の力ってすごいな"
+      },
+      "stamp_0922.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ルカ：ガツンとぶつけちゃえ！"
+      },
+      "stamp_0923.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]MEIKO：最高のアイドルよ！"
+      },
+      "stamp_0924.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]KAITO：想いを殺そうとしたな"
+      },
+      "stamp_0925.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]絵名：…楽しい"
+      },
+      "stamp_0926.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]寧々：応えなきゃ！"
+      },
+      "stamp_0927.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]彰人：ここからが勝負だ"
+      },
+      "stamp_0928.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]咲希：全力フルパワー♪"
+      },
+      "stamp_0929.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]まふゆ：ゲームクリアだね"
+      },
+      "stamp_0930.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]遥：できるよ！"
+      },
+      "stamp_0931.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]みのり：笑顔になれるように"
+      },
+      "stamp_0932.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]奏：なんだろう…"
+      },
+      "stamp_0933.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]冬弥：俺達が勝たせてもらう"
+      },
+      "stamp_0934.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]司：喰らえ～！！"
+      },
+      "stamp_0935.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]志歩：はしゃぎすぎ"
+      },
+      "stamp_0936.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]えむ：どどどどういうこと！？"
+      },
+      "stamp_0937.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]絵名：ダメ元で！"
+      },
+      "stamp_0938.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]愛莉：わたし　泣いて…"
+      },
+      "stamp_0939.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]瑞希：難しいなあ"
+      },
+      "stamp_0940.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ミク：届いてるよ"
+      },
+      "stamp_0941.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]類：僕でよければ"
+      },
+      "stamp_0942.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]杏：望むところ！"
+      },
+      "stamp_0943.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ミク：一緒に届けられるね"
+      },
+      "stamp_0944.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]穂波：変わらないな"
+      },
+      "stamp_0945.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]こはね：会ってみよう"
+      },
+      "stamp_0946.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]リン：踊りたくなっちゃった！"
+      },
+      "stamp_0947.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]レン：しっかり見てて！"
+      },
+      "stamp_0948.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]瑞希：ありがと！"
+      },
+      "stamp_0949.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ルカ：きっと大丈夫よ"
+      },
+      "stamp_0950.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]司：忘れないでくれ…！"
+      },
+      "stamp_0951.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]みのり：皆さんの安全を守ります！"
+      },
+      "stamp_0952.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]絵名：…綺麗だな"
+      },
+      "stamp_0953.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]KAITO：最高の歌を"
+      },
+      "stamp_0954.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]一歌：…これでいいんだ"
+      },
+      "stamp_0955.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]遥：行ってくるね"
+      },
+      "stamp_0956.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]MEIKO：あとはまかせて"
+      },
+      "stamp_0957.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ルカ：パーティースタート！"
+      },
+      "stamp_0958.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]彰人：どうなってんだよ…！"
+      },
+      "stamp_0959.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]寧々：待って～～～！"
+      },
+      "stamp_0960.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]愛莉：ピンチはチャンス！"
+      },
+      "stamp_0961.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]一歌：この一瞬を…一緒に！"
+      },
+      "stamp_0962.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]咲希：これから先もずっと…！"
+      },
+      "stamp_0963.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]穂波：決めて…！"
+      },
+      "stamp_0964.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]志歩：Leo/needの音楽を！"
+      },
+      "stamp_0965.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]みのり：みんなのおかげだよ！"
+      },
+      "stamp_0966.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]遥：届いてる…！"
+      },
+      "stamp_0967.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]愛莉：ハッピーをお裾分けよ！"
+      },
+      "stamp_0968.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]雫：頑張って！"
+      },
+      "stamp_0969.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]こはね：みんなで走っていこう！"
+      },
+      "stamp_0970.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]杏：ギア上げなきゃね！"
+      },
+      "stamp_0971.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]彰人：これが世界…！"
+      },
+      "stamp_0972.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]冬弥：熱い…！"
+      },
+      "stamp_0973.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]司：当然の結果だ！"
+      },
+      "stamp_0974.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]えむ：この景色が大好き"
+      },
+      "stamp_0975.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]寧々：信じてくれてありがとう"
+      },
+      "stamp_0976.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]類：最高の演技をしてくれ"
+      },
+      "stamp_0977.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]奏：絶対に探しに行くよ"
+      },
+      "stamp_0978.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]まふゆ：無理はしないで"
+      },
+      "stamp_0979.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]絵名：今まで、ありがとね"
+      },
+      "stamp_0980.png": {
+        "unit": "Nightcord_25ji",
+        "name": "[スタンプ]瑞希：ボクもいつか…"
+      },
+      "stamp_0981.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ミク：これが、みんなの…"
+      },
+      "stamp_0982.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]リン：今のいい感じ！"
+      },
+      "stamp_0983.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]レン：楽しかった…！"
+      },
+      "stamp_0984.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]ルカ：停滞しているわね"
+      },
+      "stamp_0985.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]MEIKO：よく来たわね～！"
+      },
+      "stamp_0986.png": {
+        "unit": "Virtual_Singer",
+        "name": "[スタンプ]KAITO：努力の成果だね"
+      },
+      "stamp_0987.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]こっち見て！（一歌）"
+      },
+      "stamp_0988.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]こっち見て！（咲希）"
+      },
+      "stamp_0989.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]こっち見て！（穂波）"
+      },
+      "stamp_0990.png": {
+        "unit": "Leo_need",
+        "name": "[スタンプ]こっち見て！（志歩）"
+      },
+      "stamp_0991.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]こっち見て！（みのり）"
+      },
+      "stamp_0992.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]こっち見て！（遥）"
+      },
+      "stamp_0993.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]こっち見て！（愛莉）"
+      },
+      "stamp_0994.png": {
+        "unit": "More_More_Jump",
+        "name": "[スタンプ]こっち見て！（雫）"
+      },
+      "stamp_0995.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]こっち見て！（こはね）"
+      },
+      "stamp_0996.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]こっち見て！（杏）"
+      },
+      "stamp_0997.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]こっち見て！（彰人）"
+      },
+      "stamp_0998.png": {
+        "unit": "Vivid_Bad_Squad",
+        "name": "[スタンプ]こっち見て！（冬弥）"
+      },
+      "stamp_0999.png": {
+        "unit": "Wonderlands_Showtime",
+        "name": "[スタンプ]こっち見て！（司）"
+      }
+    }
   }
 }
