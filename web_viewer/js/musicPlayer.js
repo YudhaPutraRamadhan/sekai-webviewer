@@ -49,7 +49,7 @@ async function initMusicPlayer() {
   });
 
   try {
-    const res = await fetch('music_catalog.json?v=1');
+    const res = await fetch('music_catalog.json?v=2');
     if (!res.ok) return;
     const data = await res.json();
     musicCatalog = data.tracks || [];
