@@ -10,9 +10,11 @@ requirements.txt
 # ==========================================
 output/
 web_viewer/models/
+web_viewer/live2d/
 web_viewer/debug_tex/
 *.glb
 *.gltf
+*.moc3
 *.bundle
 temp_*
 

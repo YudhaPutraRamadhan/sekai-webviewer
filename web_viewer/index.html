@@ -12,6 +12,10 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <!-- Live2D Cubism 4 Core + PixiJS + pixi-live2d-display -->
+  <script src="https://cubism.live2d.com/sdk-web/cubismcore/live2dcubismcore.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pixi.js@6.5.10/dist/browser/pixi.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pixi-live2d-display@0.4.0/dist/cubism4.min.js"></script>
   
   <link rel="stylesheet" href="css/styles.css?v=2" />
 </head>
@@ -43,6 +47,9 @@
       </button>
       <button onclick="switchSection('mysekai')" id="nav-btn-mysekai" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all bg-indigo-600 text-white shadow-md">
         <i data-lucide="smile" class="w-3.5 h-3.5"></i> MySEKAI Chibi (3D)
+      </button>
+      <button onclick="switchSection('live2d')" id="nav-btn-live2d" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all text-slate-400 hover:text-white">
+        <i data-lucide="layers" class="w-3.5 h-3.5"></i> Live2D
       </button>
       <button onclick="switchSection('live3d')" id="nav-btn-live3d" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all text-slate-400 hover:text-white">
         <i data-lucide="sparkle" class="w-3.5 h-3.5"></i> 3D Live Models
@@ -488,6 +495,64 @@
     </section>
 
     <!-- ========================================== -->
+    <!-- SECTION 2B: LIVE2D VIEWER (CUBISM 4)       -->
+    <!-- ========================================== -->
+    <section id="section-live2d" class="relative w-full h-full overflow-hidden hidden flex flex-col md:flex-row">
+      <!-- Live2D Canvas Stage -->
+      <div id="live2d-canvas-wrap" class="relative flex-1 h-full overflow-hidden bg-[#0b0e17]">
+        <canvas id="live2d-canvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+
+        <!-- Active Model Badge -->
+        <div id="live2d-active-badge" class="hidden absolute top-4 left-4 z-10 px-3.5 py-2 rounded-xl glass-panel border border-slate-700/80 shadow-lg"></div>
+
+        <!-- Empty State -->
+        <div id="live2d-empty-state" class="pointer-events-none absolute inset-0 flex items-center justify-center z-10">
+          <div class="px-6 py-4 rounded-2xl bg-slate-900/85 border border-slate-700/80 text-center shadow-xl backdrop-blur-sm max-w-xs">
+            <div class="text-sm font-bold text-white">Live2D Viewer</div>
+            <div class="text-xs text-slate-400 mt-1">Pilih model di panel kanan untuk memuat Live2D, motion, dan facial.</div>
+          </div>
+        </div>
+
+        <!-- Loading State -->
+        <div id="live2d-loading-state" class="hidden pointer-events-none absolute inset-0 flex items-center justify-center z-20 bg-slate-950/50 backdrop-blur-xs">
+          <div class="px-5 py-3 rounded-xl bg-slate-900 border border-sky-500/40 text-xs font-semibold text-sky-300 shadow-xl">
+            Memuat model Live2D...
+          </div>
+        </div>
+
+        <!-- Bottom Stage Controls -->
+        <div class="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 glass-panel px-4 py-2 rounded-2xl border border-slate-700/80 flex items-center gap-3 shadow-2xl">
+          <button id="btn-live2d-playpause" onclick="toggleLive2DPlayPause()" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white" title="Play / Pause">
+            <i data-lucide="pause" class="w-4 h-4"></i>
+          </button>
+          <button onclick="setLive2DZoom(live2dZoom - 0.15)" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200">-</button>
+          <input id="live2d-zoom-slider" type="range" min="40" max="280" value="100" oninput="setLive2DZoom(this.value / 100)" class="w-24 accent-sky-500 cursor-pointer">
+          <button onclick="setLive2DZoom(live2dZoom + 0.15)" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200">+</button>
+          <span id="live2d-zoom-label" class="text-[11px] font-mono text-slate-300 w-10 text-center">100%</span>
+          <button onclick="resetLive2DView()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300" title="Reset View">Reset</button>
+          <button onclick="captureLive2DSnapshot()" class="p-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white" title="Capture PNG">
+            <i data-lucide="camera" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Inspector Panel (Models / Motions / Facials / Scene) -->
+      <aside class="w-full md:w-88 lg:w-96 h-72 md:h-full min-h-0 overflow-hidden glass-panel border-t md:border-t-0 md:border-l border-slate-800 flex flex-col z-20">
+        <div class="p-3 border-b border-slate-800 space-y-2.5">
+          <div class="flex items-center gap-1 bg-slate-900/90 p-1 rounded-xl border border-slate-800">
+            <button id="live2d-tab-models" onclick="switchLive2DTab('models')" class="flex-1 py-2 text-[11px] font-bold rounded-lg bg-sky-600 text-white shadow-sm transition-all">Models</button>
+            <button id="live2d-tab-motions" onclick="switchLive2DTab('motions')" class="flex-1 py-2 text-[11px] font-semibold rounded-lg text-slate-400 hover:text-white transition-all">Motions</button>
+            <button id="live2d-tab-facials" onclick="switchLive2DTab('facials')" class="flex-1 py-2 text-[11px] font-semibold rounded-lg text-slate-400 hover:text-white transition-all">Facials</button>
+            <button id="live2d-tab-scene" onclick="switchLive2DTab('scene')" class="flex-1 py-2 text-[11px] font-semibold rounded-lg text-slate-400 hover:text-white transition-all">Scene</button>
+          </div>
+          <input id="live2d-panel-search" type="text" oninput="renderLive2DPanel()" placeholder="Cari model, motion, atau facial..."
+                 class="w-full px-3 py-1.5 rounded-xl bg-slate-900/80 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-500">
+        </div>
+        <div id="live2d-panel-body" class="flex-1 overflow-y-auto p-3 space-y-2"></div>
+      </aside>
+    </section>
+
+    <!-- ========================================== -->
     <!-- SECTION 3: 3D LIVE DANCE MODELS VIEWER     -->
     <!-- ========================================== -->
     <section id="section-live3d" class="relative w-full h-full hidden">
@@ -794,9 +859,10 @@
   <script src="js/mysekai/expressions.js?v=4"></script>
   <script src="js/mysekai/catalog.js?v=3"></script>
   <script src="js/three/viewer3d.js?v=5"></script>
-  <script src="js/navigation.js?v=2"></script>
+  <script src="js/navigation.js?v=3"></script>
   <script src="js/galleries/cardsAndStamps.js?v=6"></script>
   <script src="js/musicPlayer.js?v=6"></script>
+  <script src="js/live2d/live2dViewer.js?v=1"></script>
   <script src="js/app.js?v=4"></script>
 </body>
 </html>

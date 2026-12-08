@@ -1,0 +1,422 @@
+// Live2D Viewer (Cubism 4 Core + PixiJS + pixi-live2d-display)
+let live2dApp = null;
+let live2dModel = null;
+let live2dCatalog = null;
+let activeLive2DEntry = null;
+let activeLive2DTab = 'models';
+let activeMotionName = '';
+let activeFacialName = '';
+let live2dZoom = 1.0;
+let live2dBaseScale = 1.0;
+let live2dIsPaused = false;
+let live2dAutoBlink = true;
+let live2dAutoBreath = true;
+let live2dLookAtCursor = true;
+let live2dPhysicsEnabled = true;
+let live2dBgColor = '#0b0e17';
+let live2dDragging = false;
+let live2dDragOffset = { x: 0, y: 0 };
+
+async function initLive2DViewer() {
+  if (!live2dCatalog) {
+    try {
+      const res = await fetch('live2d_catalog.json?v=1');
+      if (res.ok) live2dCatalog = await res.json();
+    } catch (e) {
+      console.warn('[Live2D] Failed to load live2d_catalog.json:', e);
+    }
+  }
+
+  const canvas = document.getElementById('live2d-canvas');
+  const wrap = document.getElementById('live2d-canvas-wrap');
+  if (!canvas || !wrap) return;
+
+  if (!live2dApp && typeof PIXI !== 'undefined') {
+    window.PIXI = PIXI;
+    live2dApp = new PIXI.Application({
+      view: canvas,
+      width: wrap.clientWidth || 800,
+      height: wrap.clientHeight || 600,
+      backgroundAlpha: 0,
+      antialias: true,
+      autoStart: true,
+      resolution: Math.min(window.devicePixelRatio || 1, 2),
+      autoDensity: true,
+    });
+
+    canvas.addEventListener('wheel', (e) => {
+      if (!live2dModel) return;
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 0.1 : -0.1;
+      setLive2DZoom(live2dZoom + delta);
+    }, { passive: false });
+
+    canvas.addEventListener('pointerdown', (e) => {
+      if (!live2dModel) return;
+      live2dDragging = true;
+      live2dDragOffset.x = e.clientX - live2dModel.x;
+      live2dDragOffset.y = e.clientY - live2dModel.y;
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (live2dDragging && live2dModel) {
+        live2dModel.x = e.clientX - live2dDragOffset.x;
+        live2dModel.y = e.clientY - live2dDragOffset.y;
+        return;
+      }
+      if (live2dModel && live2dLookAtCursor && currentSection === 'live2d') {
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          live2dModel.focus(e.clientX - rect.left, e.clientY - rect.top);
+        }
+      }
+    });
+
+    window.addEventListener('pointerup', () => {
+      live2dDragging = false;
+    });
+
+    window.addEventListener('resize', onWindowResizeLive2D);
+  } else if (live2dApp) {
+    live2dApp.start();
+    onWindowResizeLive2D();
+  }
+
+  renderLive2DPanel();
+}
+
+function pauseLive2DLoop() {
+  if (live2dApp) live2dApp.stop();
+}
+
+function onWindowResizeLive2D() {
+  const wrap = document.getElementById('live2d-canvas-wrap');
+  if (!wrap || !live2dApp) return;
+  const w = wrap.clientWidth || 800;
+  const h = wrap.clientHeight || 600;
+  live2dApp.renderer.resize(w, h);
+  if (live2dModel) fitLive2DModel(false);
+}
+
+function fitLive2DModel(resetZoom = true) {
+  const wrap = document.getElementById('live2d-canvas-wrap');
+  if (!wrap || !live2dModel) return;
+  const w = wrap.clientWidth || 800;
+  const h = wrap.clientHeight || 600;
+  const bounds = live2dModel.getLocalBounds();
+  const mw = bounds.width || 1000;
+  const mh = bounds.height || 1500;
+  live2dBaseScale = Math.min((w * 0.72) / mw, (h * 0.92) / mh);
+  if (resetZoom) live2dZoom = 1.0;
+  const scale = live2dBaseScale * live2dZoom;
+  live2dModel.scale.set(scale);
+  live2dModel.anchor.set(0.5, 0.5);
+  live2dModel.x = w / 2;
+  live2dModel.y = h * 0.52;
+  const slider = document.getElementById('live2d-zoom-slider');
+  const lbl = document.getElementById('live2d-zoom-label');
+  if (slider) slider.value = String(Math.round(live2dZoom * 100));
+  if (lbl) lbl.textContent = `${Math.round(live2dZoom * 100)}%`;
+}
+
+function setLive2DZoom(val) {
+  live2dZoom = Math.max(0.4, Math.min(2.8, parseFloat(val) || 1.0));
+  if (live2dModel) {
+    live2dModel.scale.set(live2dBaseScale * live2dZoom);
+  }
+  const slider = document.getElementById('live2d-zoom-slider');
+  const lbl = document.getElementById('live2d-zoom-label');
+  if (slider) slider.value = String(Math.round(live2dZoom * 100));
+  if (lbl) lbl.textContent = `${Math.round(live2dZoom * 100)}%`;
+}
+
+function resetLive2DView() {
+  fitLive2DModel(true);
+}
+
+function toggleLive2DPlayPause() {
+  live2dIsPaused = !live2dIsPaused;
+  if (live2dModel) {
+    live2dModel.autoUpdate = !live2dIsPaused;
+  }
+  const btn = document.getElementById('btn-live2d-playpause');
+  if (btn) {
+    btn.innerHTML = live2dIsPaused
+      ? '<i data-lucide="play" class="w-4 h-4"></i>'
+      : '<i data-lucide="pause" class="w-4 h-4"></i>';
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+  }
+}
+
+async function loadLive2DModel(modelId) {
+  if (!live2dCatalog || !live2dCatalog.models) return;
+  const entry = live2dCatalog.models.find(m => m.id === modelId);
+  if (!entry || !live2dApp) return;
+
+  const emptyEl = document.getElementById('live2d-empty-state');
+  const loadingEl = document.getElementById('live2d-loading-state');
+  const badgeEl = document.getElementById('live2d-active-badge');
+  if (emptyEl) emptyEl.classList.add('hidden');
+  if (loadingEl) loadingEl.classList.remove('hidden');
+
+  activeLive2DEntry = entry;
+  activeMotionName = '';
+  activeFacialName = '';
+  renderLive2DPanel();
+
+  try {
+    if (live2dModel) {
+      live2dApp.stage.removeChild(live2dModel);
+      live2dModel.destroy({ children: true });
+      live2dModel = null;
+    }
+
+    const model = await PIXI.live2d.Live2DModel.from(entry.model3, {
+      autoInteract: false,
+      autoUpdate: !live2dIsPaused,
+    });
+
+    live2dModel = model;
+    live2dApp.stage.addChild(model);
+    fitLive2DModel(true);
+    applyLive2DSceneSettings();
+
+    if (badgeEl) {
+      badgeEl.classList.remove('hidden');
+      badgeEl.innerHTML = `
+        <div class="text-xs font-bold text-white">${entry.name}</div>
+        <div class="text-[10px] text-sky-300 font-mono">${entry.id} • ${entry.motions.length} motions • ${entry.facials.length} facials</div>
+      `;
+    }
+  } catch (err) {
+    console.error('[Live2D] Failed to load model:', err);
+  } finally {
+    if (loadingEl) loadingEl.classList.add('hidden');
+  }
+}
+
+async function playLive2DMotionFile(kind, name, relFile) {
+  if (!live2dModel || !activeLive2DEntry) return;
+  const baseDir = activeLive2DEntry.model3.substring(0, activeLive2DEntry.model3.lastIndexOf('/'));
+  const url = `${baseDir}/${relFile}`;
+
+  try {
+    const res = await fetch(url);
+    if (!res.ok) return;
+    const motionJson = await res.json();
+    const internal = live2dModel.internalModel;
+    const mm = internal.motionManager;
+    const motion = mm.createMotion(motionJson, kind, name);
+
+    if (kind === 'facial') {
+      activeFacialName = name;
+      // Play facial on separate priority / motion queue or expression slot
+      if (internal.coreModel && motionJson.Curves) {
+        motion.setFadeInTime(0.25);
+        motion.setFadeOutTime(0.25);
+      }
+      mm.queueManager.startMotion(motion, false, performance.now());
+    } else {
+      activeMotionName = name;
+      mm.startMotionByPriority ? mm.startMotionByPriority(motion, 3) : mm.queueManager.startMotion(motion, false, performance.now());
+    }
+    if (live2dIsPaused) toggleLive2DPlayPause();
+    renderLive2DPanel();
+  } catch (e) {
+    console.error('[Live2D] Failed to play motion:', e);
+  }
+}
+
+function stopLive2DMotions() {
+  if (!live2dModel) return;
+  const mm = live2dModel.internalModel?.motionManager;
+  if (mm && typeof mm.stopAllMotions === 'function') mm.stopAllMotions();
+  activeMotionName = '';
+  activeFacialName = '';
+  renderLive2DPanel();
+}
+
+function applyLive2DSceneSettings() {
+  const wrap = document.getElementById('live2d-canvas-wrap');
+  if (wrap) wrap.style.backgroundColor = live2dBgColor;
+  if (!live2dModel || !live2dModel.internalModel) return;
+  const im = live2dModel.internalModel;
+  if (im.eyeBlink) {
+    im.eyeBlink._blinkingInterval = live2dAutoBlink ? 4.0 : 999999;
+  }
+  if (im.breath) {
+    im.breath = live2dAutoBreath ? im.breath : null;
+  }
+  if ('physics' in im && im._physicsDisabled !== undefined) {
+    im._physicsDisabled = !live2dPhysicsEnabled;
+  }
+}
+
+function setLive2DBackground(hex) {
+  live2dBgColor = hex;
+  applyLive2DSceneSettings();
+}
+
+function captureLive2DSnapshot() {
+  if (!live2dApp || !live2dModel) return;
+  live2dApp.render();
+  const url = live2dApp.view.toDataURL('image/png');
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${activeLive2DEntry?.id || 'live2d'}_snapshot.png`;
+  a.click();
+}
+
+function switchLive2DTab(tab) {
+  activeLive2DTab = tab;
+  ['models', 'motions', 'facials', 'scene'].forEach(t => {
+    const btn = document.getElementById(`live2d-tab-${t}`);
+    if (!btn) return;
+    btn.className = t === tab
+      ? 'flex-1 py-2 text-[11px] font-bold rounded-lg bg-sky-600 text-white shadow-sm transition-all'
+      : 'flex-1 py-2 text-[11px] font-semibold rounded-lg text-slate-400 hover:text-white transition-all';
+  });
+  renderLive2DPanel();
+}
+
+function categorizeMotion(name) {
+  const low = name.toLowerCase();
+  if (low.includes('tilthead')) return 'Head Tilt';
+  if (low.includes('shakehead')) return 'Head Shake';
+  if (low.includes('nod')) return 'Nod';
+  if (low.includes('pose')) return 'Pose';
+  if (low.includes('glad') || low.includes('happy') || low.includes('guts')) return 'Glad / Happy';
+  if (low.includes('shy') || low.includes('blush') || low.includes('trouble') || low.includes('sad')) return 'Emotion';
+  if (low.includes('forward') || low.includes('look')) return 'Look / Lean';
+  return 'Other';
+}
+
+function formatClipLabel(name) {
+  return name.replace(/^face_/, '').replace(/^w-[a-z0-9]+-/, '');
+}
+
+function renderLive2DPanel() {
+  const body = document.getElementById('live2d-panel-body');
+  if (!body) return;
+  body.innerHTML = '';
+
+  if (activeLive2DTab === 'models') {
+    const searchVal = document.getElementById('live2d-panel-search')?.value.toLowerCase().trim() || '';
+    const models = (live2dCatalog?.models || []).filter(m =>
+      !searchVal || `${m.name} ${m.id} ${m.unit}`.toLowerCase().includes(searchVal)
+    );
+
+    if (models.length === 0) {
+      body.innerHTML = '<div class="p-4 text-center text-xs text-slate-500">Belum ada model Live2D diekstrak.</div>';
+      return;
+    }
+
+    models.forEach(m => {
+      const isSelected = activeLive2DEntry?.id === m.id;
+      const btn = document.createElement('button');
+      btn.className = `w-full text-left p-3 rounded-xl border transition-all flex items-center gap-3 ${
+        isSelected ? 'bg-sky-500/15 border-sky-500/60 text-white' : 'bg-slate-900/50 border-slate-800 hover:bg-slate-800/60 text-slate-300'
+      }`;
+      btn.onclick = () => loadLive2DModel(m.id);
+      btn.innerHTML = `
+        <div class="w-9 h-9 rounded-lg bg-sky-500/20 text-sky-300 flex items-center justify-center font-bold text-xs shrink-0">2D</div>
+        <div class="min-w-0 flex-1">
+          <div class="text-xs font-bold truncate">${m.name}</div>
+          <div class="text-[10px] text-slate-400 font-mono truncate">${m.id}</div>
+        </div>
+      `;
+      body.appendChild(btn);
+    });
+    return;
+  }
+
+  if (activeLive2DTab === 'motions' || activeLive2DTab === 'facials') {
+    if (!activeLive2DEntry) {
+      body.innerHTML = '<div class="p-4 text-center text-xs text-slate-500">Pilih model di tab Models terlebih dahulu.</div>';
+      return;
+    }
+    const isFacial = activeLive2DTab === 'facials';
+    const list = isFacial ? activeLive2DEntry.facials : activeLive2DEntry.motions;
+    const searchVal = document.getElementById('live2d-panel-search')?.value.toLowerCase().trim() || '';
+    const filtered = list.filter(it => !searchVal || it.name.toLowerCase().includes(searchVal));
+
+    const stopBtn = document.createElement('button');
+    stopBtn.className = 'w-full mb-3 py-1.5 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300 border border-slate-700';
+    stopBtn.textContent = 'Reset / Stop Motion';
+    stopBtn.onclick = stopLive2DMotions;
+    body.appendChild(stopBtn);
+
+    if (isFacial) {
+      const grid = document.createElement('div');
+      grid.className = 'grid grid-cols-2 gap-1.5';
+      filtered.forEach(it => {
+        const active = activeFacialName === it.name;
+        const b = document.createElement('button');
+        b.className = `px-2.5 py-1.5 rounded-lg text-[11px] font-medium truncate border text-left transition-all ${
+          active ? 'bg-pink-600/25 border-pink-500 text-white' : 'bg-slate-900/60 border-slate-800 text-slate-300 hover:border-slate-600'
+        }`;
+        b.title = it.name;
+        b.textContent = formatClipLabel(it.name);
+        b.onclick = () => playLive2DMotionFile('facial', it.name, it.file);
+        grid.appendChild(b);
+      });
+      body.appendChild(grid);
+    } else {
+      const groups = {};
+      filtered.forEach(it => {
+        const cat = categorizeMotion(it.name);
+        if (!groups[cat]) groups[cat] = [];
+        groups[cat].push(it);
+      });
+      Object.entries(groups).forEach(([cat, items]) => {
+        const header = document.createElement('div');
+        header.className = 'text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-3 mb-1.5';
+        header.textContent = `${cat} (${items.length})`;
+        body.appendChild(header);
+
+        const grid = document.createElement('div');
+        grid.className = 'grid grid-cols-2 gap-1.5';
+        items.forEach(it => {
+          const active = activeMotionName === it.name;
+          const b = document.createElement('button');
+          b.className = `px-2 py-1.5 rounded-lg text-[10px] font-medium truncate border text-left transition-all ${
+            active ? 'bg-sky-600/25 border-sky-500 text-white' : 'bg-slate-900/60 border-slate-800 text-slate-300 hover:border-slate-600'
+          }`;
+          b.title = it.name;
+          b.textContent = formatClipLabel(it.name);
+          b.onclick = () => playLive2DMotionFile('motion', it.name, it.file);
+          grid.appendChild(b);
+        });
+        body.appendChild(grid);
+      });
+    }
+    return;
+  }
+
+  if (activeLive2DTab === 'scene') {
+    body.innerHTML = `
+      <div class="space-y-4">
+        <div class="space-y-2.5">
+          <label class="flex items-center justify-between text-xs text-slate-300 cursor-pointer">
+            <span>Auto Blink</span>
+            <input type="checkbox" ${live2dAutoBlink ? 'checked' : ''} onchange="live2dAutoBlink=this.checked;applyLive2DSceneSettings()" class="w-4 h-4 rounded bg-slate-800 border-slate-700 text-sky-500">
+          </label>
+          <label class="flex items-center justify-between text-xs text-slate-300 cursor-pointer">
+            <span>Look at Cursor</span>
+            <input type="checkbox" ${live2dLookAtCursor ? 'checked' : ''} onchange="live2dLookAtCursor=this.checked" class="w-4 h-4 rounded bg-slate-800 border-slate-700 text-sky-500">
+          </label>
+        </div>
+        <div class="pt-3 border-t border-slate-800">
+          <div class="text-xs font-semibold text-slate-300 mb-2">Stage Background</div>
+          <div class="flex gap-2">
+            <button onclick="setLive2DBackground('#0b0e17')" class="w-7 h-7 rounded-full bg-[#0b0e17] border border-slate-600" title="Dark"></button>
+            <button onclick="setLive2DBackground('#1e1b4b')" class="w-7 h-7 rounded-full bg-[#1e1b4b] border border-slate-600" title="Midnight"></button>
+            <button onclick="setLive2DBackground('#334155')" class="w-7 h-7 rounded-full bg-[#334155] border border-slate-600" title="Slate"></button>
+            <button onclick="setLive2DBackground('#e2e8f0')" class="w-7 h-7 rounded-full bg-[#e2e8f0] border border-slate-600" title="Light"></button>
+            <button onclick="setLive2DBackground('#00ff00')" class="w-7 h-7 rounded-full bg-[#00ff00] border border-slate-600" title="Green Screen"></button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+}

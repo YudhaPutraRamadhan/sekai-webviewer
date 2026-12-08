@@ -3,7 +3,7 @@ function switchSection(sec) {
   currentSection = sec;
 
   // Update Navigation Tab Highlights
-  ['home', 'mysekai', 'live3d', 'cards', 'stamps', 'music'].forEach(tab => {
+  ['home', 'mysekai', 'live2d', 'live3d', 'cards', 'stamps', 'music'].forEach(tab => {
     const btn = document.getElementById(`nav-btn-${tab}`);
     const view = document.getElementById(`section-${tab}`);
     if (!btn || !view) return;
@@ -17,10 +17,16 @@ function switchSection(sec) {
     }
   });
 
-  // Handle Resize / Init when switching to 3D sections
+  if (sec !== 'live2d' && typeof pauseLive2DLoop === 'function') {
+    pauseLive2DLoop();
+  }
+
+  // Handle Resize / Init when switching to sections
   if (sec === 'mysekai') {
     if (!rendererMySekai) initMySekaiThree();
     else onWindowResizeMySekai();
+  } else if (sec === 'live2d') {
+    if (typeof initLive2DViewer === 'function') initLive2DViewer();
   } else if (sec === 'live3d') {
     if (!rendererLive3D) initLive3DThree();
     else onWindowResizeLive3D();
