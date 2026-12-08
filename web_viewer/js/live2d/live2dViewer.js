@@ -18,7 +18,7 @@ let live2dBgColor = '#0b0e17';
 let live2dDragging = false;
 let live2dDragOffset = { x: 0, y: 0 };
 let activeLive2DUnit = 'All';
-let activeLive2DChar = 'All';
+let activeLive2DChar = null;
 let live2dLeftPanelOpen = true;
 let activeLive2DMood = 'Normal';
 let live2dLoopMotion = false;
@@ -322,7 +322,7 @@ function renderLive2DLeftPanel() {
     btn.textContent = `${label}${cnt ? ` (${cnt})` : ''}`;
     btn.onclick = () => {
       activeLive2DUnit = uKey;
-      activeLive2DChar = 'All';
+      activeLive2DChar = null;
       renderLive2DLeftPanel();
       renderLive2DPanel();
     };
@@ -813,10 +813,14 @@ function renderLive2DPanel() {
   body.innerHTML = '';
 
   if (activeLive2DTab === 'models') {
+    if (!activeLive2DChar) {
+      body.innerHTML = '<div class="p-4 text-center text-xs text-slate-500">Pilih karakter di panel kiri terlebih dahulu.</div>';
+      return;
+    }
     const searchVal = document.getElementById('live2d-panel-search')?.value.toLowerCase().trim() || '';
     const models = (live2dCatalog?.models || []).filter(m => {
       if (activeLive2DUnit !== 'All' && m.unit !== activeLive2DUnit) return false;
-      if (activeLive2DChar !== 'All' && getModelCharacterName(m) !== activeLive2DChar) return false;
+      if (getModelCharacterName(m) !== activeLive2DChar) return false;
       if (searchVal && !`${m.name} ${m.id} ${m.unit}`.toLowerCase().includes(searchVal)) return false;
       return true;
     });
