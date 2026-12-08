@@ -13,7 +13,7 @@
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
   
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css?v=2" />
 </head>
 <body class="bg-[#0b0e17] text-slate-100 min-h-screen overflow-x-hidden select-none">
 
@@ -53,14 +53,13 @@
       <button onclick="switchSection('stamps')" id="nav-btn-stamps" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all text-slate-400 hover:text-white">
         <i data-lucide="sticker" class="w-3.5 h-3.5"></i> Stamps (952)
       </button>
+      <button onclick="switchSection('music')" id="nav-btn-music" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all text-slate-400 hover:text-white">
+        <i data-lucide="music" class="w-3.5 h-3.5"></i> Music
+      </button>
     </nav>
 
     <!-- Header Actions & FPS -->
     <div class="flex items-center gap-3">
-      <button onclick="toggleMusicPlayer()" id="btn-music-toggle" class="px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 text-xs font-semibold flex items-center gap-1.5 transition-colors border border-slate-700/60">
-        <i data-lucide="music" class="w-3.5 h-3.5 text-pink-400"></i>
-        <span id="btn-music-label" class="max-w-[110px] truncate">BGM</span>
-      </button>
       <button onclick="toggleSidebars()" id="btn-toggle-ui" class="px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 text-xs font-semibold flex items-center gap-1.5 transition-colors">
         <i data-lucide="layout-panel-left" class="w-3.5 h-3.5"></i>
         <span>Toggle UI</span>
@@ -624,50 +623,103 @@
       </div>
     </section>
 
+    <!-- ========================================== -->
+    <!-- SECTION 6: MUSIC LIBRARY                   -->
+    <!-- ========================================== -->
+    <section id="section-music" class="w-full h-full overflow-y-auto p-6 md:p-8 hidden">
+      <div class="max-w-7xl mx-auto space-y-6">
+        <div class="bg-slate-900/90 border border-slate-800 p-6 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-bold text-white flex items-center gap-2">
+              <i data-lucide="music" class="w-5 h-5 text-pink-400"></i>
+              Music Library
+              <span id="music-library-count" class="text-xs font-mono px-2 py-0.5 rounded-full bg-pink-500/15 text-pink-300 border border-pink-500/30">0 Lagu</span>
+            </h2>
+            <p class="text-xs text-slate-400 mt-1">Koleksi preview musik utama Project SEKAI (klik lagu untuk memutar)</p>
+          </div>
+
+          <div class="relative w-full md:w-72">
+            <input type="text" id="music-search-input" oninput="filterMusicLibrary()" placeholder="Cari judul lagu atau komposer..."
+                   class="w-full px-4 py-2 pl-9 rounded-xl bg-slate-950/80 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-pink-500">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+          </div>
+        </div>
+
+        <div id="music-library-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+    </section>
+
   </main>
 
   <!-- ========================================== -->
-  <!-- FLOATING MINI MUSIC PLAYER                 -->
+  <!-- FLOATING HORIZONTAL NOW-PLAYING POP-UP     -->
   <!-- ========================================== -->
-  <div id="panel-music-player" class="fixed top-24 right-6 z-40 w-80 glass-panel rounded-2xl p-4 shadow-2xl border border-slate-700/70 space-y-3 hidden">
-    <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-      <div class="flex items-center gap-2">
-        <i data-lucide="music" class="w-4 h-4 text-pink-400"></i>
-        <span class="text-xs font-bold uppercase tracking-wider text-slate-300">BGM Player</span>
-      </div>
-      <div class="flex items-center gap-2">
-        <span id="music-track-count" class="text-[9px] font-mono text-pink-300 bg-pink-500/10 px-1.5 py-0.5 rounded">0 Lagu</span>
-        <button onclick="toggleMusicPlayer()" class="text-slate-400 hover:text-white text-xs">✕</button>
-      </div>
-    </div>
-
-    <div class="flex items-center gap-3">
-      <img id="music-now-jacket" src="" class="w-12 h-12 rounded-xl object-cover bg-slate-800 border border-slate-700 shrink-0">
-      <div class="min-w-0 flex-1">
-        <div id="music-now-title" class="text-xs font-bold text-white truncate">Pilih Lagu</div>
-        <div id="music-now-composer" class="text-[10px] text-slate-400 truncate">-</div>
+  <div id="music-popup" class="fixed top-20 right-5 z-50 hidden">
+    <!-- Compact Pill (Idle, shows jacket + rhythm equalizer bars) -->
+    <div class="music-popup-compact flex items-center gap-2.5 px-2.5 py-2 rounded-2xl bg-slate-900/95 border border-slate-700/80 shadow-2xl cursor-pointer">
+      <img id="music-compact-jacket" src="" class="w-8 h-8 rounded-lg object-cover bg-slate-800 shrink-0">
+      <div class="flex items-end gap-0.5 h-4 pr-0.5" aria-hidden="true">
+        <span class="music-eq-bar"></span>
+        <span class="music-eq-bar"></span>
+        <span class="music-eq-bar"></span>
+        <span class="music-eq-bar"></span>
       </div>
     </div>
 
-    <div class="space-y-1">
-      <input type="range" id="music-scrub" min="0" max="1000" step="1" value="0" oninput="scrubMusic(this.value)"
-             class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-pink-500 block">
-      <div class="flex items-center justify-between gap-2 pt-1">
-        <div class="flex items-center gap-1">
-          <button onclick="prevMusicTrack()" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-bold">Prev</button>
-          <button onclick="toggleMusicPlayPause()" id="btn-music-playpause" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[11px] font-bold">Play</button>
-          <button onclick="nextMusicTrack()" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-bold">Next</button>
+    <!-- Expanded Horizontal Player (On Hover) -->
+    <div class="music-popup-expanded w-[380px] rounded-2xl bg-slate-950/95 border border-slate-700/80 shadow-2xl p-4 space-y-3">
+      <!-- Top Row: Jacket + Track Info + Equalizer + Close -->
+      <div class="flex items-center gap-3">
+        <img id="music-now-jacket" src="" class="w-12 h-12 rounded-xl object-cover bg-slate-800 border border-slate-700 shrink-0">
+        <div class="min-w-0 flex-1">
+          <div id="music-now-title" class="text-sm font-bold text-white truncate">Pilih Lagu</div>
+          <div id="music-now-composer" class="text-xs text-slate-400 truncate">-</div>
         </div>
-        <span id="music-time" class="text-[10px] font-mono tabular-nums text-slate-400">0:00 / 0:00</span>
+        <div class="flex items-end gap-0.5 h-4 shrink-0" aria-hidden="true">
+          <span class="music-eq-bar"></span>
+          <span class="music-eq-bar"></span>
+          <span class="music-eq-bar"></span>
+          <span class="music-eq-bar"></span>
+        </div>
+        <button onclick="closeMusicPopup()" class="p-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-400 hover:text-white text-xs shrink-0" title="Tutup & Hentikan">✕</button>
       </div>
-      <div class="flex items-center gap-2 pt-1">
+
+      <!-- Progress Bar & Timestamps -->
+      <div class="space-y-1">
+        <input type="range" id="music-scrub" min="0" max="1000" step="1" value="0" oninput="scrubMusic(this.value)"
+               class="w-full h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-white block">
+        <div class="flex justify-between text-[10px] font-mono tabular-nums text-slate-400">
+          <span id="music-time-cur">0:00</span>
+          <span id="music-time-dur">0:00</span>
+        </div>
+      </div>
+
+      <!-- Centered Horizontal Transport Controls (Shuffle, Prev, Play/Pause Circle, Next, Repeat) -->
+      <div class="flex items-center justify-between px-2">
+        <button onclick="toggleMusicShuffle()" id="btn-music-shuffle" class="p-1.5 rounded-lg text-slate-400 hover:text-white transition-colors" title="Shuffle">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+        </button>
+        <button onclick="prevMusicTrack()" class="p-1.5 text-slate-200 hover:text-white transition-colors" title="Previous">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+        </button>
+        <button onclick="toggleMusicPlayPause()" id="btn-music-playpause" class="w-10 h-10 rounded-full bg-white hover:scale-105 text-slate-950 flex items-center justify-center shadow-lg transition-transform" title="Play / Pause">
+          <svg id="icon-music-playpause" class="w-5 h-5" viewBox="0 0 24 24"><polygon points="7,5 19,12 7,19" fill="currentColor"/></svg>
+        </button>
+        <button onclick="nextMusicTrack()" class="p-1.5 text-slate-200 hover:text-white transition-colors" title="Next">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+        </button>
+        <button onclick="toggleMusicRepeat()" id="btn-music-repeat" class="p-1.5 rounded-lg text-slate-400 hover:text-white transition-colors" title="Repeat">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+        </button>
+      </div>
+
+      <!-- Compact Volume Row -->
+      <div class="flex items-center gap-2 pt-1 border-t border-slate-800/70">
         <span class="text-[10px] text-slate-400">Vol</span>
         <input type="range" id="music-volume" min="0" max="1" step="0.05" value="0.5" oninput="setMusicVolume(this.value)"
-               class="w-full h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-indigo-400">
+               class="w-full h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-pink-400">
       </div>
     </div>
-
-    <div id="music-track-list" class="space-y-1 max-h-48 overflow-y-auto pr-1 pt-1 border-t border-slate-800/70"></div>
     <audio id="bgm-audio" preload="none"></audio>
   </div>
 
@@ -708,7 +760,7 @@
   <script src="js/three/viewer3d.js?v=4"></script>
   <script src="js/navigation.js?v=2"></script>
   <script src="js/galleries/cardsAndStamps.js?v=4"></script>
-  <script src="js/musicPlayer.js?v=1"></script>
+  <script src="js/musicPlayer.js?v=2"></script>
   <script src="js/app.js?v=3"></script>
 </body>
 </html>

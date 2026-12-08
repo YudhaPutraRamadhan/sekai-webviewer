@@ -3,7 +3,7 @@ function switchSection(sec) {
   currentSection = sec;
 
   // Update Navigation Tab Highlights
-  ['home', 'mysekai', 'live3d', 'cards', 'stamps'].forEach(tab => {
+  ['home', 'mysekai', 'live3d', 'cards', 'stamps', 'music'].forEach(tab => {
     const btn = document.getElementById(`nav-btn-${tab}`);
     const view = document.getElementById(`section-${tab}`);
     if (!btn || !view) return;
@@ -28,6 +28,8 @@ function switchSection(sec) {
     ensureCatalogLoaded().then(() => renderCardsSection());
   } else if (sec === 'stamps') {
     ensureCatalogLoaded().then(() => renderStampsSection());
+  } else if (sec === 'music') {
+    if (typeof renderMusicSection === 'function') renderMusicSection();
   }
 }
 

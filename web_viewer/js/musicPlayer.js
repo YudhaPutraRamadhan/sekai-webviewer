@@ -1,7 +1,9 @@
-// Mini Music / BGM Player (1 main/original version per song)
+// Music Library Section & Floating Horizontal Now-Playing Pop-up
 let musicCatalog = [];
-let currentTrackIndex = 0;
+let currentTrackIndex = -1;
 let isMusicPlaying = false;
+let isMusicShuffle = false;
+let isMusicRepeat = false;
 
 function formatMusicTime(sec) {
   if (!isFinite(sec) || sec < 0) return '0:00';
@@ -17,19 +19,27 @@ async function initMusicPlayer() {
 
   audio.addEventListener('timeupdate', () => {
     const scrub = document.getElementById('music-scrub');
-    const timeLbl = document.getElementById('music-time');
+    const curLbl = document.getElementById('music-time-cur');
+    const durLbl = document.getElementById('music-time-dur');
     const dur = audio.duration || 0;
     const cur = audio.currentTime || 0;
     if (scrub && dur > 0) scrub.value = String(Math.round((cur / dur) * 1000));
-    if (timeLbl) timeLbl.textContent = `${formatMusicTime(cur)} / ${formatMusicTime(dur)}`;
+    if (curLbl) curLbl.textContent = formatMusicTime(cur);
+    if (durLbl) durLbl.textContent = formatMusicTime(dur);
   });
 
   audio.addEventListener('ended', () => {
-    nextMusicTrack();
+    if (isMusicRepeat) {
+      audio.currentTime = 0;
+      audio.play().catch(() => {});
+    } else {
+      nextMusicTrack();
+    }
   });
 
   audio.addEventListener('play', () => {
     isMusicPlaying = true;
+    showMusicPopup();
     updateMusicUIState();
   });
 
@@ -43,74 +53,102 @@ async function initMusicPlayer() {
     if (!res.ok) return;
     const data = await res.json();
     musicCatalog = data.tracks || [];
-    renderMusicTrackList();
-    if (musicCatalog.length > 0) {
-      selectMusicTrack(0, false);
-    }
+    renderMusicSection();
   } catch (e) {
     console.warn('[BGM] music_catalog.json not loaded:', e);
   }
 }
 
-function toggleMusicPlayer() {
-  const panel = document.getElementById('panel-music-player');
-  if (!panel) return;
-  panel.classList.toggle('hidden');
+function showMusicPopup() {
+  const popup = document.getElementById('music-popup');
+  if (popup && currentTrackIndex >= 0) {
+    popup.classList.remove('hidden');
+  }
+}
+
+function closeMusicPopup() {
+  const audio = document.getElementById('bgm-audio');
+  const popup = document.getElementById('music-popup');
+  if (audio) {
+    audio.pause();
+    audio.currentTime = 0;
+  }
+  if (popup) popup.classList.add('hidden');
+  isMusicPlaying = false;
+  updateMusicUIState();
 }
 
 function updateMusicUIState() {
-  const playBtn = document.getElementById('btn-music-playpause');
-  const navBtn = document.getElementById('btn-music-toggle');
-  const navLbl = document.getElementById('btn-music-label');
-  const track = musicCatalog[currentTrackIndex];
+  const popup = document.getElementById('music-popup');
+  const playIcon = document.getElementById('icon-music-playpause');
+  const shufBtn = document.getElementById('btn-music-shuffle');
+  const repBtn = document.getElementById('btn-music-repeat');
 
-  if (playBtn) {
-    playBtn.textContent = isMusicPlaying ? 'Pause' : 'Play';
-    playBtn.className = isMusicPlaying
-      ? 'px-3 py-1 rounded-lg bg-pink-600/30 border border-pink-500/50 text-pink-200 text-[11px] font-bold transition-colors'
-      : 'px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[11px] font-bold transition-colors';
+  if (popup) {
+    popup.classList.toggle('is-playing', isMusicPlaying);
   }
-  if (navBtn && navLbl) {
-    if (isMusicPlaying && track) {
-      navLbl.textContent = track.title.length > 14 ? `${track.title.slice(0, 14)}…` : track.title;
-      navBtn.classList.add('border-pink-500/50', 'text-pink-200');
-    } else {
-      navLbl.textContent = 'BGM';
-      navBtn.classList.remove('border-pink-500/50', 'text-pink-200');
-    }
+  if (playIcon) {
+    playIcon.innerHTML = isMusicPlaying
+      ? '<rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/>'
+      : '<polygon points="7,5 19,12 7,19" fill="currentColor"/>';
+  }
+  if (shufBtn) {
+    shufBtn.className = isMusicShuffle
+      ? 'p-1.5 rounded-lg text-pink-400 bg-pink-500/15 transition-colors'
+      : 'p-1.5 rounded-lg text-slate-400 hover:text-white transition-colors';
+  }
+  if (repBtn) {
+    repBtn.className = isMusicRepeat
+      ? 'p-1.5 rounded-lg text-pink-400 bg-pink-500/15 transition-colors'
+      : 'p-1.5 rounded-lg text-slate-400 hover:text-white transition-colors';
   }
 }
 
-function renderMusicTrackList() {
-  const listEl = document.getElementById('music-track-list');
-  const countEl = document.getElementById('music-track-count');
-  if (!listEl) return;
-  if (countEl) countEl.textContent = `${musicCatalog.length} Lagu`;
+function renderMusicSection(filterKeyword = '') {
+  const grid = document.getElementById('music-library-grid');
+  const countEl = document.getElementById('music-library-count');
+  if (!grid) return;
 
-  listEl.innerHTML = '';
-  if (musicCatalog.length === 0) {
-    listEl.innerHTML = '<div class="py-4 text-center text-[11px] text-slate-500">Belum ada lagu diekstrak.</div>';
+  const q = filterKeyword.toLowerCase().trim();
+  const indexed = musicCatalog.map((tr, idx) => ({ ...tr, idx }));
+  const filtered = q
+    ? indexed.filter(tr => `${tr.title} ${tr.composer || ''}`.toLowerCase().includes(q))
+    : indexed;
+
+  if (countEl) countEl.textContent = `${filtered.length} Lagu`;
+  grid.innerHTML = '';
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '<div class="col-span-full py-12 text-center text-xs text-slate-500">Tidak ada lagu yang cocok.</div>';
     return;
   }
 
-  musicCatalog.forEach((tr, idx) => {
-    const btn = document.createElement('button');
-    const active = idx === currentTrackIndex;
-    btn.className = `w-full text-left p-2 rounded-xl border transition-all flex items-center gap-2.5 ${
+  filtered.forEach(tr => {
+    const active = tr.idx === currentTrackIndex;
+    const card = document.createElement('button');
+    card.className = `text-left p-3 rounded-2xl border transition-all flex items-center gap-3.5 ${
       active
-        ? 'bg-pink-600/15 border-pink-500/50 text-white'
-        : 'bg-slate-900/40 border-slate-800/80 hover:bg-slate-800/60 text-slate-300'
+        ? 'bg-pink-600/15 border-pink-500/50 text-white shadow-lg shadow-pink-500/10'
+        : 'bg-slate-900/70 border-slate-800 hover:border-slate-700 hover:bg-slate-800/70 text-slate-200'
     }`;
-    btn.onclick = () => selectMusicTrack(idx, true);
-    btn.innerHTML = `
-      <img src="${tr.jacket || ''}" class="w-8 h-8 rounded-lg object-cover bg-slate-800 shrink-0" onerror="this.style.visibility='hidden'">
+    card.onclick = () => selectMusicTrack(tr.idx, true);
+    card.innerHTML = `
+      <img src="${tr.jacket || ''}" loading="lazy" class="w-14 h-14 rounded-xl object-cover bg-slate-800 shrink-0" onerror="this.style.visibility='hidden'">
       <div class="min-w-0 flex-1">
-        <div class="text-[11px] font-bold truncate">${tr.title}</div>
-        <div class="text-[9px] text-slate-400 truncate">${tr.composer || '-'}</div>
+        <div class="text-xs font-bold truncate">${tr.title}</div>
+        <div class="text-[11px] text-slate-400 truncate mt-0.5">${tr.composer || '-'}</div>
+        <div class="text-[9px] font-mono uppercase tracking-wider mt-1 ${active ? 'text-pink-300' : 'text-slate-500'}">
+          ${active && isMusicPlaying ? 'Sedang Diputar' : (tr.vocalType === 'original_song' ? 'Original' : 'SEKAI Ver.')}
+        </div>
       </div>
     `;
-    listEl.appendChild(btn);
+    grid.appendChild(card);
   });
+}
+
+function filterMusicLibrary() {
+  const q = document.getElementById('music-search-input')?.value || '';
+  renderMusicSection(q);
 }
 
 function selectMusicTrack(idx, autoPlay = true) {
@@ -121,8 +159,10 @@ function selectMusicTrack(idx, autoPlay = true) {
   const titleEl = document.getElementById('music-now-title');
   const compEl = document.getElementById('music-now-composer');
   const jacketEl = document.getElementById('music-now-jacket');
+  const compactJacket = document.getElementById('music-compact-jacket');
   const scrub = document.getElementById('music-scrub');
-  const timeLbl = document.getElementById('music-time');
+  const curLbl = document.getElementById('music-time-cur');
+  const durLbl = document.getElementById('music-time-dur');
 
   if (titleEl) titleEl.textContent = tr.title;
   if (compEl) compEl.textContent = tr.composer || '-';
@@ -130,24 +170,30 @@ function selectMusicTrack(idx, autoPlay = true) {
     jacketEl.src = tr.jacket || '';
     jacketEl.style.visibility = tr.jacket ? 'visible' : 'hidden';
   }
+  if (compactJacket) {
+    compactJacket.src = tr.jacket || '';
+    compactJacket.style.visibility = tr.jacket ? 'visible' : 'hidden';
+  }
   if (scrub) scrub.value = '0';
-  if (timeLbl) timeLbl.textContent = '0:00 / 0:00';
+  if (curLbl) curLbl.textContent = '0:00';
+  if (durLbl) durLbl.textContent = '0:00';
 
   if (audio) {
     audio.src = tr.audio;
     if (autoPlay) {
+      showMusicPopup();
       audio.play().catch(err => console.warn('[BGM] Play blocked:', err));
     }
   }
-  renderMusicTrackList();
+  filterMusicLibrary();
   updateMusicUIState();
 }
 
 function toggleMusicPlayPause() {
   const audio = document.getElementById('bgm-audio');
   if (!audio || musicCatalog.length === 0) return;
-  if (!audio.src) {
-    selectMusicTrack(currentTrackIndex, true);
+  if (currentTrackIndex < 0) {
+    selectMusicTrack(0, true);
     return;
   }
   if (audio.paused) {
@@ -157,15 +203,34 @@ function toggleMusicPlayPause() {
   }
 }
 
+function toggleMusicShuffle() {
+  isMusicShuffle = !isMusicShuffle;
+  updateMusicUIState();
+}
+
+function toggleMusicRepeat() {
+  isMusicRepeat = !isMusicRepeat;
+  updateMusicUIState();
+}
+
 function prevMusicTrack() {
   if (musicCatalog.length === 0) return;
-  const idx = (currentTrackIndex - 1 + musicCatalog.length) % musicCatalog.length;
+  const base = currentTrackIndex < 0 ? 0 : currentTrackIndex;
+  const idx = (base - 1 + musicCatalog.length) % musicCatalog.length;
   selectMusicTrack(idx, true);
 }
 
 function nextMusicTrack() {
   if (musicCatalog.length === 0) return;
-  const idx = (currentTrackIndex + 1) % musicCatalog.length;
+  let idx;
+  if (isMusicShuffle && musicCatalog.length > 1) {
+    do {
+      idx = Math.floor(Math.random() * musicCatalog.length);
+    } while (idx === currentTrackIndex);
+  } else {
+    const base = currentTrackIndex < 0 ? -1 : currentTrackIndex;
+    idx = (base + 1) % musicCatalog.length;
+  }
   selectMusicTrack(idx, true);
 }
 
