@@ -8,8 +8,24 @@ import UnityPy
 
 ADB = r"C:\Program Files\BlueStacks_nxt\HD-Adb.exe"
 VGMSTREAM = os.path.join("scratch", "tools", "vgmstream", "vgmstream-cli.exe")
-OUT_DIR = os.path.join("output", "Audio", "Music")
+MUSIC_DIR = os.path.join("output", "Audio", "Music")
+JACKET_DIR = os.path.join("output", "Audio", "Jackets")
 CATALOG_PATH = os.path.join("web_viewer", "music_catalog.json")
+
+def infer_unit(vocal_obj):
+    for c in vocal_obj.get("characters", []):
+        cid = c.get("characterId", 0)
+        if 1 <= cid <= 4:
+            return "Leo_need"
+        if 5 <= cid <= 8:
+            return "More_More_Jump"
+        if 9 <= cid <= 12:
+            return "Vivid_Bad_Squad"
+        if 13 <= cid <= 16:
+            return "Wonderlands_Showtime"
+        if 17 <= cid <= 20:
+            return "Nightcord_25ji"
+    return "Virtual_Singer"
 
 UnityPy.config.FALLBACK_UNITY_VERSION = "2020.3.34f1"
 XOR_MASK = b"\xff\xff\xff\xff\xff\x00\x00\x00"
@@ -77,7 +93,8 @@ def main():
     parser.add_argument("--workers", type=int, default=4, help="Parallel audio decode workers.")
     args = parser.parse_args()
 
-    os.makedirs(OUT_DIR, exist_ok=True)
+    os.makedirs(MUSIC_DIR, exist_ok=True)
+    os.makedirs(JACKET_DIR, exist_ok=True)
     fmap = load_files_map()
 
     with open("musics_metadata.json", "r", encoding="utf-8") as f:
@@ -115,8 +132,8 @@ def main():
         for idx, (mid, m, v, ab, jb, h_aud, h_jac) in enumerate(targets, 1):
             mp3_name = f"{mid:03d}_{ab}_{args.mode}.mp3"
             png_name = f"{jb}.png"
-            mp3_path = os.path.join(OUT_DIR, mp3_name)
-            png_path = os.path.join(OUT_DIR, png_name)
+            mp3_path = os.path.join(MUSIC_DIR, mp3_name)
+            png_path = os.path.join(JACKET_DIR, png_name)
 
             tmp_aud_b = os.path.join("scratch", f"temp_aud_{ab}.bundle")
             tmp_jac_b = os.path.join("scratch", f"temp_jac_{jb}.bundle")
@@ -157,9 +174,11 @@ def main():
                 "id": mid,
                 "title": m.get("title", f"Track {mid}"),
                 "composer": m.get("composer", ""),
+                "unit": infer_unit(v),
+                "publishedAt": m.get("publishedAt", 0),
                 "vocalType": v.get("musicVocalType", ""),
                 "audio": f"../output/Audio/Music/{mp3_name}",
-                "jacket": f"../output/Audio/Music/{png_name}" if os.path.exists(png_path) else "",
+                "jacket": f"../output/Audio/Jackets/{png_name}" if os.path.exists(png_path) else "",
             })
 
     with open(CATALOG_PATH, "w", encoding="utf-8") as f:
