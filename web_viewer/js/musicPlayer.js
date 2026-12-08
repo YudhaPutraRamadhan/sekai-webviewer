@@ -7,6 +7,7 @@ let isMusicRepeat = false;
 let isScrubbingMusic = false;
 let activeMusicUnit = 'All';
 let activeMusicSort = 'id_asc';
+let musicTitleMode = 'jp';
 
 const MUSIC_UNIT_LABELS = {
   All: 'Semua Unit',
@@ -75,7 +76,7 @@ async function initMusicPlayer() {
   });
 
   try {
-    const res = await fetch('music_catalog.json?v=3');
+    const res = await fetch('music_catalog.json?v=4');
     if (!res.ok) return;
     const data = await res.json();
     musicCatalog = data.tracks || [];
@@ -92,6 +93,27 @@ function setMusicUnitFilter(unitKey) {
 
 function setMusicSort(sortKey) {
   activeMusicSort = sortKey || 'id_asc';
+  filterMusicLibrary();
+}
+
+function getMusicDisplayTitle(tr) {
+  if (!tr) return '';
+  if (musicTitleMode === 'romaji') return tr.titleRomaji || tr.title;
+  return tr.title;
+}
+
+function setMusicTitleMode(mode) {
+  musicTitleMode = mode === 'romaji' ? 'romaji' : 'jp';
+  const btnJp = document.getElementById('btn-music-lang-jp');
+  const btnRom = document.getElementById('btn-music-lang-romaji');
+  const activeCls = 'px-2.5 py-1.5 rounded-lg bg-pink-600 text-white transition-colors';
+  const idleCls = 'px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-white transition-colors';
+  if (btnJp) btnJp.className = musicTitleMode === 'jp' ? activeCls : idleCls;
+  if (btnRom) btnRom.className = musicTitleMode === 'romaji' ? activeCls : idleCls;
+  if (currentTrackIndex >= 0 && musicCatalog[currentTrackIndex]) {
+    const titleEl = document.getElementById('music-now-title');
+    if (titleEl) titleEl.textContent = getMusicDisplayTitle(musicCatalog[currentTrackIndex]);
+  }
   filterMusicLibrary();
 }
 
@@ -173,7 +195,7 @@ function renderMusicSection(filterKeyword = '') {
     filtered = filtered.filter(tr => tr.unit === activeMusicUnit);
   }
   if (q) {
-    filtered = filtered.filter(tr => `${tr.title} ${tr.composer || ''}`.toLowerCase().includes(q));
+    filtered = filtered.filter(tr => `${tr.title} ${tr.titleRomaji || ''} ${tr.pronunciation || ''} ${tr.composer || ''}`.toLowerCase().includes(q));
   }
 
   if (activeMusicSort === 'newest') {
@@ -196,6 +218,7 @@ function renderMusicSection(filterKeyword = '') {
     const active = tr.idx === currentTrackIndex;
     const relDate = formatReleaseDate(tr.publishedAt);
     const unitName = MUSIC_UNIT_LABELS[tr.unit] || tr.unit || '';
+    const displayTitle = getMusicDisplayTitle(tr);
     const card = document.createElement('button');
     card.className = `text-left p-3 rounded-2xl border transition-all flex items-center gap-3.5 ${
       active
@@ -206,7 +229,7 @@ function renderMusicSection(filterKeyword = '') {
     card.innerHTML = `
       <img src="${tr.jacket || ''}" loading="lazy" class="w-14 h-14 rounded-xl object-cover bg-slate-800 shrink-0" onerror="this.style.visibility='hidden'">
       <div class="min-w-0 flex-1">
-        <div class="text-xs font-bold truncate">${tr.title}</div>
+        <div class="text-xs font-bold truncate" title="${tr.title}">${displayTitle}</div>
         <div class="text-[11px] text-slate-400 truncate mt-0.5">${tr.composer || '-'}</div>
         <div class="flex items-center justify-between gap-2 mt-1 text-[9px] font-mono">
           <span class="${active ? 'text-pink-300' : 'text-slate-500'} truncate">${active && isMusicPlaying ? 'SEDANG DIPUTAR' : unitName}</span>
@@ -236,7 +259,7 @@ function selectMusicTrack(idx, autoPlay = true) {
   const curLbl = document.getElementById('music-time-cur');
   const durLbl = document.getElementById('music-time-dur');
 
-  if (titleEl) titleEl.textContent = tr.title;
+  if (titleEl) titleEl.textContent = getMusicDisplayTitle(tr);
   if (compEl) compEl.textContent = tr.composer || '-';
   if (jacketEl) {
     jacketEl.src = tr.jacket || '';

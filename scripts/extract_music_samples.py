@@ -27,6 +27,128 @@ def infer_unit(vocal_obj):
             return "Nightcord_25ji"
     return "Virtual_Singer"
 
+
+_DIGRAPHS = {
+    "きゃ": "kya", "きゅ": "kyu", "きょ": "kyo",
+    "ぎゃ": "gya", "ぎゅ": "gyu", "ぎょ": "gyo",
+    "しゃ": "sha", "しゅ": "shu", "しょ": "sho",
+    "じゃ": "ja",  "じゅ": "ju",  "じょ": "jo",
+    "ちゃ": "cha", "ちゅ": "chu", "ちょ": "cho",
+    "ぢゃ": "ja",  "ぢゅ": "ju",  "ぢょ": "jo",
+    "にゃ": "nya", "にゅ": "nyu", "にょ": "nyo",
+    "ひゃ": "hya", "ひゅ": "hyu", "ひょ": "hyo",
+    "びゃ": "bya", "びゅ": "byu", "びょ": "byo",
+    "ぴゃ": "pya", "ぴゅ": "pyu", "ぴょ": "pyo",
+    "みゃ": "mya", "みゅ": "myu", "みょ": "myo",
+    "りゃ": "rya", "りゅ": "ryu", "りょ": "ryo",
+    "ふぁ": "fa",  "ふぃ": "fi",  "ふぇ": "fe",  "ふぉ": "fo", "ふゅ": "fyu",
+    "てぃ": "ti",  "でぃ": "di",  "とぅ": "tu",  "どぅ": "du",
+    "てゅ": "tyu", "でゅ": "dyu",
+    "うぃ": "wi",  "うぇ": "we",  "うぉ": "wo",
+    "ゔぁ": "va",  "ゔぃ": "vi",  "ゔぇ": "ve",  "ゔぉ": "vo", "ゔゅ": "vyu",
+    "しぇ": "she", "じぇ": "je",  "ちぇ": "che",
+    "つぁ": "tsa", "つぃ": "tsi", "つぇ": "tse", "つぉ": "tso",
+    "くぁ": "kwa", "ぐぁ": "gwa",
+}
+
+_MONOS = {
+    "あ": "a", "い": "i", "う": "u", "え": "e", "お": "o",
+    "か": "ka", "き": "ki", "く": "ku", "け": "ke", "こ": "ko",
+    "さ": "sa", "し": "shi", "す": "su", "せ": "se", "そ": "so",
+    "た": "ta", "ち": "chi", "つ": "tsu", "て": "te", "と": "to",
+    "な": "na", "に": "ni", "ぬ": "nu", "ね": "ne", "の": "no",
+    "は": "ha", "ひ": "hi", "ふ": "fu", "へ": "he", "ほ": "ho",
+    "ま": "ma", "み": "mi", "む": "mu", "め": "me", "も": "mo",
+    "や": "ya", "ゆ": "yu", "よ": "yo",
+    "ら": "ra", "り": "ri", "る": "ru", "れ": "re", "ろ": "ro",
+    "わ": "wa", "ゐ": "wi", "ゑ": "we", "を": "o", "ん": "n",
+    "が": "ga", "ぎ": "gi", "ぐ": "gu", "げ": "ge", "ご": "go",
+    "ざ": "za", "じ": "ji", "ず": "zu", "ぜ": "ze", "ぞ": "zo",
+    "だ": "da", "ぢ": "ji", "づ": "zu", "で": "de", "ど": "do",
+    "ば": "ba", "び": "bi", "ぶ": "bu", "べ": "be", "ぼ": "bo",
+    "ぱ": "pa", "ぴ": "pi", "ぷ": "pu", "ぺ": "pe", "ぽ": "po",
+    "ゔ": "vu",
+    "ぁ": "a", "ぃ": "i", "ぅ": "u", "ぇ": "e", "ぉ": "o",
+    "ゃ": "ya", "ゅ": "yu", "ょ": "yo", "ゎ": "wa",
+}
+
+
+def _katakana_to_hiragana(text: str) -> str:
+    out = []
+    for ch in text:
+        code = ord(ch)
+        if 0x30A1 <= code <= 0x30F6:
+            out.append(chr(code - 0x60))
+        elif ch == "ヴ":
+            out.append("ゔ")
+        else:
+            out.append(ch)
+    return "".join(out)
+
+
+def kana_to_romaji(kana: str) -> str:
+    if not kana:
+        return ""
+    hira = _katakana_to_hiragana(kana)
+    out = []
+    i = 0
+    n = len(hira)
+    while i < n:
+        ch = hira[i]
+        if ch == "っ":
+            nxt = ""
+            if i + 2 < n and hira[i + 1:i + 3] in _DIGRAPHS:
+                nxt = _DIGRAPHS[hira[i + 1:i + 3]]
+            elif i + 1 < n and hira[i + 1] in _MONOS:
+                nxt = _MONOS[hira[i + 1]]
+            if nxt:
+                out.append("t" if nxt.startswith("ch") else nxt[0])
+            i += 1
+            continue
+        if ch == "ー":
+            if out and out[-1] and out[-1][-1] in "aeiou":
+                out.append(out[-1][-1])
+            i += 1
+            continue
+        if ch == "・":
+            out.append(" ")
+            i += 1
+            continue
+        if i + 1 < n and hira[i:i + 2] in _DIGRAPHS:
+            out.append(_DIGRAPHS[hira[i:i + 2]])
+            i += 2
+            continue
+        if ch in _MONOS:
+            rom = _MONOS[ch]
+            if ch == "ん" and i + 1 < n:
+                nxt_rom = _DIGRAPHS.get(hira[i + 1:i + 3]) or _MONOS.get(hira[i + 1], "")
+                if nxt_rom and nxt_rom[0] in "aeiouy":
+                    rom = "n'"
+            out.append(rom)
+            i += 1
+            continue
+        out.append(ch)
+        i += 1
+    res = "".join(out).strip()
+    return res[0].upper() + res[1:] if res else ""
+
+
+def has_japanese_script(text: str) -> bool:
+    for ch in text:
+        code = ord(ch)
+        if (0x3040 <= code <= 0x30FF) or (0x4E00 <= code <= 0x9FFF):
+            return True
+    return False
+
+
+def make_romaji_title(title: str, pronunciation: str) -> str:
+    if not title:
+        return kana_to_romaji(pronunciation)
+    if has_japanese_script(title) and pronunciation:
+        rom = kana_to_romaji(pronunciation)
+        return rom or title
+    return title
+
 UnityPy.config.FALLBACK_UNITY_VERSION = "2020.3.34f1"
 XOR_MASK = b"\xff\xff\xff\xff\xff\x00\x00\x00"
 
@@ -170,9 +292,13 @@ def main():
     catalog_tracks = []
     for mid, m, v, mp3_name, png_name, mp3_path, png_path in entries:
         if os.path.exists(mp3_path):
+            title = m.get("title", f"Track {mid}")
+            pronunciation = m.get("pronunciation", "")
             catalog_tracks.append({
                 "id": mid,
-                "title": m.get("title", f"Track {mid}"),
+                "title": title,
+                "titleRomaji": make_romaji_title(title, pronunciation),
+                "pronunciation": pronunciation,
                 "composer": m.get("composer", ""),
                 "unit": infer_unit(v),
                 "publishedAt": m.get("publishedAt", 0),

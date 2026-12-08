@@ -3,6 +3,8 @@
     {
       "id": 1,
       "title": "Tell Your World",
+      "titleRomaji": "Tell Your World",
+      "pronunciation": "てるゆあわーるど",
       "composer": "kz",
       "unit": "Virtual_Singer",
       "publishedAt": 1560148031000,
@@ -13,6 +15,8 @@
     {
       "id": 2,
       "title": "ロキ",
+      "titleRomaji": "Roki",
+      "pronunciation": "ろき",
       "composer": "みきとP",
       "unit": "Leo_need",
       "publishedAt": 1560148031000,
@@ -23,6 +27,8 @@
     {
       "id": 3,
       "title": "テオ",
+      "titleRomaji": "Teo",
+      "pronunciation": "てお",
       "composer": "Omoi",
       "unit": "Leo_need",
       "publishedAt": 1560148031000,
@@ -33,6 +39,8 @@
     {
       "id": 6,
       "title": "ヒバナ -Reloaded-",
+      "titleRomaji": "Hibanariroodeddo",
+      "pronunciation": "ひばなりろーでっど",
       "composer": "DECO*27",
       "unit": "Leo_need",
       "publishedAt": 1560148031000,
@@ -43,6 +51,8 @@
     {
       "id": 8,
       "title": "タイムマシン",
+      "titleRomaji": "Taimumashin",
+      "pronunciation": "たいむましん",
       "composer": "40mP",
       "unit": "Leo_need",
       "publishedAt": 1612936800000,
@@ -53,6 +63,8 @@
     {
       "id": 10,
       "title": "ハッピーシンセサイザ",
+      "titleRomaji": "Happiishinsesaiza",
+      "pronunciation": "はっぴーしんせさいざ",
       "composer": "EasyPop",
       "unit": "More_More_Jump",
       "publishedAt": 1560148031000,
@@ -63,6 +75,8 @@
     {
       "id": 11,
       "title": "ビバハピ",
+      "titleRomaji": "Bibahapi",
+      "pronunciation": "びばはぴ",
       "composer": "Mitchie M",
       "unit": "More_More_Jump",
       "publishedAt": 1602396000000,
@@ -73,6 +87,8 @@
     {
       "id": 13,
       "title": "Nostalogic",
+      "titleRomaji": "Nostalogic",
+      "pronunciation": "のすたろじっく",
       "composer": "yuukiss",
       "unit": "More_More_Jump",
       "publishedAt": 1560148031000,
@@ -83,6 +99,8 @@
     {
       "id": 15,
       "title": "drop pop candy",
+      "titleRomaji": "drop pop candy",
+      "pronunciation": "どろっぷぽっぷきゃんでぃ",
       "composer": "ギガ",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1613368800000,
@@ -93,6 +111,8 @@
     {
       "id": 18,
       "title": "アスノヨゾラ哨戒班",
+      "titleRomaji": "Asunoyozorashoukaihan",
+      "pronunciation": "あすのよぞらしょうかいはん",
       "composer": "Orangestar",
       "unit": "Leo_need",
       "publishedAt": 1601532000000,
@@ -103,6 +123,8 @@
     {
       "id": 19,
       "title": "シャルル",
+      "titleRomaji": "Sharuru",
+      "pronunciation": "しゃるる",
       "composer": "バルーン",
       "unit": "Nightcord_25ji",
       "publishedAt": 1560148031000,
@@ -113,6 +135,8 @@
     {
       "id": 21,
       "title": "脱法ロック",
+      "titleRomaji": "Dappourokku",
+      "pronunciation": "だっぽうろっく",
       "composer": "Neru",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1601791200000,
@@ -123,6 +147,8 @@
     {
       "id": 22,
       "title": "命に嫌われている",
+      "titleRomaji": "Inochinikirawareteiru",
+      "pronunciation": "いのちにきらわれている",
       "composer": "カンザキイオリ",
       "unit": "Nightcord_25ji",
       "publishedAt": 1601877600000,
@@ -133,6 +159,8 @@
     {
       "id": 26,
       "title": "劣等上等",
+      "titleRomaji": "Rettoujoutou",
+      "pronunciation": "れっとうじょうとう",
       "composer": "Giga",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1560148031000,
@@ -143,6 +171,8 @@
     {
       "id": 27,
       "title": "Just Be Friends",
+      "titleRomaji": "Just Be Friends",
+      "pronunciation": "じゃすとびーふれんず",
       "composer": "Dixie Flatline",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1601704800000,
@@ -153,6 +183,8 @@
     {
       "id": 28,
       "title": "ドクター＝ファンクビート",
+      "titleRomaji": "Dokutaafankubiito",
+      "pronunciation": "どくたーふぁんくびーと",
       "composer": "nyanyannya（大天才P）",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1560148031000,
@@ -163,6 +195,8 @@
     {
       "id": 36,
       "title": "ミラクルペイント",
+      "titleRomaji": "Mirakurupeinto",
+      "pronunciation": "みらくるぺいんと",
       "composer": "OSTER project",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1602568800000,
@@ -173,6 +207,8 @@
     {
       "id": 38,
       "title": "ブリキノダンス",
+      "titleRomaji": "Burikinodansu",
+      "pronunciation": "ぶりきのだんす",
       "composer": "日向電工",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1560148031000,
@@ -183,6 +219,8 @@
     {
       "id": 41,
       "title": "スイートマジック",
+      "titleRomaji": "Suiitomajikku",
+      "pronunciation": "すいーとまじっく",
       "composer": "Junky",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1560148031000,
@@ -193,6 +231,8 @@
     {
       "id": 43,
       "title": "ネクストネスト",
+      "titleRomaji": "Nekusutonesuto",
+      "pronunciation": "ねくすとねすと",
       "composer": "さつき が てんこもり",
       "unit": "Virtual_Singer",
       "publishedAt": 1560148031000,
@@ -203,6 +243,8 @@
     {
       "id": 44,
       "title": "Hand in Hand",
+      "titleRomaji": "Hand in Hand",
+      "pronunciation": "はんどいんはんど",
       "composer": "kz",
       "unit": "Virtual_Singer",
       "publishedAt": 1602136800000,
@@ -213,6 +255,8 @@
     {
       "id": 45,
       "title": "39みゅーじっく！",
+      "titleRomaji": "Sankyuumyuujikku",
+      "pronunciation": "さんきゅーみゅーじっく",
       "composer": "みきとP",
       "unit": "Virtual_Singer",
       "publishedAt": 1602828000000,
@@ -223,6 +267,8 @@
     {
       "id": 46,
       "title": "グリーンライツ・セレナーデ",
+      "titleRomaji": "Guriinraitsuserenaade",
+      "pronunciation": "ぐりーんらいつせれなーで",
       "composer": "Omoi",
       "unit": "Virtual_Singer",
       "publishedAt": 1609221600000,
@@ -233,6 +279,8 @@
     {
       "id": 47,
       "title": "メルト",
+      "titleRomaji": "Meruto",
+      "pronunciation": "めると",
       "composer": "ryo",
       "unit": "Virtual_Singer",
       "publishedAt": 1560148031000,
@@ -243,6 +291,8 @@
     {
       "id": 48,
       "title": "ワールドイズマイン",
+      "titleRomaji": "Waarudoizumain",
+      "pronunciation": "わーるどいずまいん",
       "composer": "ryo",
       "unit": "Virtual_Singer",
       "publishedAt": 1601964000000,
@@ -253,6 +303,8 @@
     {
       "id": 49,
       "title": "初音ミクの消失",
+      "titleRomaji": "Hatsunemikunoshoushitsu",
+      "pronunciation": "はつねみくのしょうしつ",
       "composer": "cosMo@暴走P",
       "unit": "Virtual_Singer",
       "publishedAt": 1560148031000,
@@ -263,6 +315,8 @@
     {
       "id": 50,
       "title": "Blessing",
+      "titleRomaji": "Blessing",
+      "pronunciation": "ぶれっしんぐ",
       "composer": "halyosy",
       "unit": "Virtual_Singer",
       "publishedAt": 1560148031000,
@@ -273,6 +327,8 @@
     {
       "id": 51,
       "title": "セカイはまだ始まってすらいない",
+      "titleRomaji": "Sekaihamadahajimattesurainai",
+      "pronunciation": "せかいはまだはじまってすらいない",
       "composer": "ピノキオピー",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1560148031000,
@@ -283,6 +339,8 @@
     {
       "id": 52,
       "title": "potatoになっていく",
+      "titleRomaji": "Potetoninatteiku",
+      "pronunciation": "ぽてとになっていく",
       "composer": "Neru",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1604754300000,
@@ -293,6 +351,8 @@
     {
       "id": 54,
       "title": "Ready Steady",
+      "titleRomaji": "Ready Steady",
+      "pronunciation": "れでぃすてでぃ",
       "composer": "Giga",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1560148031000,
@@ -303,6 +363,8 @@
     {
       "id": 55,
       "title": "Forward",
+      "titleRomaji": "Forward",
+      "pronunciation": "ふぉわーど",
       "composer": "R Sound Design",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1607432700000,
@@ -313,6 +375,8 @@
     {
       "id": 57,
       "title": "アイドル新鋭隊",
+      "titleRomaji": "Aidorushin'eitai",
+      "pronunciation": "あいどるしんえいたい",
       "composer": "Mitchie M",
       "unit": "More_More_Jump",
       "publishedAt": 1560148031000,
@@ -323,6 +387,8 @@
     {
       "id": 60,
       "title": "悔やむと書いてミライ",
+      "titleRomaji": "Kuyamutokaitemirai",
+      "pronunciation": "くやむとかいてみらい",
       "composer": "まふまふ",
       "unit": "Nightcord_25ji",
       "publishedAt": 1560148031000,
@@ -333,6 +399,8 @@
     {
       "id": 61,
       "title": "携帯恋話",
+      "titleRomaji": "Keitairenwa",
+      "pronunciation": "けいたいれんわ",
       "composer": "まふまふ",
       "unit": "Nightcord_25ji",
       "publishedAt": 1602741600000,
@@ -343,6 +411,8 @@
     {
       "id": 62,
       "title": "ジャックポットサッドガール",
+      "titleRomaji": "Jakkupottosaddogaaru",
+      "pronunciation": "じゃっくぽっとさっどがーる",
       "composer": "syudou",
       "unit": "Nightcord_25ji",
       "publishedAt": 1603173600000,
@@ -353,6 +423,8 @@
     {
       "id": 63,
       "title": "needLe",
+      "titleRomaji": "needLe",
+      "pronunciation": "にーどる",
       "composer": "DECO*27",
       "unit": "Leo_need",
       "publishedAt": 1560148031000,
@@ -363,6 +435,8 @@
     {
       "id": 64,
       "title": "ステラ",
+      "titleRomaji": "Sutera",
+      "pronunciation": "すてら",
       "composer": "じん",
       "unit": "Leo_need",
       "publishedAt": 1603026300000,
@@ -373,6 +447,8 @@
     {
       "id": 66,
       "title": "ハロ／ハワユ",
+      "titleRomaji": "Harohawayu",
+      "pronunciation": "はろはわゆ",
       "composer": "ナノウ",
       "unit": "Nightcord_25ji",
       "publishedAt": 1560148031000,
@@ -383,6 +459,8 @@
     {
       "id": 67,
       "title": "自傷無色",
+      "titleRomaji": "Jishoumushoku",
+      "pronunciation": "じしょうむしょく",
       "composer": "ササノマリイ",
       "unit": "Nightcord_25ji",
       "publishedAt": 1560148031000,
@@ -393,6 +471,8 @@
     {
       "id": 68,
       "title": "ダンスロボットダンス",
+      "titleRomaji": "Dansurobottodansu",
+      "pronunciation": "だんすろぼっとだんす",
       "composer": "ナユタン星人",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1602050400000,
@@ -403,6 +483,8 @@
     {
       "id": 69,
       "title": "フラジール",
+      "titleRomaji": "Furajiiru",
+      "pronunciation": "ふらじーる",
       "composer": "ぬゆり",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1560148031000,
@@ -413,6 +495,8 @@
     {
       "id": 70,
       "title": "メルティランドナイトメア",
+      "titleRomaji": "Merutirandonaitomea",
+      "pronunciation": "めるてぃらんどないとめあ",
       "composer": "はるまきごはん",
       "unit": "More_More_Jump",
       "publishedAt": 1603605600000,
@@ -423,6 +507,8 @@
     {
       "id": 71,
       "title": "ツギハギスタッカート",
+      "titleRomaji": "Tsugihagisutakkaato",
+      "pronunciation": "つぎはぎすたっかーと",
       "composer": "とあ",
       "unit": "More_More_Jump",
       "publishedAt": 1560148031000,
@@ -433,6 +519,8 @@
     {
       "id": 72,
       "title": "ブレス・ユア・ブレス",
+      "titleRomaji": "Buresuyuaburesu",
+      "pronunciation": "ぶれすゆあぶれす",
       "composer": "和田たけあき",
       "unit": "Virtual_Singer",
       "publishedAt": 1609740000000,
@@ -443,6 +531,8 @@
     {
       "id": 73,
       "title": "ニア",
+      "titleRomaji": "Nia",
+      "pronunciation": "にあ",
       "composer": "夏代孝明",
       "unit": "More_More_Jump",
       "publishedAt": 1601618400000,
@@ -453,6 +543,8 @@
     {
       "id": 74,
       "title": "独りんぼエンヴィー",
+      "titleRomaji": "Hitorinboenvii",
+      "pronunciation": "ひとりんぼえんヴぃー",
       "composer": "koyori",
       "unit": "Nightcord_25ji",
       "publishedAt": 1607925600000,
@@ -463,6 +555,8 @@
     {
       "id": 75,
       "title": "ウミユリ海底譚",
+      "titleRomaji": "Umiyurikaiteitan",
+      "pronunciation": "うみゆりかいていたん",
       "composer": "n-buna",
       "unit": "Leo_need",
       "publishedAt": 1606802400000,
@@ -473,6 +567,8 @@
     {
       "id": 76,
       "title": "セカイ",
+      "titleRomaji": "Sekai",
+      "pronunciation": "せかい",
       "composer": "堀江晶太(kemu)",
       "unit": "Leo_need",
       "publishedAt": 1560148031000,
@@ -483,6 +579,8 @@
     {
       "id": 77,
       "title": "ワーワーワールド",
+      "titleRomaji": "Waawaawaarudo",
+      "pronunciation": "わーわーわーるど",
       "composer": "Giga & Mitchie M",
       "unit": "More_More_Jump",
       "publishedAt": 1560148031000,
@@ -493,6 +591,8 @@
     {
       "id": 78,
       "title": "ぼうけんのしょがきえました！",
+      "titleRomaji": "Boukennoshogakiemashita",
+      "pronunciation": "ぼうけんのしょがきえました",
       "composer": "じーざす",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1560148031000,
@@ -503,6 +603,8 @@
     {
       "id": 81,
       "title": "夜咄ディセイブ",
+      "titleRomaji": "Yobanashidiseibu",
+      "pronunciation": "よばなしでぃせいぶ",
       "composer": "じん",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1602223200000,
@@ -513,6 +615,8 @@
     {
       "id": 82,
       "title": "alive",
+      "titleRomaji": "alive",
+      "pronunciation": "あらいぶ",
       "composer": "市瀬るぽ",
       "unit": "Virtual_Singer",
       "publishedAt": 1560148031000,
@@ -523,6 +627,8 @@
     {
       "id": 83,
       "title": "Gimme×Gimme",
+      "titleRomaji": "Gimme×Gimme",
+      "pronunciation": "ぎみぎみ",
       "composer": "八王子P / Giga",
       "unit": "Virtual_Singer",
       "publishedAt": 1602309600000,
@@ -533,6 +639,8 @@
     {
       "id": 84,
       "title": "ジャンキーナイトタウンオーケストラ",
+      "titleRomaji": "Jankiinaitotaun'ookesutora",
+      "pronunciation": "じゃんきーないとたうんおーけすとら",
       "composer": "すりぃ",
       "unit": "Virtual_Singer",
       "publishedAt": 1602482400000,
@@ -543,6 +651,8 @@
     {
       "id": 85,
       "title": "Leia - Remind",
+      "titleRomaji": "Leia - Remind",
+      "pronunciation": "れいありまいんど",
       "composer": "ゆよゆっぺ",
       "unit": "Virtual_Singer",
       "publishedAt": 1603087200000,
@@ -553,6 +663,8 @@
     {
       "id": 86,
       "title": "on the rocks",
+      "titleRomaji": "on the rocks",
+      "pronunciation": "おんざろっくす",
       "composer": "OSTER project",
       "unit": "Virtual_Singer",
       "publishedAt": 1602655200000,
@@ -563,6 +675,8 @@
     {
       "id": 87,
       "title": "恋愛裁判",
+      "titleRomaji": "Ren'aisaiban",
+      "pronunciation": "れんあいさいばん",
       "composer": "40mP",
       "unit": "More_More_Jump",
       "publishedAt": 1609308000000,
@@ -573,6 +687,8 @@
     {
       "id": 88,
       "title": "チュルリラ・チュルリラ・ダッダッダ！",
+      "titleRomaji": "Chururirachururiradaddadda",
+      "pronunciation": "ちゅるりらちゅるりらだっだっだ",
       "composer": "和田たけあき(くらげP)",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1609653600000,
@@ -583,6 +699,8 @@
     {
       "id": 89,
       "title": "Color of Drops",
+      "titleRomaji": "Color of Drops",
+      "pronunciation": "からーおぶどろっぷす",
       "composer": "40mP",
       "unit": "More_More_Jump",
       "publishedAt": 1611925500000,
@@ -593,6 +711,8 @@
     {
       "id": 90,
       "title": "限りなく灰色へ",
+      "titleRomaji": "Kagirinakuhaiirohe",
+      "pronunciation": "かぎりなくはいいろへ",
       "composer": "すりぃ",
       "unit": "Nightcord_25ji",
       "publishedAt": 1614344700000,
@@ -603,6 +723,8 @@
     {
       "id": 91,
       "title": "ドラマツルギー",
+      "titleRomaji": "Doramatsurugii",
+      "pronunciation": "どらまつるぎー",
       "composer": "Eve",
       "unit": "Leo_need",
       "publishedAt": 1609135200000,
@@ -613,6 +735,8 @@
     {
       "id": 92,
       "title": "乙女解剖",
+      "titleRomaji": "Otomekaibou",
+      "pronunciation": "おとめかいぼう",
       "composer": "DECO*27",
       "unit": "Nightcord_25ji",
       "publishedAt": 1604210400000,
@@ -623,6 +747,8 @@
     {
       "id": 93,
       "title": "青く駆けろ！",
+      "titleRomaji": "Aokukakero",
+      "pronunciation": "あおくかけろ",
       "composer": "まらしぃ",
       "unit": "Leo_need",
       "publishedAt": 1602914400000,
@@ -633,6 +759,8 @@
     {
       "id": 94,
       "title": "とても痛い痛がりたい",
+      "titleRomaji": "Totemoitaiitagaritai",
+      "pronunciation": "とてもいたいいたがりたい",
       "composer": "EZFG",
       "unit": "Nightcord_25ji",
       "publishedAt": 1609826400000,
@@ -643,6 +771,8 @@
     {
       "id": 95,
       "title": "威風堂々",
+      "titleRomaji": "Ifuudoudou",
+      "pronunciation": "いふうどうどう",
       "composer": "梅とら",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1615788000000,
@@ -653,6 +783,8 @@
     {
       "id": 96,
       "title": "from Y to Y",
+      "titleRomaji": "from Y to Y",
+      "pronunciation": "ふろむわいとぅわい",
       "composer": "ジミーサムP",
       "unit": "Leo_need",
       "publishedAt": 1616392800000,
@@ -663,6 +795,8 @@
     {
       "id": 97,
       "title": "霽れを待つ",
+      "titleRomaji": "Hareomatsu",
+      "pronunciation": "はれをまつ",
       "composer": "Orangestar",
       "unit": "Leo_need",
       "publishedAt": 1610258400000,
@@ -673,6 +807,8 @@
     {
       "id": 98,
       "title": "ロストワンの号哭",
+      "titleRomaji": "Rosutowannogoukoku",
+      "pronunciation": "ろすとわんのごうこく",
       "composer": "Neru",
       "unit": "Leo_need",
       "publishedAt": 1633154400000,
@@ -683,6 +819,8 @@
     {
       "id": 99,
       "title": "モア！ジャンプ！モア！",
+      "titleRomaji": "Moajanpumoa",
+      "pronunciation": "もあじゃんぷもあ",
       "composer": "ナユタン星人",
       "unit": "More_More_Jump",
       "publishedAt": 1605765600000,
@@ -693,6 +831,8 @@
     {
       "id": 100,
       "title": "ECHO",
+      "titleRomaji": "ECHO",
+      "pronunciation": "えこー",
       "composer": "Crusher P",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1609567200000,
@@ -703,6 +843,8 @@
     {
       "id": 101,
       "title": "RAD DOGS",
+      "titleRomaji": "RAD DOGS",
+      "pronunciation": "らっどどっぐす",
       "composer": "八王子P",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1612072800000,
@@ -713,6 +855,8 @@
     {
       "id": 102,
       "title": "幽霊東京",
+      "titleRomaji": "Yuureitoukyou",
+      "pronunciation": "ゆうれいとうきょう",
       "composer": "Ayase",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1620021600000,
@@ -723,6 +867,8 @@
     {
       "id": 103,
       "title": "ニジイロストーリーズ",
+      "titleRomaji": "Nijiirosutooriizu",
+      "pronunciation": "にじいろすとーりーず",
       "composer": "OSTER project",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1608444000000,
@@ -733,6 +879,8 @@
     {
       "id": 104,
       "title": "サンドリヨン 10th Anniversary",
+      "titleRomaji": "Sandoriyontensuanibaasarii",
+      "pronunciation": "さんどりよんてんすあにばーさりー",
       "composer": "Dios/シグナルP",
       "unit": "Virtual_Singer",
       "publishedAt": 1641016800000,
@@ -743,6 +891,8 @@
     {
       "id": 105,
       "title": "ワンスアポンアドリーム",
+      "titleRomaji": "Wansuapon'adoriimu",
+      "pronunciation": "わんすあぽんあどりーむ",
       "composer": "YASUHIRO(康寛)",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1614492000000,
@@ -753,6 +903,8 @@
     {
       "id": 106,
       "title": "お気に召すまま",
+      "titleRomaji": "Okinimesumama",
+      "pronunciation": "おきにめすまま",
       "composer": "Eve",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1617602400000,
@@ -763,6 +915,8 @@
     {
       "id": 107,
       "title": "ミルククラウン・オン・ソーネチカ",
+      "titleRomaji": "Mirukukuraun'onsoonechika",
+      "pronunciation": "みるくくらうんおんそーねちか",
       "composer": "ユジー",
       "unit": "More_More_Jump",
       "publishedAt": 1612591200000,
@@ -773,6 +927,8 @@
     {
       "id": 108,
       "title": "愛されなくても君がいる",
+      "titleRomaji": "Aisarenakutemokimigairu",
+      "pronunciation": "あいされなくてもきみがいる",
       "composer": "ピノキオピー",
       "unit": "Virtual_Singer",
       "publishedAt": 1606716000000,
@@ -783,6 +939,8 @@
     {
       "id": 109,
       "title": "ヒビカセ",
+      "titleRomaji": "Hibikase",
+      "pronunciation": "ひびかせ",
       "composer": "ギガ",
       "unit": "Virtual_Singer",
       "publishedAt": 1610949600000,
@@ -793,6 +951,8 @@
     {
       "id": 110,
       "title": "千本桜",
+      "titleRomaji": "Senbonzakura",
+      "pronunciation": "せんぼんざくら",
       "composer": "黒うさ",
       "unit": "Virtual_Singer",
       "publishedAt": 1609480800000,
@@ -803,6 +963,8 @@
     {
       "id": 111,
       "title": "カトラリー",
+      "titleRomaji": "Katorarii",
+      "pronunciation": "かとらりー",
       "composer": "有機酸",
       "unit": "Nightcord_25ji",
       "publishedAt": 1632204000000,
@@ -813,6 +975,8 @@
     {
       "id": 112,
       "title": "天使のクローバー",
+      "titleRomaji": "Tenshinokuroobaa",
+      "pronunciation": "てんしのくろーばー",
       "composer": "DIVELA",
       "unit": "More_More_Jump",
       "publishedAt": 1617109500000,
@@ -823,6 +987,8 @@
     {
       "id": 113,
       "title": "ローリンガール",
+      "titleRomaji": "Rooringaaru",
+      "pronunciation": "ろーりんがーる",
       "composer": "wowaka",
       "unit": "Virtual_Singer",
       "publishedAt": 1605333600000,
@@ -833,6 +999,8 @@
     {
       "id": 114,
       "title": "裏表ラバーズ",
+      "titleRomaji": "Uraomoterabaazu",
+      "pronunciation": "うらおもてらばーず",
       "composer": "wowaka",
       "unit": "Virtual_Singer",
       "publishedAt": 1605938400000,
@@ -843,6 +1011,8 @@
     {
       "id": 115,
       "title": "アンノウン・マザーグース",
+      "titleRomaji": "Announmazaaguusu",
+      "pronunciation": "あんのうんまざーぐーす",
       "composer": "wowaka",
       "unit": "Virtual_Singer",
       "publishedAt": 1606111200000,
@@ -853,6 +1023,8 @@
     {
       "id": 116,
       "title": "アイディスマイル",
+      "titleRomaji": "Aidisumairu",
+      "pronunciation": "あいでぃすまいる",
       "composer": "とあ",
       "unit": "Nightcord_25ji",
       "publishedAt": 1618837500000,
@@ -863,6 +1035,8 @@
     {
       "id": 120,
       "title": "いかないで",
+      "titleRomaji": "Ikanaide",
+      "pronunciation": "いかないで",
       "composer": "想太",
       "unit": "Leo_need",
       "publishedAt": 1622181600000,
@@ -873,6 +1047,8 @@
     {
       "id": 121,
       "title": "ロミオとシンデレラ",
+      "titleRomaji": "Romiotoshinderera",
+      "pronunciation": "ろみおとしんでれら",
       "composer": "doriko",
       "unit": "More_More_Jump",
       "publishedAt": 1623045600000,
@@ -883,6 +1059,8 @@
     {
       "id": 122,
       "title": "ポジティブ☆ダンスタイム",
+      "titleRomaji": "Pojitibudansutaimu",
+      "pronunciation": "ぽじてぃぶだんすたいむ",
       "composer": "キノシタ",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1613714400000,
@@ -893,6 +1071,8 @@
     {
       "id": 123,
       "title": "どりーみんチュチュ",
+      "titleRomaji": "Doriiminchuchu",
+      "pronunciation": "どりーみんちゅちゅ",
       "composer": "emon(Tes.)",
       "unit": "More_More_Jump",
       "publishedAt": 1618207200000,
@@ -903,6 +1083,8 @@
     {
       "id": 125,
       "title": "ボッカデラベリタ",
+      "titleRomaji": "Bokkaderaberita",
+      "pronunciation": "ぼっかでらべりた",
       "composer": "柊キライ",
       "unit": "Nightcord_25ji",
       "publishedAt": 1615010400000,
@@ -913,6 +1095,8 @@
     {
       "id": 126,
       "title": "シネマ",
+      "titleRomaji": "Shinema",
+      "pronunciation": "しねま",
       "composer": "Ayase",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1620479100000,
@@ -923,6 +1107,8 @@
     {
       "id": 127,
       "title": "トンデモワンダーズ",
+      "titleRomaji": "Tondemowandaazu",
+      "pronunciation": "とんでもわんだーず",
       "composer": "sasakure.UK",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1624107900000,
@@ -933,6 +1119,8 @@
     {
       "id": 129,
       "title": "ビターチョコデコレーション",
+      "titleRomaji": "Bitaachokodekoreeshon",
+      "pronunciation": "びたーちょこでこれーしょん",
       "composer": "syudou",
       "unit": "Nightcord_25ji",
       "publishedAt": 1627452000000,
@@ -943,6 +1131,8 @@
     {
       "id": 130,
       "title": "フロムトーキョー",
+      "titleRomaji": "Furomutookyoo",
+      "pronunciation": "ふろむとーきょー",
       "composer": "夏代孝明・渡辺拓也",
       "unit": "Leo_need",
       "publishedAt": 1625663100000,
@@ -953,6 +1143,8 @@
     {
       "id": 131,
       "title": "初音ミクの激唱",
+      "titleRomaji": "Hatsunemikunogekishou",
+      "pronunciation": "はつねみくのげきしょう",
       "composer": "cosMo@暴走P",
       "unit": "Virtual_Singer",
       "publishedAt": 1617103800000,
@@ -963,6 +1155,8 @@
     {
       "id": 132,
       "title": "「１」",
+      "titleRomaji": "「１」",
+      "pronunciation": "いち",
       "composer": "164",
       "unit": "Leo_need",
       "publishedAt": 1618984800000,
@@ -973,6 +1167,8 @@
     {
       "id": 133,
       "title": "悪魔の踊り方",
+      "titleRomaji": "Akumanoodorikata",
+      "pronunciation": "あくまのおどりかた",
       "composer": "キタニタツヤ",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1633672800000,
@@ -983,6 +1179,8 @@
     {
       "id": 134,
       "title": "テレキャスタービーボーイ",
+      "titleRomaji": "Terekyasutaabiibooi",
+      "pronunciation": "てれきゃすたーびーぼーい",
       "composer": "すりぃ",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1633500000000,
@@ -993,6 +1191,8 @@
     {
       "id": 135,
       "title": "六兆年と一夜物語",
+      "titleRomaji": "Rokuchounentoichiyamonogatari",
+      "pronunciation": "ろくちょうねんといちやものがたり",
       "composer": "kemu",
       "unit": "Leo_need",
       "publishedAt": 1626069600000,
@@ -1003,6 +1203,8 @@
     {
       "id": 136,
       "title": "チルドレンレコード",
+      "titleRomaji": "Chirudorenrekoodo",
+      "pronunciation": "ちるどれんれこーど",
       "composer": "じん",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1629698400000,
@@ -1013,6 +1215,8 @@
     {
       "id": 137,
       "title": "花を唄う",
+      "titleRomaji": "Hanaoutau",
+      "pronunciation": "はなをうたう",
       "composer": "シノ",
       "unit": "Virtual_Singer",
       "publishedAt": 1619416800000,
@@ -1023,6 +1227,8 @@
     {
       "id": 138,
       "title": "KING",
+      "titleRomaji": "KING",
+      "pronunciation": "きんぐ",
       "composer": "Kanaria",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1621231200000,
@@ -1033,6 +1239,8 @@
     {
       "id": 139,
       "title": "夜に駆ける",
+      "titleRomaji": "Yorunikakeru",
+      "pronunciation": "よるにかける",
       "composer": "Ayase",
       "unit": "Nightcord_25ji",
       "publishedAt": 1619866800000,
@@ -1043,6 +1251,8 @@
     {
       "id": 140,
       "title": "アイスドロップ",
+      "titleRomaji": "Aisudoroppu",
+      "pronunciation": "あいすどろっぷ",
       "composer": "Aqu3ra",
       "unit": "More_More_Jump",
       "publishedAt": 1629291900000,
@@ -1053,6 +1263,8 @@
     {
       "id": 141,
       "title": "群青讃歌",
+      "titleRomaji": "Gunjousanka",
+      "pronunciation": "ぐんじょうさんか",
       "composer": "Eve",
       "unit": "Virtual_Singer",
       "publishedAt": 1632929400000,
@@ -1063,6 +1275,8 @@
     {
       "id": 142,
       "title": "再生",
+      "titleRomaji": "Saisei",
+      "pronunciation": "さいせい",
       "composer": "ピコン",
       "unit": "Nightcord_25ji",
       "publishedAt": 1632920700000,
@@ -1073,6 +1287,8 @@
     {
       "id": 143,
       "title": "トラフィック・ジャム",
+      "titleRomaji": "Torafikkujamu",
+      "pronunciation": "とらふぃっくじゃむ",
       "composer": "煮ル果実",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1625032800000,
@@ -1083,6 +1299,8 @@
     {
       "id": 144,
       "title": "アイノマテリアル",
+      "titleRomaji": "Ainomateriaru",
+      "pronunciation": "あいのまてりある",
       "composer": "Junky",
       "unit": "More_More_Jump",
       "publishedAt": 1621576800000,
@@ -1093,6 +1311,8 @@
     {
       "id": 145,
       "title": "ベノム",
+      "titleRomaji": "Benomu",
+      "pronunciation": "べのむ",
       "composer": "かいりきベア",
       "unit": "Nightcord_25ji",
       "publishedAt": 1633327200000,
@@ -1103,6 +1323,8 @@
     {
       "id": 146,
       "title": "リモコン",
+      "titleRomaji": "Rimokon",
+      "pronunciation": "りもこん",
       "composer": "じーざす",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1652680800000,
@@ -1113,6 +1335,8 @@
     {
       "id": 147,
       "title": "からくりピエロ",
+      "titleRomaji": "Karakuripiero",
+      "pronunciation": "からくりぴえろ",
       "composer": "40mP",
       "unit": "More_More_Jump",
       "publishedAt": 1638165600000,
@@ -1123,6 +1347,8 @@
     {
       "id": 148,
       "title": "ray",
+      "titleRomaji": "ray",
+      "pronunciation": "れい",
       "composer": "藤原 基央",
       "unit": "Leo_need",
       "publishedAt": 1634018400000,
@@ -1133,6 +1359,8 @@
     {
       "id": 149,
       "title": "カナデトモスソラ",
+      "titleRomaji": "Kanadetomosusora",
+      "pronunciation": "かなでともすそら",
       "composer": "Sasanomaly",
       "unit": "Nightcord_25ji",
       "publishedAt": 1624255200000,
@@ -1143,6 +1371,8 @@
     {
       "id": 150,
       "title": "トキヲ・ファンカ",
+      "titleRomaji": "Tokiofanka",
+      "pronunciation": "ときをふぁんか",
       "composer": "takamatt",
       "unit": "Leo_need",
       "publishedAt": 1633586400000,
@@ -1153,6 +1383,8 @@
     {
       "id": 152,
       "title": "だれかの心臓になれたなら",
+      "titleRomaji": "Darekanoshinzouninaretara",
+      "pronunciation": "だれかのしんぞうになれたら",
       "composer": "ユリイ・カノン",
       "unit": "Leo_need",
       "publishedAt": 1633759200000,
@@ -1163,6 +1395,8 @@
     {
       "id": 153,
       "title": "Miku",
+      "titleRomaji": "Miku",
+      "pronunciation": "みく",
       "composer": "Anamanaguchi",
       "unit": "Virtual_Singer",
       "publishedAt": 1646827200000,
@@ -1173,6 +1407,8 @@
     {
       "id": 154,
       "title": "地球最後の告白を",
+      "titleRomaji": "Chikyuusaigonokokuhakuo",
+      "pronunciation": "ちきゅうさいごのこくはくを",
       "composer": "kemu",
       "unit": "More_More_Jump",
       "publishedAt": 1626674400000,
@@ -1183,6 +1419,8 @@
     {
       "id": 155,
       "title": "心拍数♯0822",
+      "titleRomaji": "Shinpakusuushaapuzerohachiniinii",
+      "pronunciation": "しんぱくすうしゃーぷぜろはちにーにー",
       "composer": "蝶々P",
       "unit": "Leo_need",
       "publishedAt": 1643004000000,
@@ -1193,6 +1431,8 @@
     {
       "id": 156,
       "title": "Beat Eater",
+      "titleRomaji": "Beat Eater",
+      "pronunciation": "びーといーたー",
       "composer": "ポリスピカデリー",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1625810400000,
@@ -1203,6 +1443,8 @@
     {
       "id": 157,
       "title": "マシュマリー",
+      "titleRomaji": "Mashumarii",
+      "pronunciation": "ましゅまりー",
       "composer": "MIMI",
       "unit": "More_More_Jump",
       "publishedAt": 1633845600000,
@@ -1213,6 +1455,8 @@
     {
       "id": 158,
       "title": "ナンセンス文学",
+      "titleRomaji": "Nansensubungaku",
+      "pronunciation": "なんせんすぶんがく",
       "composer": "Eve",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1645682400000,
@@ -1223,6 +1467,8 @@
     {
       "id": 159,
       "title": "STAGE OF SEKAI",
+      "titleRomaji": "STAGE OF SEKAI",
+      "pronunciation": "すてーじおぶせかい",
       "composer": "針原翼（はりーP）",
       "unit": "Leo_need",
       "publishedAt": 1637240700000,
@@ -1233,6 +1479,8 @@
     {
       "id": 160,
       "title": "ショウタイム・ルーラー",
+      "titleRomaji": "Shoutaimuruuraa",
+      "pronunciation": "しょうたいむるーらー",
       "composer": "烏屋茶房",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1635512700000,
@@ -1243,6 +1491,8 @@
     {
       "id": 165,
       "title": "そうだった！！",
+      "titleRomaji": "Soudatta",
+      "pronunciation": "そうだった",
       "composer": "タケノコ少年",
       "unit": "Virtual_Singer",
       "publishedAt": 1628229600000,
@@ -1253,6 +1503,8 @@
     {
       "id": 166,
       "title": "Glory Steady Go!",
+      "titleRomaji": "Glory Steady Go!",
+      "pronunciation": "ぐろーりーすてでぃごー",
       "composer": "キノシタ",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1629439200000,
@@ -1263,6 +1515,8 @@
     {
       "id": 167,
       "title": "オルターエゴ",
+      "titleRomaji": "Orutaaego",
+      "pronunciation": "おるたーえご",
       "composer": "Misumi",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1636524000000,
@@ -1273,6 +1527,8 @@
     {
       "id": 168,
       "title": "ダーリンダンス",
+      "titleRomaji": "Daarindansu",
+      "pronunciation": "だーりんだんす",
       "composer": "かいりきベア",
       "unit": "More_More_Jump",
       "publishedAt": 1650866400000,
@@ -1283,6 +1539,8 @@
     {
       "id": 169,
       "title": "少女レイ",
+      "titleRomaji": "Shoujorei",
+      "pronunciation": "しょうじょれい",
       "composer": "みきとP",
       "unit": "More_More_Jump",
       "publishedAt": 1641103200000,
@@ -1293,6 +1551,8 @@
     {
       "id": 170,
       "title": "ヴィラン",
+      "titleRomaji": "Viran",
+      "pronunciation": "ヴぃらん",
       "composer": "てにをは",
       "unit": "Nightcord_25ji",
       "publishedAt": 1640930400000,
@@ -1303,6 +1563,8 @@
     {
       "id": 171,
       "title": "カゲロウデイズ",
+      "titleRomaji": "Kageroudeizu",
+      "pronunciation": "かげろうでいず",
       "composer": "じん",
       "unit": "Leo_need",
       "publishedAt": 1628998200000,
@@ -1313,6 +1575,8 @@
     {
       "id": 172,
       "title": "Happy Halloween",
+      "titleRomaji": "Happy Halloween",
+      "pronunciation": "はっぴーはろうぃん",
       "composer": "Junky",
       "unit": "More_More_Jump",
       "publishedAt": 1635573600000,
@@ -1323,6 +1587,8 @@
     {
       "id": 173,
       "title": "流星のパルス",
+      "titleRomaji": "Ryuuseinoparusu",
+      "pronunciation": "りゅうせいのぱるす",
       "composer": "*Luna",
       "unit": "Leo_need",
       "publishedAt": 1631253600000,
@@ -1333,6 +1599,8 @@
     {
       "id": 174,
       "title": "いーあるふぁんくらぶ",
+      "titleRomaji": "Iiarufankurabu",
+      "pronunciation": "いーあるふぁんくらぶ",
       "composer": "みきとP",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1647237600000,
@@ -1343,6 +1611,8 @@
     {
       "id": 175,
       "title": "拝啓ドッペルゲンガー",
+      "titleRomaji": "Haikeidopperugengaa",
+      "pronunciation": "はいけいどっぺるげんがー",
       "composer": "kemu",
       "unit": "Leo_need",
       "publishedAt": 1633413600000,
@@ -1353,6 +1623,8 @@
     {
       "id": 176,
       "title": "マシンガンポエムドール",
+      "titleRomaji": "Mashinganpoemudooru",
+      "pronunciation": "ましんがんぽえむどーる",
       "composer": "cosMo@暴走P",
       "unit": "Virtual_Singer",
       "publishedAt": 1633240800000,
@@ -1363,6 +1635,8 @@
     {
       "id": 177,
       "title": "右肩の蝶",
+      "titleRomaji": "Migikatanochou",
+      "pronunciation": "みぎかたのちょう",
       "composer": "のりぴー",
       "unit": "Virtual_Singer",
       "publishedAt": 1633932000000,
@@ -1373,6 +1647,8 @@
     {
       "id": 178,
       "title": "にっこり^^調査隊のテーマ",
+      "titleRomaji": "Nikkorichousatainoteema",
+      "pronunciation": "にっこりちょうさたいのてーま",
       "composer": "じーざす",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1642597500000,
@@ -1383,6 +1659,8 @@
     {
       "id": 179,
       "title": "炉心融解",
+      "titleRomaji": "Roshin'yuukai",
+      "pronunciation": "ろしんゆうかい",
       "composer": "iroha(sasaki)",
       "unit": "Virtual_Singer",
       "publishedAt": 1633068000000,
@@ -1393,6 +1671,8 @@
     {
       "id": 180,
       "title": "ミライ",
+      "titleRomaji": "Mirai",
+      "pronunciation": "みらい",
       "composer": "有機酸",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1640783100000,
@@ -1403,6 +1683,8 @@
     {
       "id": 181,
       "title": "愛して愛して愛して",
+      "titleRomaji": "Aishiteaishiteaishite",
+      "pronunciation": "あいしてあいしてあいして",
       "composer": "きくお",
       "unit": "Nightcord_25ji",
       "publishedAt": 1644213600000,
@@ -1413,6 +1695,8 @@
     {
       "id": 182,
       "title": "Flyer!",
+      "titleRomaji": "Flyer!",
+      "pronunciation": "ふらいやー",
       "composer": "Chinozo",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1645016700000,
@@ -1423,6 +1707,8 @@
     {
       "id": 183,
       "title": "フィクサー",
+      "titleRomaji": "Fikusaa",
+      "pronunciation": "ふぃくさー",
       "composer": "ぬゆり",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1640671200000,
@@ -1433,6 +1719,8 @@
     {
       "id": 184,
       "title": "Hello,world!",
+      "titleRomaji": "Hello,world!",
+      "pronunciation": "はろーわーるど",
       "composer": "藤原 基央",
       "unit": "Leo_need",
       "publishedAt": 1634104800000,
@@ -1443,6 +1731,8 @@
     {
       "id": 185,
       "title": "しっくおぶはうす！",
+      "titleRomaji": "Shikkuobuhausu",
+      "pronunciation": "しっくおぶはうす",
       "composer": "オゾン",
       "unit": "Virtual_Singer",
       "publishedAt": 1634882400000,
@@ -1453,6 +1743,8 @@
     {
       "id": 186,
       "title": "初音天地開闢神話",
+      "titleRomaji": "Hatsunetenchikaibyakushinwa",
+      "pronunciation": "はつねてんちかいびゃくしんわ",
       "composer": "cosMo@暴走P",
       "unit": "Virtual_Singer",
       "publishedAt": 1636092000000,
@@ -1463,6 +1755,8 @@
     {
       "id": 187,
       "title": "ロウワー",
+      "titleRomaji": "Rouwaa",
+      "pronunciation": "ろうわー",
       "composer": "ぬゆり",
       "unit": "Nightcord_25ji",
       "publishedAt": 1635660000000,
@@ -1473,6 +1767,8 @@
     {
       "id": 188,
       "title": "心予報",
+      "titleRomaji": "Kokoroyohou",
+      "pronunciation": "こころよほう",
       "composer": "Eve",
       "unit": "More_More_Jump",
       "publishedAt": 1646200800000,
@@ -1483,6 +1779,8 @@
     {
       "id": 189,
       "title": "ノマド",
+      "titleRomaji": "Nomado",
+      "pronunciation": "のまど",
       "composer": "バルーン",
       "unit": "Nightcord_25ji",
       "publishedAt": 1648472700000,
@@ -1493,6 +1791,8 @@
     {
       "id": 190,
       "title": "悪ノ娘",
+      "titleRomaji": "Akunomusume",
+      "pronunciation": "あくのむすめ",
       "composer": "mothy",
       "unit": "Virtual_Singer",
       "publishedAt": 1639375200000,
@@ -1503,6 +1803,8 @@
     {
       "id": 191,
       "title": "悪ノ召使",
+      "titleRomaji": "Akunomeshitsukai",
+      "pronunciation": "あくのめしつかい",
       "composer": "mothy",
       "unit": "Virtual_Singer",
       "publishedAt": 1639461600000,
@@ -1513,6 +1815,8 @@
     {
       "id": 192,
       "title": "去り人達のワルツ",
+      "titleRomaji": "Saribitotachinowarutsu",
+      "pronunciation": "さりびとたちのわるつ",
       "composer": "mothy",
       "unit": "Virtual_Singer",
       "publishedAt": 1639548000000,
@@ -1523,6 +1827,8 @@
     {
       "id": 193,
       "title": "ワールドワイドワンダー",
+      "titleRomaji": "Waarudowaidowandaa",
+      "pronunciation": "わーるどわいどわんだー",
       "composer": "TOKOTOKO",
       "unit": "More_More_Jump",
       "publishedAt": 1639116000000,
@@ -1533,6 +1839,8 @@
     {
       "id": 194,
       "title": "妄想感傷代償連盟",
+      "titleRomaji": "Mousoukanshoudaishourenmei",
+      "pronunciation": "もうそうかんしょうだいしょうれんめい",
       "composer": "DECO*27",
       "unit": "Nightcord_25ji",
       "publishedAt": 1652421600000,
@@ -1543,6 +1851,8 @@
     {
       "id": 195,
       "title": "PaⅢ.SENSATION",
+      "titleRomaji": "PaⅢ.SENSATION",
+      "pronunciation": "ぱっしょねーとすりーどっとせんせーしょん",
       "composer": "雄之助",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1650261600000,
@@ -1553,6 +1863,8 @@
     {
       "id": 196,
       "title": "オーダーメイド",
+      "titleRomaji": "Oodaameido",
+      "pronunciation": "おーだーめいど",
       "composer": "傘村トータ（LIVE LAB.）",
       "unit": "Leo_need",
       "publishedAt": 1651151100000,
@@ -1563,6 +1875,8 @@
     {
       "id": 197,
       "title": "ラストスコア",
+      "titleRomaji": "Rasutosukoa",
+      "pronunciation": "らすとすこあ",
       "composer": "せきこみごはん",
       "unit": "Virtual_Singer",
       "publishedAt": 1639980000000,
@@ -1573,6 +1887,8 @@
     {
       "id": 198,
       "title": "グッバイ宣言",
+      "titleRomaji": "Gubbaisengen",
+      "pronunciation": "ぐっばいせんげん",
       "composer": "Chinozo",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1655100000000,
@@ -1583,6 +1899,8 @@
     {
       "id": 199,
       "title": "ゴーストルール",
+      "titleRomaji": "Goosutoruuru",
+      "pronunciation": "ごーすとるーる",
       "composer": "DECO*27",
       "unit": "Leo_need",
       "publishedAt": 1640844000000,
@@ -1593,6 +1911,8 @@
     {
       "id": 200,
       "title": "ガランド",
+      "titleRomaji": "Garando",
+      "pronunciation": "がらんど",
       "composer": "ピコン",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1641189600000,
@@ -1603,6 +1923,8 @@
     {
       "id": 201,
       "title": "神のまにまに",
+      "titleRomaji": "Kaminomanimani",
+      "pronunciation": "かみのまにまに",
       "composer": "れるりり",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1653890400000,
@@ -1613,6 +1935,8 @@
     {
       "id": 202,
       "title": "Q",
+      "titleRomaji": "Q",
+      "pronunciation": "きゅー",
       "composer": "椎名もた",
       "unit": "Virtual_Singer",
       "publishedAt": 1677736800000,
@@ -1623,6 +1947,8 @@
     {
       "id": 203,
       "title": "トリコロージュ",
+      "titleRomaji": "Torikorooju",
+      "pronunciation": "とりころーじゅ",
       "composer": "煮ル果実",
       "unit": "Nightcord_25ji",
       "publishedAt": 1642744800000,
@@ -1633,6 +1959,8 @@
     {
       "id": 204,
       "title": "うっせぇわ",
+      "titleRomaji": "Usseewa",
+      "pronunciation": "うっせぇわ",
       "composer": "syudou",
       "unit": "Nightcord_25ji",
       "publishedAt": 1643608800000,
@@ -1643,6 +1971,8 @@
     {
       "id": 205,
       "title": "踊",
+      "titleRomaji": "Odo",
+      "pronunciation": "おど",
       "composer": "Giga、TeddyLoid",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1643954400000,
@@ -1653,6 +1983,8 @@
     {
       "id": 206,
       "title": "君色マリンスノウ",
+      "titleRomaji": "Kimiiromarinsunou",
+      "pronunciation": "きみいろまりんすのう",
       "composer": "カルロス袴田(サイゼP)",
       "unit": "Virtual_Singer",
       "publishedAt": 1644040800000,
@@ -1663,6 +1995,8 @@
     {
       "id": 207,
       "title": "Peaky Peaky",
+      "titleRomaji": "Peaky Peaky",
+      "pronunciation": "ぴーきーぴーきー",
       "composer": "みきとP",
       "unit": "Leo_need",
       "publishedAt": 1645164000000,
@@ -1673,6 +2007,8 @@
     {
       "id": 208,
       "title": "僕らまだアンダーグラウンド",
+      "titleRomaji": "Bokuramadaandaaguraundo",
+      "pronunciation": "ぼくらまだあんだーぐらうんど",
       "composer": "Eve",
       "unit": "Leo_need",
       "publishedAt": 1646373600000,
@@ -1683,6 +2019,8 @@
     {
       "id": 209,
       "title": "メタモリボン",
+      "titleRomaji": "Metamoribon",
+      "pronunciation": "めたもりぼん",
       "composer": "emon(Tes.)",
       "unit": "More_More_Jump",
       "publishedAt": 1646978400000,
@@ -1693,6 +2031,8 @@
     {
       "id": 210,
       "title": "雨とペトラ",
+      "titleRomaji": "Ametopetora",
+      "pronunciation": "あめとぺとら",
       "composer": "バルーン",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1647928800000,
@@ -1703,6 +2043,8 @@
     {
       "id": 211,
       "title": "イフ",
+      "titleRomaji": "Ifu",
+      "pronunciation": "いふ",
       "composer": "ユリイ・カノン",
       "unit": "More_More_Jump",
       "publishedAt": 1652015100000,
@@ -1713,6 +2055,8 @@
     {
       "id": 212,
       "title": "星空のメロディー",
+      "titleRomaji": "Hoshizoranomerodii",
+      "pronunciation": "ほしぞらのめろでぃー",
       "composer": "ぽりふぉ",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1656421500000,
@@ -1723,6 +2067,8 @@
     {
       "id": 213,
       "title": "ヴァンパイア",
+      "titleRomaji": "Vanpaia",
+      "pronunciation": "ヴぁんぱいあ",
       "composer": "DECO*27",
       "unit": "More_More_Jump",
       "publishedAt": 1655704800000,
@@ -1733,6 +2079,8 @@
     {
       "id": 214,
       "title": "パレットには君がいっぱい",
+      "titleRomaji": "Parettonihakimigaippai",
+      "pronunciation": "ぱれっとにはきみがいっぱい",
       "composer": "椎名もた",
       "unit": "Virtual_Singer",
       "publishedAt": 1677650400000,
@@ -1743,6 +2091,8 @@
     {
       "id": 215,
       "title": "ジウダス",
+      "titleRomaji": "Jiudasu",
+      "pronunciation": "じうだす",
       "composer": "すこやか大聖堂",
       "unit": "Virtual_Singer",
       "publishedAt": 1645423200000,
@@ -1753,6 +2103,8 @@
     {
       "id": 216,
       "title": "ルカルカ★ナイトフィーバー",
+      "titleRomaji": "Rukarukanaitofiibaa",
+      "pronunciation": "るかるかないとふぃーばー",
       "composer": "SAM（samfree）",
       "unit": "Virtual_Singer",
       "publishedAt": 1648879200000,
@@ -1763,6 +2115,8 @@
     {
       "id": 217,
       "title": "街",
+      "titleRomaji": "Machi",
+      "pronunciation": "まち",
       "composer": "jon-YAKITORY",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1658235900000,
@@ -1773,6 +2127,8 @@
     {
       "id": 218,
       "title": "メリュー",
+      "titleRomaji": "Meryuu",
+      "pronunciation": "めりゅー",
       "composer": "n-buna",
       "unit": "Nightcord_25ji",
       "publishedAt": 1656914400000,
@@ -1783,6 +2139,8 @@
     {
       "id": 219,
       "title": "砂の惑星",
+      "titleRomaji": "Sunanowakusei",
+      "pronunciation": "すなのわくせい",
       "composer": "ハチ",
       "unit": "Virtual_Singer",
       "publishedAt": 1648792800000,
@@ -1793,6 +2151,8 @@
     {
       "id": 220,
       "title": "ドーナツホール 2024",
+      "titleRomaji": "Doonatsuhooru　niimaruniiyon",
+      "pronunciation": "どーなつほーる　にーまるにーよん",
       "composer": "ハチ",
       "unit": "Leo_need",
       "publishedAt": 1648706400000,
@@ -1803,6 +2163,8 @@
     {
       "id": 221,
       "title": "マトリョシカ",
+      "titleRomaji": "Matoryoshika",
+      "pronunciation": "まとりょしか",
       "composer": "ハチ",
       "unit": "Leo_need",
       "publishedAt": 1648620000000,
@@ -1813,6 +2175,8 @@
     {
       "id": 222,
       "title": "ピアノ×フォルテ×スキャンダル",
+      "titleRomaji": "Pianoforutesukyandaru",
+      "pronunciation": "ぴあのふぉるてすきゃんだる",
       "composer": "OSTER project",
       "unit": "Virtual_Singer",
       "publishedAt": 1648965600000,
@@ -1823,6 +2187,8 @@
     {
       "id": 223,
       "title": "千年の独奏歌",
+      "titleRomaji": "Sennennodokusouka",
+      "pronunciation": "せんねんのどくそうか",
       "composer": "yanagi",
       "unit": "Virtual_Singer",
       "publishedAt": 1649052000000,
@@ -1833,6 +2199,8 @@
     {
       "id": 224,
       "title": "88☆彡",
+      "titleRomaji": "Hachijuuhachi",
+      "pronunciation": "はちじゅうはち",
       "composer": "まらしぃ、堀江晶太(kemu)",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1649656800000,
@@ -1843,6 +2211,8 @@
     {
       "id": 225,
       "title": "エゴロック",
+      "titleRomaji": "Egorokku",
+      "pronunciation": "えごろっく",
       "composer": "すりぃ",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1665036000000,
@@ -1853,6 +2223,8 @@
     {
       "id": 226,
       "title": "ロストエンファウンド",
+      "titleRomaji": "Rosutoenfaundo",
+      "pronunciation": "ろすとえんふぁうんど",
       "composer": "sasakure.UK",
       "unit": "Leo_need",
       "publishedAt": 1660543200000,
@@ -1863,6 +2235,8 @@
     {
       "id": 227,
       "title": "ONESELF",
+      "titleRomaji": "ONESELF",
+      "pronunciation": "わんせるふ",
       "composer": "Twinfield",
       "unit": "Virtual_Singer",
       "publishedAt": 1650002400000,
@@ -1873,6 +2247,8 @@
     {
       "id": 230,
       "title": "サラマンダー",
+      "titleRomaji": "Saramandaa",
+      "pronunciation": "さらまんだー",
       "composer": "DECO*27",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1651730400000,
@@ -1883,6 +2259,8 @@
     {
       "id": 231,
       "title": "アイデンティティ",
+      "titleRomaji": "Aidentiti",
+      "pronunciation": "あいでんてぃてぃ",
       "composer": "Kanaria",
       "unit": "Nightcord_25ji",
       "publishedAt": 1651384800000,
@@ -1893,6 +2271,8 @@
     {
       "id": 232,
       "title": "青色絵具",
+      "titleRomaji": "Aoiroenogu",
+      "pronunciation": "あおいろえのぐ",
       "composer": "くじら",
       "unit": "Leo_need",
       "publishedAt": 1651471200000,
@@ -1903,6 +2283,8 @@
     {
       "id": 233,
       "title": "コスモスパイス",
+      "titleRomaji": "Kosumosupaisu",
+      "pronunciation": "こすもすぱいす",
       "composer": "ピノキオピー",
       "unit": "Leo_need",
       "publishedAt": 1651557600000,
@@ -1913,6 +2295,8 @@
     {
       "id": 234,
       "title": "徳川カップヌードル禁止令",
+      "titleRomaji": "Tokugawakappunuudorukinshirei",
+      "pronunciation": "とくがわかっぷぬーどるきんしれい",
       "composer": "Mitchie M",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1651644000000,
@@ -1923,6 +2307,8 @@
     {
       "id": 235,
       "title": "Journey",
+      "titleRomaji": "Journey",
+      "pronunciation": "じゃーにー",
       "composer": "DECO*27",
       "unit": "Leo_need",
       "publishedAt": 1664463600000,
@@ -1933,6 +2319,8 @@
     {
       "id": 236,
       "title": "Voices",
+      "titleRomaji": "Voices",
+      "pronunciation": "ヴぉいしーず",
       "composer": "ゆよゆっぺ",
       "unit": "Leo_need",
       "publishedAt": 1662555900000,
@@ -1943,6 +2331,8 @@
     {
       "id": 237,
       "title": "君の夜をくれ",
+      "titleRomaji": "Kiminoyoruokure",
+      "pronunciation": "きみのよるをくれ",
       "composer": "古川本舗",
       "unit": "Nightcord_25ji",
       "publishedAt": 1661778300000,
@@ -1953,6 +2343,8 @@
     {
       "id": 238,
       "title": "ブラック★ロックシューター",
+      "titleRomaji": "Burakkurokkushuutaa",
+      "pronunciation": "ぶらっくろっくしゅーたー",
       "composer": "ryo",
       "unit": "Virtual_Singer",
       "publishedAt": 1652162400000,
@@ -1963,6 +2355,8 @@
     {
       "id": 239,
       "title": "月光",
+      "titleRomaji": "Gekkou",
+      "pronunciation": "げっこう",
       "composer": "キタニタツヤ / はるまきごはん",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1653026400000,
@@ -1973,6 +2367,8 @@
     {
       "id": 240,
       "title": "踊れオーケストラ",
+      "titleRomaji": "Odoreookesutora",
+      "pronunciation": "おどれおーけすとら",
       "composer": "YASUHIRO(康寛)",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1659938400000,
@@ -1983,6 +2379,8 @@
     {
       "id": 242,
       "title": "トリノコシティ",
+      "titleRomaji": "Torinokoshiti",
+      "pronunciation": "とりのこしてぃ",
       "composer": "40mP",
       "unit": "More_More_Jump",
       "publishedAt": 1665208800000,
@@ -1993,6 +2391,8 @@
     {
       "id": 243,
       "title": "Calc.",
+      "titleRomaji": "Calc.",
+      "pronunciation": "かるく",
       "composer": "ジミーサムP",
       "unit": "Leo_need",
       "publishedAt": 1663308000000,
@@ -2003,6 +2403,8 @@
     {
       "id": 244,
       "title": "Awake Now",
+      "titleRomaji": "Awake Now",
+      "pronunciation": "あうぇいくなう",
       "composer": "雄之助",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1653976800000,
@@ -2013,6 +2415,8 @@
     {
       "id": 245,
       "title": "阿吽のビーツ",
+      "titleRomaji": "Aunnobiitsu",
+      "pronunciation": "あうんのびーつ",
       "composer": "羽生まゐご",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1654495200000,
@@ -2023,6 +2427,8 @@
     {
       "id": 246,
       "title": "エイリアンエイリアン",
+      "titleRomaji": "Eirian'eirian",
+      "pronunciation": "えいりあんえいりあん",
       "composer": "ナユタン星人",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1657519200000,
@@ -2033,6 +2439,8 @@
     {
       "id": 247,
       "title": "Copycat",
+      "titleRomaji": "Copycat",
+      "pronunciation": "こぴーきゃっと",
       "composer": "CircusP",
       "unit": "Leo_need",
       "publishedAt": 1676008800000,
@@ -2043,6 +2451,8 @@
     {
       "id": 248,
       "title": "バグ",
+      "titleRomaji": "Bagu",
+      "pronunciation": "ばぐ",
       "composer": "かいりきベア",
       "unit": "Nightcord_25ji",
       "publishedAt": 1654840800000,
@@ -2053,6 +2463,8 @@
     {
       "id": 249,
       "title": "ぼくらの16bit戦争",
+      "titleRomaji": "Bokuranoshikkusutiinbittowoozu",
+      "pronunciation": "ぼくらのしっくすてぃーんびっとうぉーず",
       "composer": "sasakure.UK",
       "unit": "Leo_need",
       "publishedAt": 1656655200000,
@@ -2063,6 +2475,8 @@
     {
       "id": 250,
       "title": "腐れ外道とチョコレゐト",
+      "titleRomaji": "Kusaregedoutochokoreito",
+      "pronunciation": "くされげどうとちょこれいと",
       "composer": "ピノキオピー",
       "unit": "Virtual_Singer",
       "publishedAt": 1671948000000,
@@ -2073,6 +2487,8 @@
     {
       "id": 251,
       "title": "フロイライン＝ビブリォチカ",
+      "titleRomaji": "Furoirainbiburiochika",
+      "pronunciation": "ふろいらいんびぶりぉちか",
       "composer": "nyanyannya（大天才P）",
       "unit": "Virtual_Singer",
       "publishedAt": 1659160800000,
@@ -2083,6 +2499,8 @@
     {
       "id": 252,
       "title": "DREAM PLACE",
+      "titleRomaji": "DREAM PLACE",
+      "pronunciation": "どりーむぷれいす",
       "composer": "EasyPop",
       "unit": "More_More_Jump",
       "publishedAt": 1666184700000,
@@ -2093,6 +2511,8 @@
     {
       "id": 253,
       "title": "DAYBREAK FRONTLINE",
+      "titleRomaji": "DAYBREAK FRONTLINE",
+      "pronunciation": "でいぶれいくふろんとらいん",
       "composer": "Orangestar",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1665381600000,
@@ -2103,6 +2523,8 @@
     {
       "id": 255,
       "title": "夜もすがら君想ふ",
+      "titleRomaji": "Yomosugarakimiomou",
+      "pronunciation": "よもすがらきみおもう",
       "composer": "TOKOTOKO",
       "unit": "Leo_need",
       "publishedAt": 1672293600000,
@@ -2113,6 +2535,8 @@
     {
       "id": 257,
       "title": "てらてら",
+      "titleRomaji": "Teratera",
+      "pronunciation": "てらてら",
       "composer": "和田たけあき",
       "unit": "Leo_need",
       "publishedAt": 1658383200000,
@@ -2123,6 +2547,8 @@
     {
       "id": 258,
       "title": "深海少女",
+      "titleRomaji": "Shinkaishoujo",
+      "pronunciation": "しんかいしょうじょ",
       "composer": "ゆうゆ",
       "unit": "More_More_Jump",
       "publishedAt": 1680847200000,
@@ -2133,6 +2559,8 @@
     {
       "id": 259,
       "title": "the WALL",
+      "titleRomaji": "the WALL",
+      "pronunciation": "ざうぉーる",
       "composer": "buzzG",
       "unit": "Leo_need",
       "publishedAt": 1668776700000,
@@ -2143,6 +2571,8 @@
     {
       "id": 260,
       "title": "ラブカ？",
+      "titleRomaji": "Rabuka",
+      "pronunciation": "らぶか",
       "composer": "柊キライ",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1668405600000,
@@ -2153,6 +2583,8 @@
     {
       "id": 261,
       "title": "星屑ユートピア",
+      "titleRomaji": "Hoshikuzuyuutopia",
+      "pronunciation": "ほしくずゆーとぴあ",
       "composer": "otetsu",
       "unit": "Virtual_Singer",
       "publishedAt": 1669356000000,
@@ -2163,6 +2595,8 @@
     {
       "id": 262,
       "title": "帝国少女",
+      "titleRomaji": "Teikokushoujo",
+      "pronunciation": "ていこくしょうじょ",
       "composer": "R Sound Design",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1667282400000,
@@ -2173,6 +2607,8 @@
     {
       "id": 263,
       "title": "Highlight",
+      "titleRomaji": "Highlight",
+      "pronunciation": "はいらいと",
       "composer": "KIRA",
       "unit": "Virtual_Singer",
       "publishedAt": 1679292000000,
@@ -2183,6 +2619,8 @@
     {
       "id": 264,
       "title": "パラソルサイダー",
+      "titleRomaji": "Parasorusaidaa",
+      "pronunciation": "ぱらそるさいだー",
       "composer": "岩見 陸",
       "unit": "More_More_Jump",
       "publishedAt": 1660111200000,
@@ -2193,6 +2631,8 @@
     {
       "id": 266,
       "title": "YY",
+      "titleRomaji": "YY",
+      "pronunciation": "わいわい",
       "composer": "23.exe",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1661148000000,
@@ -2203,6 +2643,8 @@
     {
       "id": 267,
       "title": "仮死化",
+      "titleRomaji": "Kashika",
+      "pronunciation": "かしか",
       "composer": "遼遼",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1671455100000,
@@ -2213,6 +2655,8 @@
     {
       "id": 268,
       "title": "ノンブレス・オブリージュ",
+      "titleRomaji": "Nonburesuoburiiju",
+      "pronunciation": "のんぶれすおぶりーじゅ",
       "composer": "ピノキオピー",
       "unit": "Nightcord_25ji",
       "publishedAt": 1670220000000,
@@ -2223,6 +2667,8 @@
     {
       "id": 269,
       "title": "ロンリーユニバース",
+      "titleRomaji": "Ronriiyunibaasu",
+      "pronunciation": "ろんりーゆにばーす",
       "composer": "Aqu3ra",
       "unit": "More_More_Jump",
       "publishedAt": 1670565600000,
@@ -2233,6 +2679,8 @@
     {
       "id": 270,
       "title": "泥中に咲く",
+      "titleRomaji": "Deichuunisaku",
+      "pronunciation": "でいちゅうにさく",
       "composer": "針原翼（はりーP）",
       "unit": "Nightcord_25ji",
       "publishedAt": 1666936800000,
@@ -2243,6 +2691,8 @@
     {
       "id": 272,
       "title": "ジェヘナ",
+      "titleRomaji": "Jehena",
+      "pronunciation": "じぇへな",
       "composer": "wotaku",
       "unit": "Nightcord_25ji",
       "publishedAt": 1662962400000,
@@ -2253,6 +2703,8 @@
     {
       "id": 276,
       "title": "シャンティ",
+      "titleRomaji": "Shanti",
+      "pronunciation": "しゃんてぃ",
       "composer": "wotaku",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1684476000000,
@@ -2263,6 +2715,8 @@
     {
       "id": 277,
       "title": "フォニイ",
+      "titleRomaji": "Fonii",
+      "pronunciation": "ふぉにい",
       "composer": "ツミキ",
       "unit": "Nightcord_25ji",
       "publishedAt": 1664776800000,
@@ -2273,6 +2727,8 @@
     {
       "id": 280,
       "title": "虚ろを扇ぐ",
+      "titleRomaji": "Utsurooaogu",
+      "pronunciation": "うつろをあおぐ",
       "composer": "獅子志司",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1663653600000,
@@ -2283,6 +2739,8 @@
     {
       "id": 281,
       "title": "気まぐれメルシィ",
+      "titleRomaji": "Kimaguremerushii",
+      "pronunciation": "きまぐれめるしぃ",
       "composer": "八王子P",
       "unit": "More_More_Jump",
       "publishedAt": 1672639200000,
@@ -2293,6 +2751,8 @@
     {
       "id": 282,
       "title": "星空オーケストラ",
+      "titleRomaji": "Hoshizoraookesutora",
+      "pronunciation": "ほしぞらおーけすとら",
       "composer": "水野あつ",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1674133500000,
@@ -2303,6 +2763,8 @@
     {
       "id": 285,
       "title": "ÅMARA(大未来電脳)",
+      "titleRomaji": "Amaradaimiraidennou",
+      "pronunciation": "あまらだいみらいでんのう",
       "composer": "sasakure.UK",
       "unit": "Virtual_Singer",
       "publishedAt": 1665468000000,
@@ -2313,6 +2775,8 @@
     {
       "id": 286,
       "title": "Hello, Worker",
+      "titleRomaji": "Hello, Worker",
+      "pronunciation": "はろーわーかー",
       "composer": "ハヤシケイ",
       "unit": "Leo_need",
       "publishedAt": 1676872800000,
@@ -2323,6 +2787,8 @@
     {
       "id": 287,
       "title": "私は、私達は",
+      "titleRomaji": "Watashihawatashitachiha",
+      "pronunciation": "わたしはわたしたちは",
       "composer": "Guiano",
       "unit": "More_More_Jump",
       "publishedAt": 1676639100000,
@@ -2333,6 +2799,8 @@
     {
       "id": 288,
       "title": "アンハッピーリフレイン",
+      "titleRomaji": "Anhappiirifurein",
+      "pronunciation": "あんはっぴーりふれいん",
       "composer": "wowaka",
       "unit": "Virtual_Singer",
       "publishedAt": 1664690400000,
@@ -2343,6 +2811,8 @@
     {
       "id": 289,
       "title": "天ノ弱",
+      "titleRomaji": "Amanojaku",
+      "pronunciation": "あまのじゃく",
       "composer": "164",
       "unit": "Leo_need",
       "publishedAt": 1664604000000,
@@ -2353,6 +2823,8 @@
     {
       "id": 291,
       "title": "フェレス",
+      "titleRomaji": "Feresu",
+      "pronunciation": "ふぇれす",
       "composer": "栗山夕璃（蜂屋ななし）",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1672898400000,
@@ -2363,6 +2835,8 @@
     {
       "id": 293,
       "title": "アイロニ",
+      "titleRomaji": "Aironi",
+      "pronunciation": "あいろに",
       "composer": "すこっぷ",
       "unit": "Nightcord_25ji",
       "publishedAt": 1676268000000,
@@ -2373,6 +2847,8 @@
     {
       "id": 294,
       "title": "それがあなたの幸せとしても",
+      "titleRomaji": "Soregaanatanoshiawasetoshitemo",
+      "pronunciation": "それがあなたのしあわせとしても",
       "composer": "Heavenz",
       "unit": "Nightcord_25ji",
       "publishedAt": 1672725600000,
@@ -2383,6 +2859,8 @@
     {
       "id": 295,
       "title": "フロート・プランナー",
+      "titleRomaji": "Furootopurannaa",
+      "pronunciation": "ふろーとぷらんなー",
       "composer": "Heavenz",
       "unit": "More_More_Jump",
       "publishedAt": 1669788000000,
@@ -2393,6 +2871,8 @@
     {
       "id": 298,
       "title": "ネトゲ廃人シュプレヒコール",
+      "titleRomaji": "Netogehaijinshupurehikooru",
+      "pronunciation": "ねとげはいじんしゅぷれひこーる",
       "composer": "さつき が てんこもり",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1672380000000,
@@ -2403,6 +2883,8 @@
     {
       "id": 299,
       "title": "エゴイスト",
+      "titleRomaji": "Egoisuto",
+      "pronunciation": "えごいすと",
       "composer": "大沼パセリ",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1678687200000,
@@ -2413,6 +2895,8 @@
     {
       "id": 300,
       "title": "ザムザ",
+      "titleRomaji": "Zamuza",
+      "pronunciation": "ざむざ",
       "composer": "てにをは",
       "unit": "Nightcord_25ji",
       "publishedAt": 1680008700000,
@@ -2423,6 +2907,8 @@
     {
       "id": 302,
       "title": "フレー",
+      "titleRomaji": "Furee",
+      "pronunciation": "ふれー",
       "composer": "HoneyWorks",
       "unit": "Leo_need",
       "publishedAt": 1669442400000,
@@ -2433,6 +2919,8 @@
     {
       "id": 304,
       "title": "Iなんです",
+      "titleRomaji": "Ainandesu",
+      "pronunciation": "あいなんです",
       "composer": "れるりり",
       "unit": "Nightcord_25ji",
       "publishedAt": 1668924000000,
@@ -2443,6 +2931,8 @@
     {
       "id": 306,
       "title": "1925",
+      "titleRomaji": "1925",
+      "pronunciation": "いちきゅーにーごー",
       "composer": "T-POCKET",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1676440800000,
@@ -2453,6 +2943,8 @@
     {
       "id": 307,
       "title": "おこちゃま戦争",
+      "titleRomaji": "Okochamasensou",
+      "pronunciation": "おこちゃませんそう",
       "composer": "ギガ",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1681711200000,
@@ -2463,6 +2955,8 @@
     {
       "id": 308,
       "title": "ももいろの鍵",
+      "titleRomaji": "Momoironokagi",
+      "pronunciation": "ももいろのかぎ",
       "composer": "いよわ",
       "unit": "More_More_Jump",
       "publishedAt": 1682687100000,
@@ -2473,6 +2967,8 @@
     {
       "id": 310,
       "title": "Flyway",
+      "titleRomaji": "Flyway",
+      "pronunciation": "ふらいうぇい",
       "composer": "halyosy",
       "unit": "Leo_need",
       "publishedAt": 1674280800000,
@@ -2483,6 +2979,8 @@
     {
       "id": 316,
       "title": "ひつじがいっぴき",
+      "titleRomaji": "Hitsujigaippiki",
+      "pronunciation": "ひつじがいっぴき",
       "composer": "Peg",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1676786400000,
@@ -2493,6 +2991,8 @@
     {
       "id": 320,
       "title": "Booo!",
+      "titleRomaji": "Booo!",
+      "pronunciation": "ぶー",
       "composer": "TOKOTOKO（西沢さんP）",
       "unit": "More_More_Jump",
       "publishedAt": 1678168800000,
@@ -2503,6 +3003,8 @@
     {
       "id": 321,
       "title": "アトラクトライト",
+      "titleRomaji": "Atorakutoraito",
+      "pronunciation": "あとらくとらいと",
       "composer": "*Luna",
       "unit": "Leo_need",
       "publishedAt": 1679637600000,
@@ -2513,6 +3015,8 @@
     {
       "id": 322,
       "title": "絶え間なく藍色",
+      "titleRomaji": "Taemanakuaiiro",
+      "pronunciation": "たえまなくあいいろ",
       "composer": "獅子志司",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1682056800000,
@@ -2523,6 +3027,8 @@
     {
       "id": 323,
       "title": "快晴",
+      "titleRomaji": "Kaisei",
+      "pronunciation": "かいせい",
       "composer": "Orangestar",
       "unit": "Leo_need",
       "publishedAt": 1682920800000,
@@ -2533,6 +3039,8 @@
     {
       "id": 324,
       "title": "箱庭のコラル",
+      "titleRomaji": "Hakoniwanokoraru",
+      "pronunciation": "はこにわのこらる",
       "composer": "koyori",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1685365500000,
@@ -2543,6 +3051,8 @@
     {
       "id": 333,
       "title": "Mr. Showtime",
+      "titleRomaji": "Mr. Showtime",
+      "pronunciation": "みすたーしょうたいむ",
       "composer": "ひとしずく×やま△",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1678514400000,
@@ -2553,6 +3063,8 @@
     {
       "id": 336,
       "title": "Be The MUSIC!",
+      "titleRomaji": "Be The MUSIC!",
+      "pronunciation": "びーざみゅーじっく",
       "composer": "キノシタ",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1680274800000,
@@ -2563,6 +3075,8 @@
     {
       "id": 339,
       "title": "glow",
+      "titleRomaji": "glow",
+      "pronunciation": "ぐろう",
       "composer": "keeno",
       "unit": "Leo_need",
       "publishedAt": 1687500000000,
@@ -2573,6 +3087,8 @@
     {
       "id": 340,
       "title": "とても素敵な六月でした",
+      "titleRomaji": "Totemosutekinarokugatsudeshita",
+      "pronunciation": "とてもすてきなろくがつでした",
       "composer": "Eight",
       "unit": "Nightcord_25ji",
       "publishedAt": 1687759200000,
@@ -2583,6 +3099,8 @@
     {
       "id": 344,
       "title": "脳内革命ガール",
+      "titleRomaji": "Nounaikakumeigaaru",
+      "pronunciation": "のうないかくめいがーる",
       "composer": "MARETU",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1690178400000,
@@ -2593,6 +3111,8 @@
     {
       "id": 345,
       "title": "演劇",
+      "titleRomaji": "Engeki",
+      "pronunciation": "えんげき",
       "composer": "ナノウ",
       "unit": "Nightcord_25ji",
       "publishedAt": 1689771900000,
@@ -2603,6 +3123,8 @@
     {
       "id": 346,
       "title": "嗚呼、素晴らしきニャン生",
+      "titleRomaji": "Aasubarashikinyansei",
+      "pronunciation": "ああすばらしきにゃんせい",
       "composer": "Nem",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1686549600000,
@@ -2613,6 +3135,8 @@
     {
       "id": 351,
       "title": "相生",
+      "titleRomaji": "Aioi",
+      "pronunciation": "あいおい",
       "composer": "やいり",
       "unit": "Leo_need",
       "publishedAt": 1681192800000,
@@ -2623,6 +3147,8 @@
     {
       "id": 352,
       "title": "命ばっかり",
+      "titleRomaji": "Inochibakkari",
+      "pronunciation": "いのちばっかり",
       "composer": "ぬゆり",
       "unit": "Nightcord_25ji",
       "publishedAt": 1682316000000,
@@ -2633,6 +3159,8 @@
     {
       "id": 353,
       "title": "キティ",
+      "titleRomaji": "Kiti",
+      "pronunciation": "きてぃ",
       "composer": "ツミキ",
       "unit": "Nightcord_25ji",
       "publishedAt": 1682834400000,
@@ -2643,6 +3171,8 @@
     {
       "id": 354,
       "title": "セツナトリップ",
+      "titleRomaji": "Setsunatorippu",
+      "pronunciation": "せつなとりっぷ",
       "composer": "Last Note.",
       "unit": "More_More_Jump",
       "publishedAt": 1684130400000,
@@ -2653,6 +3183,8 @@
     {
       "id": 355,
       "title": "白い雪のプリンセスは",
+      "titleRomaji": "Shiroiyukinopurinsesuha",
+      "pronunciation": "しろいゆきのプリンセスは",
       "composer": "のぼる↑",
       "unit": "More_More_Jump",
       "publishedAt": 1694412000000,
@@ -2663,6 +3195,8 @@
     {
       "id": 356,
       "title": "リアライズ",
+      "titleRomaji": "Riaraizu",
+      "pronunciation": "りあらいず",
       "composer": "柊マグネタイト / C'Na",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1692450300000,
@@ -2673,6 +3207,8 @@
     {
       "id": 358,
       "title": "心做し",
+      "titleRomaji": "Kokoronashi",
+      "pronunciation": "こころなし",
       "composer": "蝶々P",
       "unit": "Nightcord_25ji",
       "publishedAt": 1693202400000,
@@ -2683,6 +3219,8 @@
     {
       "id": 360,
       "title": "太陽系デスコ",
+      "titleRomaji": "Taiyoukeidesuko",
+      "pronunciation": "たいようけいですこ",
       "composer": "ナユタン星人",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1689141600000,
@@ -2693,6 +3231,8 @@
     {
       "id": 361,
       "title": "きゅうくらりん",
+      "titleRomaji": "Kyuukurarin",
+      "pronunciation": "きゅうくらりん",
       "composer": "いよわ",
       "unit": "More_More_Jump",
       "publishedAt": 1688364000000,
@@ -2703,6 +3243,8 @@
     {
       "id": 365,
       "title": "恋は戦争",
+      "titleRomaji": "Koihasensou",
+      "pronunciation": "こいはせんそう",
       "composer": "ryo",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1696572000000,
@@ -2713,6 +3255,8 @@
     {
       "id": 366,
       "title": "NEO",
+      "titleRomaji": "NEO",
+      "pronunciation": "ねお",
       "composer": "じん",
       "unit": "Leo_need",
       "publishedAt": 1695999600000,
@@ -2723,6 +3267,8 @@
     {
       "id": 367,
       "title": "すきなことだけでいいです",
+      "titleRomaji": "Sukinakotodakedeiidesu",
+      "pronunciation": "すきなことだけでいいです",
       "composer": "ピノキオピー",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1696744800000,
@@ -2733,6 +3279,8 @@
     {
       "id": 369,
       "title": "メランコリック",
+      "titleRomaji": "Merankorikku",
+      "pronunciation": "めらんこりっく",
       "composer": "Junky",
       "unit": "More_More_Jump",
       "publishedAt": 1696399200000,
@@ -2743,6 +3291,8 @@
     {
       "id": 372,
       "title": "天樂",
+      "titleRomaji": "Tengaku",
+      "pronunciation": "てんがく",
       "composer": "ゆうゆ",
       "unit": "Leo_need",
       "publishedAt": 1696226400000,
@@ -2753,6 +3303,8 @@
     {
       "id": 373,
       "title": "下剋上",
+      "titleRomaji": "Gekokujou",
+      "pronunciation": "げこくじょう",
       "composer": "Misumi",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1686376800000,
@@ -2763,6 +3315,8 @@
     {
       "id": 374,
       "title": "チームメイト",
+      "titleRomaji": "Chiimumeito",
+      "pronunciation": "ちーむめいと",
       "composer": "HoneyWorks",
       "unit": "More_More_Jump",
       "publishedAt": 1687240800000,
@@ -2773,6 +3327,8 @@
     {
       "id": 375,
       "title": "星を繋ぐ",
+      "titleRomaji": "Hoshiotsunagu",
+      "pronunciation": "ほしをつなぐ",
       "composer": "40mP",
       "unit": "Leo_need",
       "publishedAt": 1689919200000,
@@ -2783,6 +3339,8 @@
     {
       "id": 376,
       "title": "我儘姫",
+      "titleRomaji": "Wagamamahime",
+      "pronunciation": "わがままひめ",
       "composer": "ふじを",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1698213600000,
@@ -2793,6 +3351,8 @@
     {
       "id": 377,
       "title": "悪役にキスシーンを",
+      "titleRomaji": "Akuyakunikisushiin'o",
+      "pronunciation": "あくやくにきすしーんを",
       "composer": "40mP",
       "unit": "More_More_Jump",
       "publishedAt": 1698040800000,
@@ -2803,6 +3363,8 @@
     {
       "id": 378,
       "title": "スロウダウナー",
+      "titleRomaji": "Suroudaunaa",
+      "pronunciation": "すろうだうなー",
       "composer": "ろくろ",
       "unit": "Nightcord_25ji",
       "publishedAt": 1703484000000,
@@ -2813,6 +3375,8 @@
     {
       "id": 383,
       "title": "purpose",
+      "titleRomaji": "purpose",
+      "pronunciation": "ぱーぱす",
       "composer": "doriko",
       "unit": "Leo_need",
       "publishedAt": 1698584700000,
@@ -2823,6 +3387,8 @@
     {
       "id": 384,
       "title": "トワイライトライト",
+      "titleRomaji": "Towairaitoraito",
+      "pronunciation": "とわいらいとらいと",
       "composer": "とあ",
       "unit": "Nightcord_25ji",
       "publishedAt": 1698818400000,
@@ -2833,6 +3399,8 @@
     {
       "id": 385,
       "title": "神っぽいな",
+      "titleRomaji": "Kamippoina",
+      "pronunciation": "かみっぽいな",
       "composer": "ピノキオピー",
       "unit": "Nightcord_25ji",
       "publishedAt": 1696917600000,
@@ -2843,6 +3411,8 @@
     {
       "id": 386,
       "title": "キラピピ★キラピカ",
+      "titleRomaji": "Kirapipikirapika",
+      "pronunciation": "きらぴぴきらぴか",
       "composer": "nyanyannya（大天才P）",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1692597600000,
@@ -2853,6 +3423,8 @@
     {
       "id": 387,
       "title": "Hello Builder",
+      "titleRomaji": "Hello Builder",
+      "pronunciation": "はろーびるだー",
       "composer": "鬱P",
       "unit": "Virtual_Singer",
       "publishedAt": 1751436000000,
@@ -2863,6 +3435,8 @@
     {
       "id": 391,
       "title": "キュートなカノジョ",
+      "titleRomaji": "Kyuutonakanojo",
+      "pronunciation": "きゅーとなかのじょ",
       "composer": "syudou",
       "unit": "Nightcord_25ji",
       "publishedAt": 1700632800000,
@@ -2873,6 +3447,8 @@
     {
       "id": 392,
       "title": "春嵐",
+      "titleRomaji": "Shunran",
+      "pronunciation": "しゅんらん",
       "composer": "john",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1699250400000,
@@ -2883,6 +3459,8 @@
     {
       "id": 395,
       "title": "サマータイムレコード",
+      "titleRomaji": "Samaataimurekoodo",
+      "pronunciation": "さまーたいむれこーど",
       "composer": "じん",
       "unit": "Leo_need",
       "publishedAt": 1692079200000,
@@ -2893,6 +3471,8 @@
     {
       "id": 396,
       "title": "東京テディベア",
+      "titleRomaji": "Toukyoutedibea",
+      "pronunciation": "とうきょうてでぃべあ",
       "composer": "Neru",
       "unit": "Leo_need",
       "publishedAt": 1715580000000,
@@ -2903,6 +3483,8 @@
     {
       "id": 397,
       "title": "フィラメントフィーバー",
+      "titleRomaji": "Firamentofiibaa",
+      "pronunciation": "ふぃらめんとふぃーばー",
       "composer": "栗山夕璃",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1701176700000,
@@ -2913,6 +3495,8 @@
     {
       "id": 398,
       "title": "Beyond the way",
+      "titleRomaji": "Beyond the way",
+      "pronunciation": "びよんどざうぇい",
       "composer": "Giga",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1702015200000,
@@ -2923,6 +3507,8 @@
     {
       "id": 400,
       "title": "我らステインバスターズ！",
+      "titleRomaji": "Warerasuteinbasutaazu！",
+      "pronunciation": "われらすていんばすたーず！",
       "composer": "真島ゆろ",
       "unit": "More_More_Jump",
       "publishedAt": 1690869600000,
@@ -2933,6 +3519,8 @@
     {
       "id": 402,
       "title": "エンヴィーベイビー",
+      "titleRomaji": "Enviibeibii",
+      "pronunciation": "えんヴぃーべいびー",
       "composer": "Kanaria",
       "unit": "Nightcord_25ji",
       "publishedAt": 1704261600000,
@@ -2943,6 +3531,8 @@
     {
       "id": 404,
       "title": "blender",
+      "titleRomaji": "blender",
+      "pronunciation": "ぶれんだー",
       "composer": "こめだわら×R Sound Design",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1711631100000,
@@ -2953,6 +3543,8 @@
     {
       "id": 405,
       "title": "MOTTO!!!",
+      "titleRomaji": "MOTTO!!!",
+      "pronunciation": "もっと",
       "composer": "Junky",
       "unit": "More_More_Jump",
       "publishedAt": 1705298400000,
@@ -2963,6 +3555,8 @@
     {
       "id": 407,
       "title": "初めての恋が終わる時",
+      "titleRomaji": "Hajimetenokoigaowarutoki",
+      "pronunciation": "はじめてのこいがおわるとき",
       "composer": "ryo",
       "unit": "Leo_need",
       "publishedAt": 1703743200000,
@@ -2973,6 +3567,8 @@
     {
       "id": 409,
       "title": "25時の情熱",
+      "titleRomaji": "Nijuugojinojounetsu",
+      "pronunciation": "にじゅうごじのじょうねつ",
       "composer": "カンザキイオリ",
       "unit": "Nightcord_25ji",
       "publishedAt": 1703855100000,
@@ -2983,6 +3579,8 @@
     {
       "id": 410,
       "title": "マーシャル・マキシマイザー",
+      "titleRomaji": "Maasharumakishimaizaa",
+      "pronunciation": "まーしゃるまきしまいざー",
       "composer": "柊マグネタイト",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1706508000000,
@@ -2993,6 +3591,8 @@
     {
       "id": 411,
       "title": "世界を照らすテトラッド",
+      "titleRomaji": "Sekaioterasutetoraddo",
+      "pronunciation": "せかいをてらすてとらっど",
       "composer": "OSTER project",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1707458400000,
@@ -3003,6 +3603,8 @@
     {
       "id": 413,
       "title": "さよならプリンセス",
+      "titleRomaji": "Sayonarapurinsesu",
+      "pronunciation": "さよならぷりんせす",
       "composer": "Kai",
       "unit": "More_More_Jump",
       "publishedAt": 1701669600000,
@@ -3013,6 +3615,8 @@
     {
       "id": 417,
       "title": "くうになる",
+      "titleRomaji": "Kuuninaru",
+      "pronunciation": "くうになる",
       "composer": "MIMI",
       "unit": "More_More_Jump",
       "publishedAt": 1704434400000,
@@ -3023,6 +3627,8 @@
     {
       "id": 418,
       "title": "金木犀",
+      "titleRomaji": "Kinmokusei",
+      "pronunciation": "きんもくせい",
       "composer": "くじら",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1703916000000,
@@ -3033,6 +3639,8 @@
     {
       "id": 420,
       "title": "imaginary love story",
+      "titleRomaji": "imaginary love story",
+      "pronunciation": "いまじなりーらぶすとーりー",
       "composer": "Synthion",
       "unit": "Virtual_Singer",
       "publishedAt": 1751522400000,
@@ -3043,6 +3651,8 @@
     {
       "id": 421,
       "title": "CR詠ZY",
+      "titleRomaji": "Kureijii",
+      "pronunciation": "くれいじー",
       "composer": "梅とら",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1697090400000,
@@ -3053,6 +3663,8 @@
     {
       "id": 422,
       "title": "JUMPIN’ OVER !",
+      "titleRomaji": "JUMPIN’ OVER !",
+      "pronunciation": "じゃんぴんおーばー",
       "composer": "r-906",
       "unit": "More_More_Jump",
       "publishedAt": 1709039100000,
@@ -3063,6 +3675,8 @@
     {
       "id": 423,
       "title": "レグルス",
+      "titleRomaji": "Regurusu",
+      "pronunciation": "れぐるす",
       "composer": "ゆうゆ",
       "unit": "Leo_need",
       "publishedAt": 1708261500000,
@@ -3073,6 +3687,8 @@
     {
       "id": 424,
       "title": "インテグラル",
+      "titleRomaji": "Integuraru",
+      "pronunciation": "いんてぐらる",
       "composer": "*Luna",
       "unit": "Leo_need",
       "publishedAt": 1709272800000,
@@ -3083,6 +3699,8 @@
     {
       "id": 429,
       "title": "はぐ",
+      "titleRomaji": "Hagu",
+      "pronunciation": "はぐ",
       "composer": "MIMI",
       "unit": "More_More_Jump",
       "publishedAt": 1698732000000,
@@ -3093,6 +3711,8 @@
     {
       "id": 431,
       "title": "flos",
+      "titleRomaji": "flos",
+      "pronunciation": "ふろーす",
       "composer": "R Sound Design",
       "unit": "More_More_Jump",
       "publishedAt": 1710136800000,
@@ -3103,6 +3723,8 @@
     {
       "id": 432,
       "title": "強風オールバック",
+      "titleRomaji": "Kyoufuuoorubakku",
+      "pronunciation": "きょうふうおーるばっく",
       "composer": "ゆこぴ",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1704088800000,
@@ -3113,6 +3735,8 @@
     {
       "id": 434,
       "title": "1000年生きてる",
+      "titleRomaji": "Sennen'ikiteru",
+      "pronunciation": "せんねんいきてる",
       "composer": "いよわ",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1711346400000,
@@ -3123,6 +3747,8 @@
     {
       "id": 436,
       "title": "古書屋敷殺人事件",
+      "titleRomaji": "Koshoyashikisatsujinjiken",
+      "pronunciation": "こしょやしきさつじんじけん",
       "composer": "てにをは",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1708581600000,
@@ -3133,6 +3759,8 @@
     {
       "id": 437,
       "title": "え？あぁ、そう。",
+      "titleRomaji": "Eaasou",
+      "pronunciation": "えあぁそう",
       "composer": "蝶々P",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1706767200000,
@@ -3143,6 +3771,8 @@
     {
       "id": 438,
       "title": "ハイドアンド・シーク",
+      "titleRomaji": "Haidoandoshiiku",
+      "pronunciation": "はいどあんどしーく",
       "composer": "19 -iku-",
       "unit": "Leo_need",
       "publishedAt": 1704780000000,
@@ -3153,6 +3783,8 @@
     {
       "id": 441,
       "title": "酔いどれ知らず",
+      "titleRomaji": "Yoidoreshirazu",
+      "pronunciation": "よいどれしらず",
       "composer": "Kanaria",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1713160800000,
@@ -3163,6 +3795,8 @@
     {
       "id": 442,
       "title": "すれすれ",
+      "titleRomaji": "Suresure",
+      "pronunciation": "すれすれ",
       "composer": "すこっぷ",
       "unit": "Leo_need",
       "publishedAt": 1714309500000,
@@ -3173,6 +3807,8 @@
     {
       "id": 443,
       "title": "林檎売りの泡沫少女",
+      "titleRomaji": "Ringourinoutakatashoujo",
+      "pronunciation": "りんごうりのうたかたしょうじょ",
       "composer": "yukkedoluce",
       "unit": "Leo_need",
       "publishedAt": 1721196000000,
@@ -3183,6 +3819,8 @@
     {
       "id": 445,
       "title": "Twilight Melody",
+      "titleRomaji": "Twilight Melody",
+      "pronunciation": "とわいらいとめろでぃ",
       "composer": "CircusP",
       "unit": "Virtual_Singer",
       "publishedAt": 1751263200000,
@@ -3193,6 +3831,8 @@
     {
       "id": 450,
       "title": "オペラ！スペースオペラ！",
+      "titleRomaji": "Operasupeesuopera",
+      "pronunciation": "おぺらすぺーすおぺら",
       "composer": "ナユタン星人",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1716987900000,
@@ -3203,6 +3843,8 @@
     {
       "id": 451,
       "title": "熱異常",
+      "titleRomaji": "Netsuijou",
+      "pronunciation": "ねついじょう",
       "composer": "いよわ",
       "unit": "Nightcord_25ji",
       "publishedAt": 1715925600000,
@@ -3213,6 +3855,8 @@
     {
       "id": 452,
       "title": "サイバーパンクデッドボーイ",
+      "titleRomaji": "Saibaapankudeddobooi",
+      "pronunciation": "さいばーぱんくでっどぼーい",
       "composer": "マイキP",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1705989600000,
@@ -3223,6 +3867,8 @@
     {
       "id": 455,
       "title": "ド屑",
+      "titleRomaji": "Dokuzu",
+      "pronunciation": "どくず",
       "composer": "なきそ",
       "unit": "Nightcord_25ji",
       "publishedAt": 1709532000000,
@@ -3233,6 +3879,8 @@
     {
       "id": 456,
       "title": "幾望の月",
+      "titleRomaji": "Kibounotsuki",
+      "pronunciation": "きぼうのつき",
       "composer": "なきゃむりゃ",
       "unit": "Leo_need",
       "publishedAt": 1711519200000,
@@ -3243,6 +3891,8 @@
     {
       "id": 457,
       "title": "Supernova",
+      "titleRomaji": "Supernova",
+      "pronunciation": "すーぱーのゔぁ",
       "composer": "雄之助、春野",
       "unit": "More_More_Jump",
       "publishedAt": 1718715900000,
@@ -3253,6 +3903,8 @@
     {
       "id": 458,
       "title": "抜錨",
+      "titleRomaji": "Batsubyou",
+      "pronunciation": "ばつびょう",
       "composer": "岩見 陸",
       "unit": "Leo_need",
       "publishedAt": 1717394400000,
@@ -3263,6 +3915,8 @@
     {
       "id": 460,
       "title": "LEADER",
+      "titleRomaji": "LEADER",
+      "pronunciation": "りーだー",
       "composer": "香椎モイミ",
       "unit": "Virtual_Singer",
       "publishedAt": 1719554400000,
@@ -3273,6 +3927,8 @@
     {
       "id": 464,
       "title": "Intergalactic Bound",
+      "titleRomaji": "Intergalactic Bound",
+      "pronunciation": "いんたーぎゃらくてぃっく ばうんど",
       "composer": "雄之助 / CircusP",
       "unit": "Virtual_Singer",
       "publishedAt": 1751608800000,
@@ -3283,6 +3939,8 @@
     {
       "id": 469,
       "title": "ラグトレイン",
+      "titleRomaji": "Ragutorein",
+      "pronunciation": "らぐとれいん",
       "composer": "稲葉曇",
       "unit": "Nightcord_25ji",
       "publishedAt": 1709186400000,
@@ -3293,6 +3951,8 @@
     {
       "id": 471,
       "title": "ULTRA C",
+      "titleRomaji": "ULTRA C",
+      "pronunciation": "うるとらしー",
       "composer": "Giga＆TeddyLoid",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1720357500000,
@@ -3303,6 +3963,8 @@
     {
       "id": 472,
       "title": "成敗いたAAAAAす！",
+      "titleRomaji": "Seibaiitaaaaaasu",
+      "pronunciation": "せいばいいたあああああす",
       "composer": "じーざす",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1721048700000,
@@ -3313,6 +3975,8 @@
     {
       "id": 473,
       "title": "マインドブランド",
+      "titleRomaji": "Maindoburando",
+      "pronunciation": "まいんどぶらんど",
       "composer": "MARETU",
       "unit": "Nightcord_25ji",
       "publishedAt": 1722232800000,
@@ -3323,6 +3987,8 @@
     {
       "id": 474,
       "title": "キラー",
+      "titleRomaji": "Kiraa",
+      "pronunciation": "きらー",
       "composer": "夏代孝明",
       "unit": "More_More_Jump",
       "publishedAt": 1723035900000,
@@ -3333,6 +3999,8 @@
     {
       "id": 475,
       "title": "ちがう!!!",
+      "titleRomaji": "Chigau",
+      "pronunciation": "ちがう",
       "composer": "カルロス袴田(サイゼP)",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1725256800000,
@@ -3343,6 +4011,8 @@
     {
       "id": 476,
       "title": "Shadow Shadow",
+      "titleRomaji": "Shadow Shadow",
+      "pronunciation": "しゃどうしゃどう",
       "composer": "Azari",
       "unit": "Nightcord_25ji",
       "publishedAt": 1728453600000,
@@ -3353,6 +4023,8 @@
     {
       "id": 477,
       "title": "モザイクロール (Reloaded)",
+      "titleRomaji": "Mozaikurooruriroodeddo",
+      "pronunciation": "もざいくろーるりろーでっど",
       "composer": "DECO*27",
       "unit": "Leo_need",
       "publishedAt": 1727762400000,
@@ -3363,6 +4035,8 @@
     {
       "id": 478,
       "title": "フューエル",
+      "titleRomaji": "Fyuueru",
+      "pronunciation": "ふゅーえる",
       "composer": "鬱P",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1730207100000,
@@ -3373,6 +4047,8 @@
     {
       "id": 480,
       "title": "おちゃめ機能",
+      "titleRomaji": "Ochamekinou",
+      "pronunciation": "おちゃめきのう",
       "composer": "ゴジマジＰ",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1715061600000,
@@ -3383,6 +4059,8 @@
     {
       "id": 482,
       "title": "だめにんげんだ!",
+      "titleRomaji": "Dameningenda!",
+      "pronunciation": "だめにんげんだ!",
       "composer": "薄塩指数",
       "unit": "More_More_Jump",
       "publishedAt": 1716530400000,
@@ -3393,6 +4071,8 @@
     {
       "id": 484,
       "title": "Henceforth",
+      "titleRomaji": "Henceforth",
+      "pronunciation": "へんすふぉーす",
       "composer": "Orangestar",
       "unit": "Leo_need",
       "publishedAt": 1736488800000,
@@ -3403,6 +4083,8 @@
     {
       "id": 487,
       "title": "ダイジョブですか？",
+      "titleRomaji": "Daijobudesuka？",
+      "pronunciation": "だいじょぶですか？",
       "composer": "cosMo@暴走P",
       "unit": "Virtual_Singer",
       "publishedAt": 1720504800000,
@@ -3413,6 +4095,8 @@
     {
       "id": 488,
       "title": "メモリア",
+      "titleRomaji": "Memoria",
+      "pronunciation": "めもりあ",
       "composer": "Aira",
       "unit": "Virtual_Singer",
       "publishedAt": 1729490400000,
@@ -3423,6 +4107,8 @@
     {
       "id": 489,
       "title": "熱風",
+      "titleRomaji": "Neppuu",
+      "pronunciation": "ねっぷう",
       "composer": "kemu",
       "unit": "Leo_need",
       "publishedAt": 1727622000000,
@@ -3433,6 +4119,8 @@
     {
       "id": 490,
       "title": "ルーマー",
+      "titleRomaji": "Ruumaa",
+      "pronunciation": "るーまー",
       "composer": "ポリスピカデリー",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1740117600000,
@@ -3443,6 +4131,8 @@
     {
       "id": 491,
       "title": "キャットラビング",
+      "titleRomaji": "Kyattorabingu",
+      "pronunciation": "きゃっとらびんぐ",
       "composer": "香椎モイミ",
       "unit": "Nightcord_25ji",
       "publishedAt": 1731477600000,
@@ -3453,6 +4143,8 @@
     {
       "id": 492,
       "title": "私は雨",
+      "titleRomaji": "Watashihaame",
+      "pronunciation": "わたしはあめ",
       "composer": "稲葉曇",
       "unit": "Nightcord_25ji",
       "publishedAt": 1712728800000,
@@ -3463,6 +4155,8 @@
     {
       "id": 493,
       "title": "きょうもハレバレ",
+      "titleRomaji": "Kyoumoharebare",
+      "pronunciation": "きょうもはればれ",
       "composer": "ふわりP",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1717999200000,
@@ -3473,6 +4167,8 @@
     {
       "id": 494,
       "title": "ポッピンキャンディ☆フィーバー！",
+      "titleRomaji": "Poppinkyandi☆fiibaa！",
+      "pronunciation": "ぽっぴんきゃんでぃ☆ふぃーばー！",
       "composer": "キノシタ",
       "unit": "More_More_Jump",
       "publishedAt": 1719813600000,
@@ -3483,6 +4179,8 @@
     {
       "id": 495,
       "title": "スーパーヒーロー",
+      "titleRomaji": "Suupaahiiroo",
+      "pronunciation": "すーぱーひーろー",
       "composer": "Guiano",
       "unit": "More_More_Jump",
       "publishedAt": 1725861600000,
@@ -3493,6 +4191,8 @@
     {
       "id": 497,
       "title": "烈火",
+      "titleRomaji": "Rekka",
+      "pronunciation": "れっか",
       "composer": "niki",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1714456800000,
@@ -3503,6 +4203,8 @@
     {
       "id": 498,
       "title": "はしる! とおく! とどく!",
+      "titleRomaji": "Hashirutookutodoku",
+      "pronunciation": "はしるとおくとどく",
       "composer": "薄塩指数",
       "unit": "More_More_Jump",
       "publishedAt": 1734613500000,
@@ -3513,6 +4215,8 @@
     {
       "id": 499,
       "title": "混沌ブギ",
+      "titleRomaji": "Kontonbugi",
+      "pronunciation": "こんとんぶぎ",
       "composer": "jon-YAKITORY",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1735452000000,
@@ -3523,6 +4227,8 @@
     {
       "id": 500,
       "title": "余花にみとれて",
+      "titleRomaji": "Yokanimitorete",
+      "pronunciation": "よかにみとれて",
       "composer": "keeno",
       "unit": "Nightcord_25ji",
       "publishedAt": 1733749500000,
@@ -3533,6 +4239,8 @@
     {
       "id": 501,
       "title": "Bad Apple!! feat.SEKAI",
+      "titleRomaji": "Bad Apple!! feat.SEKAI",
+      "pronunciation": "ばっどあっぷるふぃーちゃりんぐせかい",
       "composer": "ZUN（上海アリス幻樂団）",
       "unit": "Nightcord_25ji",
       "publishedAt": 1714802400000,
@@ -3543,6 +4251,8 @@
     {
       "id": 505,
       "title": "コールボーイ",
+      "titleRomaji": "Koorubooi",
+      "pronunciation": "こーるぼーい",
       "composer": "syudou",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1728108000000,
@@ -3553,6 +4263,8 @@
     {
       "id": 506,
       "title": "QUEEN",
+      "titleRomaji": "QUEEN",
+      "pronunciation": "くいーん",
       "composer": "Kanaria",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1724652000000,
@@ -3563,6 +4275,8 @@
     {
       "id": 507,
       "title": "エンパープル",
+      "titleRomaji": "Enpaapuru",
+      "pronunciation": "えんぱーぷる",
       "composer": "はるまきごはん",
       "unit": "Nightcord_25ji",
       "publishedAt": 1718863200000,
@@ -3573,6 +4287,8 @@
     {
       "id": 508,
       "title": "ヘイヴン",
+      "titleRomaji": "Heivun",
+      "pronunciation": "へいヴん",
       "composer": "煮ル果実",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1737291900000,
@@ -3583,6 +4299,8 @@
     {
       "id": 509,
       "title": "ライアーダンサー",
+      "titleRomaji": "Raiaadansaa",
+      "pronunciation": "らいあーだんさー",
       "composer": "マサラダ",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1741586400000,
@@ -3593,6 +4311,8 @@
     {
       "id": 510,
       "title": "失敗作少女",
+      "titleRomaji": "Shippaisakushoujo",
+      "pronunciation": "しっぱいさくしょうじょ",
       "composer": "かいりきベア",
       "unit": "Nightcord_25ji",
       "publishedAt": 1747029600000,
@@ -3603,6 +4323,8 @@
     {
       "id": 511,
       "title": "如月アテンション",
+      "titleRomaji": "Kisaragiatenshon",
+      "pronunciation": "きさらぎあてんしょん",
       "composer": "じん",
       "unit": "More_More_Jump",
       "publishedAt": 1727935200000,
@@ -3613,6 +4335,8 @@
     {
       "id": 512,
       "title": "合成するミライ",
+      "titleRomaji": "Gouseisurumirai",
+      "pronunciation": "ごうせいするみらい",
       "composer": "阿修",
       "unit": "Virtual_Singer",
       "publishedAt": 1719208800000,
@@ -3623,6 +4347,8 @@
     {
       "id": 513,
       "title": "CH4NGE",
+      "titleRomaji": "CH4NGE",
+      "pronunciation": "ちぇんじ",
       "composer": "Giga",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1735711200000,
@@ -3633,6 +4359,8 @@
     {
       "id": 515,
       "title": "イガク",
+      "titleRomaji": "Igaku",
+      "pronunciation": "いがく",
       "composer": "原口沙輔",
       "unit": "Virtual_Singer",
       "publishedAt": 1722664800000,
@@ -3643,6 +4371,8 @@
     {
       "id": 516,
       "title": "あちこちデートさん",
+      "titleRomaji": "Achikochideetosan",
+      "pronunciation": "あちこちでーとさん",
       "composer": "駄菓子O型",
       "unit": "Virtual_Singer",
       "publishedAt": 1722751200000,
@@ -3653,6 +4383,8 @@
     {
       "id": 517,
       "title": "メリーゴーラウンド",
+      "titleRomaji": "Meriigooraundo",
+      "pronunciation": "めりーごーらうんど",
       "composer": "加賀（ネギシャワーＰ）",
       "unit": "Virtual_Singer",
       "publishedAt": 1721628000000,
@@ -3663,6 +4395,8 @@
     {
       "id": 518,
       "title": "みかぼし",
+      "titleRomaji": "Mikaboshi",
+      "pronunciation": "みかぼし",
       "composer": "3106。",
       "unit": "Virtual_Singer",
       "publishedAt": 1733119200000,
@@ -3673,6 +4407,8 @@
     {
       "id": 519,
       "title": "夏夜ノ唄",
+      "titleRomaji": "Natsuyonouta",
+      "pronunciation": "なつよのうた",
       "composer": "平田義久",
       "unit": "Virtual_Singer",
       "publishedAt": 1724392800000,
@@ -3683,6 +4419,8 @@
     {
       "id": 520,
       "title": "透明エレジー",
+      "titleRomaji": "Toumeierejii",
+      "pronunciation": "とうめいえれじー",
       "composer": "n-buna",
       "unit": "Leo_need",
       "publishedAt": 1742191200000,
@@ -3693,6 +4431,8 @@
     {
       "id": 521,
       "title": "オーバーライド",
+      "titleRomaji": "Oobaaraido",
+      "pronunciation": "おーばーらいど",
       "composer": "吉田夜世",
       "unit": "More_More_Jump",
       "publishedAt": 1741327200000,
@@ -3703,6 +4443,8 @@
     {
       "id": 522,
       "title": "WAVE",
+      "titleRomaji": "WAVE",
+      "pronunciation": "うぇーぶ",
       "composer": "niki",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1723528800000,
@@ -3713,6 +4455,8 @@
     {
       "id": 523,
       "title": "きみとぼくのレゾナンス",
+      "titleRomaji": "Kimitobokunorezonansu",
+      "pronunciation": "きみとぼくのれぞなんす",
       "composer": "斜め上P",
       "unit": "Virtual_Singer",
       "publishedAt": 1728194400000,
@@ -3723,6 +4467,8 @@
     {
       "id": 524,
       "title": "それでも僕らは歌うことをやめない",
+      "titleRomaji": "Soredemobokurahautaukotooyamenai",
+      "pronunciation": "それでもぼくらはうたうことをやめない",
       "composer": "葵木ゴウ",
       "unit": "Leo_need",
       "publishedAt": 1726812000000,
@@ -3733,6 +4479,8 @@
     {
       "id": 525,
       "title": "アンテナ39",
+      "titleRomaji": "Antenasankyuu",
+      "pronunciation": "あんてなさんきゅー",
       "composer": "柊マグネタイト",
       "unit": "Virtual_Singer",
       "publishedAt": 1724997600000,
@@ -3743,6 +4491,8 @@
     {
       "id": 526,
       "title": "彗星ノ銀河",
+      "titleRomaji": "Suiseinokuni",
+      "pronunciation": "すいせいのくに",
       "composer": "マツシタレオ",
       "unit": "Virtual_Singer",
       "publishedAt": 1724047200000,
@@ -3753,6 +4503,8 @@
     {
       "id": 527,
       "title": "Unpoison",
+      "titleRomaji": "Unpoison",
+      "pronunciation": "あんぽいずん",
       "composer": "袖野あらわ",
       "unit": "Virtual_Singer",
       "publishedAt": 1727157600000,
@@ -3763,6 +4515,8 @@
     {
       "id": 529,
       "title": "カルチャ",
+      "titleRomaji": "Karucha",
+      "pronunciation": "かるちゃ",
       "composer": "ツミキ",
       "unit": "Virtual_Singer",
       "publishedAt": 1726207200000,
@@ -3773,6 +4527,8 @@
     {
       "id": 530,
       "title": "キャットフード",
+      "titleRomaji": "Kyattofuudo",
+      "pronunciation": "きゃっとふーど",
       "composer": "doriko",
       "unit": "More_More_Jump",
       "publishedAt": 1728972000000,
@@ -3783,6 +4539,8 @@
     {
       "id": 531,
       "title": "メズマライザー",
+      "titleRomaji": "Mezumaraizaa",
+      "pronunciation": "めずまらいざー",
       "composer": "サツキ",
       "unit": "Virtual_Singer",
       "publishedAt": 1727848800000,
@@ -3793,6 +4551,8 @@
     {
       "id": 532,
       "title": "レイヤーノート",
+      "titleRomaji": "Reiyaanooto",
+      "pronunciation": "れいやーのーと",
       "composer": "吉田ヨシユキ",
       "unit": "Virtual_Singer",
       "publishedAt": 1726552800000,
@@ -3803,6 +4563,8 @@
     {
       "id": 533,
       "title": "転生林檎",
+      "titleRomaji": "Tenseiringo",
+      "pronunciation": "てんせいりんご",
       "composer": "ピノキオピー",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1728280800000,
@@ -3813,6 +4575,8 @@
     {
       "id": 534,
       "title": "ワールド・ランプシェード [reunion]",
+      "titleRomaji": "Waarudo ranpusheedo riyunion",
+      "pronunciation": "わーるど らんぷしぇーど りゆにおん",
       "composer": "buzzG",
       "unit": "Leo_need",
       "publishedAt": 1735884000000,
@@ -3823,6 +4587,8 @@
     {
       "id": 536,
       "title": "Fire◎Flower (Rerec)",
+      "titleRomaji": "Fire◎Flower (Rerec)",
+      "pronunciation": "ふぁいあふらわー",
       "composer": "halyosy",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1740895200000,
@@ -3833,6 +4599,8 @@
     {
       "id": 537,
       "title": "花に風",
+      "titleRomaji": "Hananikaze",
+      "pronunciation": "はなにかぜ",
       "composer": "バルーン",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1744092000000,
@@ -3843,6 +4611,8 @@
     {
       "id": 538,
       "title": "オールセーブチャレンジ",
+      "titleRomaji": "Ooruseebucharenji",
+      "pronunciation": "おーるせーぶちゃれんじ",
       "composer": "香椎モイミ",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1745845500000,
@@ -3853,6 +4623,8 @@
     {
       "id": 539,
       "title": "イレヴンス",
+      "titleRomaji": "Irevunsu",
+      "pronunciation": "いれヴんす",
       "composer": "ポリスピカデリー",
       "unit": "More_More_Jump",
       "publishedAt": 1748523900000,
@@ -3863,6 +4635,8 @@
     {
       "id": 540,
       "title": "虚無さん",
+      "titleRomaji": "Nihirusan",
+      "pronunciation": "にひるさん",
       "composer": "¿?shimon",
       "unit": "Nightcord_25ji",
       "publishedAt": 1746536700000,
@@ -3873,6 +4647,8 @@
     {
       "id": 541,
       "title": "メインキャラクター",
+      "titleRomaji": "Meinkyarakutaa",
+      "pronunciation": "めいんきゃらくたー",
       "composer": "*Luna",
       "unit": "Virtual_Singer",
       "publishedAt": 1728021600000,
@@ -3883,6 +4659,8 @@
     {
       "id": 542,
       "title": "Blackjack",
+      "titleRomaji": "Blackjack",
+      "pronunciation": "ぶらっくじゃっく",
       "composer": "ゆちゃP",
       "unit": "Virtual_Singer",
       "publishedAt": 1728367200000,
@@ -3893,6 +4671,8 @@
     {
       "id": 543,
       "title": "生命性シンドロウム",
+      "titleRomaji": "Seimeiseishindoroumu",
+      "pronunciation": "せいめいせいしんどろうむ",
       "composer": "かめりあ",
       "unit": "Virtual_Singer",
       "publishedAt": 1728540000000,
@@ -3903,6 +4683,8 @@
     {
       "id": 544,
       "title": "妄想アスパルテーム",
+      "titleRomaji": "Mousouasuparuteemu",
+      "pronunciation": "もうそうあすぱるてーむ",
       "composer": "picco",
       "unit": "More_More_Jump",
       "publishedAt": 1730786400000,
@@ -3913,6 +4695,8 @@
     {
       "id": 545,
       "title": "脳天",
+      "titleRomaji": "Nouten",
+      "pronunciation": "のうてん",
       "composer": "ムラタシユウ",
       "unit": "Virtual_Singer",
       "publishedAt": 1730095200000,
@@ -3923,6 +4707,8 @@
     {
       "id": 546,
       "title": "その音が鳴るなら",
+      "titleRomaji": "Sonootoganarunara",
+      "pronunciation": "そのおとがなるなら",
       "composer": "石風呂",
       "unit": "Leo_need",
       "publishedAt": 1730354400000,
@@ -3933,6 +4719,8 @@
     {
       "id": 547,
       "title": "終焉逃避行",
+      "titleRomaji": "Shuuentouhikou",
+      "pronunciation": "しゅうえんとうひこう",
       "composer": "柊マグネタイト",
       "unit": "Leo_need",
       "publishedAt": 1738389600000,
@@ -3943,6 +4731,8 @@
     {
       "id": 548,
       "title": "ぼくのかみさま",
+      "titleRomaji": "Bokunokamisama",
+      "pronunciation": "ぼくのかみさま",
       "composer": "羽生まゐご",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1732082400000,
@@ -3953,6 +4743,8 @@
     {
       "id": 549,
       "title": "化けの花",
+      "titleRomaji": "Bakenohana",
+      "pronunciation": "ばけのはな",
       "composer": "なきそ",
       "unit": "Nightcord_25ji",
       "publishedAt": 1728723600000,
@@ -3963,6 +4755,8 @@
     {
       "id": 550,
       "title": "shake it!",
+      "titleRomaji": "shake it!",
+      "pronunciation": "しぇいくいっと",
       "composer": "emon(Tes.)",
       "unit": "More_More_Jump",
       "publishedAt": 1788242400000,
@@ -3973,6 +4767,8 @@
     {
       "id": 551,
       "title": "ロストアンブレラ",
+      "titleRomaji": "Rosutoanburera",
+      "pronunciation": "ろすとあんぶれら",
       "composer": "稲葉曇",
       "unit": "Nightcord_25ji",
       "publishedAt": 1759989600000,
@@ -3983,6 +4779,8 @@
     {
       "id": 552,
       "title": "M@GICAL☆CURE! LOVE ♥ SHOT!",
+      "titleRomaji": "M@GICAL☆CURE! LOVE ♥ SHOT!",
+      "pronunciation": "まじかるきゅあらぶしょっと",
       "composer": "SAWTOWNE",
       "unit": "Virtual_Singer",
       "publishedAt": 1751349600000,
@@ -3993,6 +4791,8 @@
     {
       "id": 553,
       "title": "パリィ",
+      "titleRomaji": "Parii",
+      "pronunciation": "ぱりぃ",
       "composer": "宮守文学",
       "unit": "Virtual_Singer",
       "publishedAt": 1732514400000,
@@ -4003,6 +4803,8 @@
     {
       "id": 554,
       "title": "snooze",
+      "titleRomaji": "snooze",
+      "pronunciation": "すぬーず",
       "composer": "wotaku",
       "unit": "More_More_Jump",
       "publishedAt": 1735797600000,
@@ -4013,6 +4815,8 @@
     {
       "id": 555,
       "title": "フュージョン",
+      "titleRomaji": "Fyuujon",
+      "pronunciation": "ふゅーじょん",
       "composer": "DECO*27 (OTOIRO)",
       "unit": "Virtual_Singer",
       "publishedAt": 1739599200000,
@@ -4023,6 +4827,8 @@
     {
       "id": 556,
       "title": "サイハテ",
+      "titleRomaji": "Saihate",
+      "pronunciation": "さいはて",
       "composer": "小林オニキス",
       "unit": "Nightcord_25ji",
       "publishedAt": 1736056800000,
@@ -4033,6 +4839,8 @@
     {
       "id": 557,
       "title": "花溺れ",
+      "titleRomaji": "Hanaobore",
+      "pronunciation": "はなおぼれ",
       "composer": "shikisai",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1734933600000,
@@ -4043,6 +4851,8 @@
     {
       "id": 558,
       "title": "のだ",
+      "titleRomaji": "Noda",
+      "pronunciation": "のだ",
       "composer": "大漠波新",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1735970400000,
@@ -4053,6 +4863,8 @@
     {
       "id": 559,
       "title": "おどりゃんせ",
+      "titleRomaji": "Odoryanse",
+      "pronunciation": "おどりゃんせ",
       "composer": "ユリイ・カノン",
       "unit": "Leo_need",
       "publishedAt": 1759298400000,
@@ -4063,6 +4875,8 @@
     {
       "id": 560,
       "title": "アイリッド",
+      "titleRomaji": "Airiddo",
+      "pronunciation": "あいりっど",
       "composer": "ぬゆり",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1752411900000,
@@ -4073,6 +4887,8 @@
     {
       "id": 561,
       "title": "プロトディスコ",
+      "titleRomaji": "Purotodisuko",
+      "pronunciation": "ぷろとでぃすこ",
       "composer": "ぬゆり",
       "unit": "Leo_need",
       "publishedAt": 1735624800000,
@@ -4083,6 +4899,8 @@
     {
       "id": 562,
       "title": "アンヘル",
+      "titleRomaji": "Anheru",
+      "pronunciation": "あんへる",
       "composer": "かいりきベア",
       "unit": "Virtual_Singer",
       "publishedAt": 1735538400000,
@@ -4093,6 +4911,8 @@
     {
       "id": 564,
       "title": "そこに在る、光。",
+      "titleRomaji": "Sokoniaruhikari",
+      "pronunciation": "そこにあるひかり",
       "composer": "DECO*27",
       "unit": "Nightcord_25ji",
       "publishedAt": 1738055400000,
@@ -4103,6 +4923,8 @@
     {
       "id": 565,
       "title": "夏に透明",
+      "titleRomaji": "Natsunitoumei",
+      "pronunciation": "なつにとうめい",
       "composer": "Twinfield",
       "unit": "Virtual_Singer",
       "publishedAt": 1737439200000,
@@ -4113,6 +4935,8 @@
     {
       "id": 566,
       "title": "パンダヒーロー",
+      "titleRomaji": "Pandahiiroo",
+      "pronunciation": "ぱんだひーろー",
       "composer": "ハチ",
       "unit": "Leo_need",
       "publishedAt": 1737525600000,
@@ -4123,6 +4947,8 @@
     {
       "id": 567,
       "title": "結ンデ開イテ羅刹ト骸",
+      "titleRomaji": "Musundehiraiterasetsutomukuro",
+      "pronunciation": "むすんでひらいてらせつとむくろ",
       "composer": "ハチ",
       "unit": "Virtual_Singer",
       "publishedAt": 1737612000000,
@@ -4133,6 +4959,8 @@
     {
       "id": 569,
       "title": "シークレット・シーカー",
+      "titleRomaji": "Shiikuretto shiikaa",
+      "pronunciation": "しーくれっと・しーかー",
       "composer": "ヤマギシコージ",
       "unit": "Virtual_Singer",
       "publishedAt": 1734328800000,
@@ -4143,6 +4971,8 @@
     {
       "id": 570,
       "title": "スター",
+      "titleRomaji": "Sutaa",
+      "pronunciation": "すたー",
       "composer": "大漠波新",
       "unit": "Leo_need",
       "publishedAt": 1760879100000,
@@ -4153,6 +4983,8 @@
     {
       "id": 571,
       "title": "偽物人間40号",
+      "titleRomaji": "Nisemononingen'yonjuugou",
+      "pronunciation": "にせものにんげんよんじゅうごう",
       "composer": "¿?shimon",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1758693600000,
@@ -4163,6 +4995,8 @@
     {
       "id": 572,
       "title": "飾って",
+      "titleRomaji": "Kazatte",
+      "pronunciation": "かざって",
       "composer": "大沼パセリ",
       "unit": "Nightcord_25ji",
       "publishedAt": 1756386300000,
@@ -4173,6 +5007,8 @@
     {
       "id": 573,
       "title": "はじまりの未来",
+      "titleRomaji": "Hajimarinomirai",
+      "pronunciation": "はじまりのみらい",
       "composer": "40mP × sasakure.UK",
       "unit": "Virtual_Singer",
       "publishedAt": 1735365600000,
@@ -4183,6 +5019,8 @@
     {
       "id": 574,
       "title": "SToRY",
+      "titleRomaji": "SToRY",
+      "pronunciation": "すとーりー",
       "composer": "DECO*27",
       "unit": "Leo_need",
       "publishedAt": 1738833000000,
@@ -4193,6 +5031,8 @@
     {
       "id": 575,
       "title": "FUN!!",
+      "titleRomaji": "FUN!!",
+      "pronunciation": "ふぁん",
       "composer": "DECO*27",
       "unit": "More_More_Jump",
       "publishedAt": 1738314600000,
@@ -4203,6 +5043,8 @@
     {
       "id": 576,
       "title": "ファイアダンス",
+      "titleRomaji": "Faiadansu",
+      "pronunciation": "ふぁいあだんす",
       "composer": "DECO*27",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1737796200000,
@@ -4213,6 +5055,8 @@
     {
       "id": 577,
       "title": "スマイル*シンフォニー",
+      "titleRomaji": "Sumairushinfonii",
+      "pronunciation": "すまいるしんふぉにー",
       "composer": "DECO*27",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1738573800000,
@@ -4223,6 +5067,8 @@
     {
       "id": 578,
       "title": "ハローセカイ",
+      "titleRomaji": "Haroosekai",
+      "pronunciation": "はろーせかい",
       "composer": "DECO*27",
       "unit": "Virtual_Singer",
       "publishedAt": 1739027400000,
@@ -4233,6 +5079,8 @@
     {
       "id": 579,
       "title": "Worlders",
+      "titleRomaji": "Worlders",
+      "pronunciation": "わーるだーず",
       "composer": "じん",
       "unit": "Virtual_Singer",
       "publishedAt": 1738141800000,
@@ -4243,6 +5091,8 @@
     {
       "id": 580,
       "title": "三日月ステップ",
+      "titleRomaji": "Mikazukisuteppu",
+      "pronunciation": "みかづきすてっぷ",
       "composer": "r-906",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1740981600000,
@@ -4253,6 +5103,8 @@
     {
       "id": 581,
       "title": "厨病激発ボーイ",
+      "titleRomaji": "Chuubyougekihatsubooi",
+      "pronunciation": "ちゅうびょうげきはつぼーい",
       "composer": "れるりり",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1736834400000,
@@ -4263,6 +5115,8 @@
     {
       "id": 582,
       "title": "アンチユー",
+      "titleRomaji": "Anchiyuu",
+      "pronunciation": "あんちゆー",
       "composer": "Chinozo",
       "unit": "More_More_Jump",
       "publishedAt": 1739167200000,
@@ -4273,6 +5127,8 @@
     {
       "id": 583,
       "title": "アクセラレイト",
+      "titleRomaji": "Akuserareito",
+      "pronunciation": "あくせられいと",
       "composer": "吉田夜世",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1754485500000,
@@ -4283,6 +5139,8 @@
     {
       "id": 584,
       "title": "IMAWANOKIWA",
+      "titleRomaji": "IMAWANOKIWA",
+      "pronunciation": "いまわのきわ",
       "composer": "いよわ",
       "unit": "Virtual_Singer",
       "publishedAt": 1763791200000,
@@ -4293,6 +5151,8 @@
     {
       "id": 585,
       "title": "ペンタトニック",
+      "titleRomaji": "Pentatonikku",
+      "pronunciation": "ぺんたとにっく",
       "composer": "syudou・バルーン",
       "unit": "Nightcord_25ji",
       "publishedAt": 1759158000000,
@@ -4303,6 +5163,8 @@
     {
       "id": 586,
       "title": "ヤンキーボーイ・ヤンキーガール",
+      "titleRomaji": "Yankiibooiyankiigaaru",
+      "pronunciation": "やんきーぼーいやんきーがーる",
       "composer": "トーマ",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1767160800000,
@@ -4313,6 +5175,8 @@
     {
       "id": 587,
       "title": "ルルブ",
+      "titleRomaji": "Rurubu",
+      "pronunciation": "るるぶ",
       "composer": "藤原ハガネ",
       "unit": "Virtual_Singer",
       "publishedAt": 1739340000000,
@@ -4323,6 +5187,8 @@
     {
       "id": 588,
       "title": "プラネットヒーロー",
+      "titleRomaji": "Puranettohiiroo",
+      "pronunciation": "ぷらねっとひーろー",
       "composer": "打打だいず",
       "unit": "Virtual_Singer",
       "publishedAt": 1741932000000,
@@ -4333,6 +5199,8 @@
     {
       "id": 589,
       "title": "バレリーコ",
+      "titleRomaji": "Bareriiko",
+      "pronunciation": "ばれりーこ",
       "composer": "みきとP",
       "unit": "Leo_need",
       "publishedAt": 1743832800000,
@@ -4343,6 +5211,8 @@
     {
       "id": 590,
       "title": "マンハッタン",
+      "titleRomaji": "Manhattan",
+      "pronunciation": "まんはったん",
       "composer": "wotaku",
       "unit": "Virtual_Singer",
       "publishedAt": 1743660000000,
@@ -4353,6 +5223,8 @@
     {
       "id": 591,
       "title": "吉原ラメント 再来盤",
+      "titleRomaji": "Yoshiwararamento sairaiban",
+      "pronunciation": "よしわららめんと さいらいばん",
       "composer": "亜沙",
       "unit": "Virtual_Singer",
       "publishedAt": 1743573600000,
@@ -4363,6 +5235,8 @@
     {
       "id": 592,
       "title": "クイーンオブハート",
+      "titleRomaji": "Kuiin'obuhaato",
+      "pronunciation": "くいーんおぶはーと",
       "composer": "奏音69",
       "unit": "Virtual_Singer",
       "publishedAt": 1743746400000,
@@ -4373,6 +5247,8 @@
     {
       "id": 593,
       "title": "クリスタルスノウ",
+      "titleRomaji": "Kurisutarusunou",
+      "pronunciation": "くりすたるすのう",
       "composer": "Aqu3ra",
       "unit": "Virtual_Singer",
       "publishedAt": 1738994400000,
@@ -4383,6 +5259,8 @@
     {
       "id": 594,
       "title": "Call!!",
+      "titleRomaji": "Call!!",
+      "pronunciation": "こーる",
       "composer": "沫尾",
       "unit": "Virtual_Singer",
       "publishedAt": 1743400800000,
@@ -4393,6 +5271,8 @@
     {
       "id": 595,
       "title": "エンヴィキャットウォーク",
+      "titleRomaji": "Envikyattowooku",
+      "pronunciation": "えんヴぃきゃっとうぉーく",
       "composer": "トーマ",
       "unit": "Leo_need",
       "publishedAt": 1748239200000,
@@ -4403,6 +5283,8 @@
     {
       "id": 596,
       "title": "D/N/A",
+      "titleRomaji": "D/N/A",
+      "pronunciation": "でぃー・えぬ・えー",
       "composer": "Azari",
       "unit": "Nightcord_25ji",
       "publishedAt": 1742450400000,
@@ -4413,6 +5295,8 @@
     {
       "id": 597,
       "title": "その絵の名前は",
+      "titleRomaji": "Sonoenonamaeha",
+      "pronunciation": "そのえのなまえは",
       "composer": "蝶々P",
       "unit": "Nightcord_25ji",
       "publishedAt": 1762607100000,
@@ -4423,6 +5307,8 @@
     {
       "id": 600,
       "title": "征け",
+      "titleRomaji": "Yuke",
+      "pronunciation": "ゆけ",
       "composer": "せきこみごはん",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1763384700000,
@@ -4433,6 +5319,8 @@
     {
       "id": 601,
       "title": "ルマ",
+      "titleRomaji": "Ruma",
+      "pronunciation": "るま",
       "composer": "かいりきベア",
       "unit": "More_More_Jump",
       "publishedAt": 1762236000000,
@@ -4443,6 +5331,8 @@
     {
       "id": 603,
       "title": "ドレミファロンド",
+      "titleRomaji": "Doremifarondo",
+      "pronunciation": "どれみふぁろんど",
       "composer": "40mP",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1742796000000,
@@ -4453,6 +5343,8 @@
     {
       "id": 604,
       "title": "Packaged",
+      "titleRomaji": "Packaged",
+      "pronunciation": "ぱっけーじど",
       "composer": "kz",
       "unit": "Virtual_Singer",
       "publishedAt": 1741521600000,
@@ -4463,6 +5355,8 @@
     {
       "id": 605,
       "title": "Sympathy",
+      "titleRomaji": "Sympathy",
+      "pronunciation": "しんぱしー",
       "composer": "Eve",
       "unit": "Leo_need",
       "publishedAt": 1743314400000,
@@ -4473,6 +5367,8 @@
     {
       "id": 606,
       "title": "スーサイドパレヱド",
+      "titleRomaji": "Suusaidopareedo",
+      "pronunciation": "すーさいどぱれえど",
       "composer": "ユリイ・カノン",
       "unit": "Nightcord_25ji",
       "publishedAt": 1744610400000,
@@ -4483,6 +5379,8 @@
     {
       "id": 607,
       "title": "回る空うさぎ",
+      "titleRomaji": "Mawarusorausagi",
+      "pronunciation": "まわるそらうさぎ",
       "composer": "Orangestar",
       "unit": "More_More_Jump",
       "publishedAt": 1745301600000,
@@ -4493,6 +5391,8 @@
     {
       "id": 608,
       "title": "星宙メランコリア",
+      "titleRomaji": "Hoshizoramerankoria",
+      "pronunciation": "ほしぞらめらんこりあ",
       "composer": "yuichi NAGAO",
       "unit": "Virtual_Singer",
       "publishedAt": 1744956000000,
@@ -4503,6 +5403,8 @@
     {
       "id": 610,
       "title": "Polar Star",
+      "titleRomaji": "Polar Star",
+      "pronunciation": "ぽーらーすたー",
       "composer": "烏屋茶房",
       "unit": "More_More_Jump",
       "publishedAt": 1767013500000,
@@ -4513,6 +5415,8 @@
     {
       "id": 611,
       "title": "好き！雪！本気マジック",
+      "titleRomaji": "Sukiyukimajimajikku",
+      "pronunciation": "すきゆきまじまじっく",
       "composer": "Mitchie M",
       "unit": "Virtual_Singer",
       "publishedAt": 1769839200000,
@@ -4523,6 +5427,8 @@
     {
       "id": 612,
       "title": "Snow Fairy Story",
+      "titleRomaji": "Snow Fairy Story",
+      "pronunciation": "すのうふぇありーすとーりー",
       "composer": "40mP",
       "unit": "Virtual_Singer",
       "publishedAt": 1769925600000,
@@ -4533,6 +5439,8 @@
     {
       "id": 613,
       "title": "雪がとける前に",
+      "titleRomaji": "Yukigatokerumaeni",
+      "pronunciation": "ゆきがとけるまえに",
       "composer": "doriko",
       "unit": "Virtual_Singer",
       "publishedAt": 1770012000000,
@@ -4543,6 +5451,8 @@
     {
       "id": 614,
       "title": "スターナイトスノウ",
+      "titleRomaji": "Sutaanaitosunou",
+      "pronunciation": "すたーないとすのう",
       "composer": "Orangestar",
       "unit": "Virtual_Singer",
       "publishedAt": 1770098400000,
@@ -4553,6 +5463,8 @@
     {
       "id": 615,
       "title": "四角い地球を丸くする",
+      "titleRomaji": "Shikakuichikyuuomarukusuru",
+      "pronunciation": "しかくいちきゅうをまるくする",
       "composer": "TOKOTOKO",
       "unit": "Virtual_Singer",
       "publishedAt": 1770184800000,
@@ -4563,6 +5475,8 @@
     {
       "id": 616,
       "title": "アイ",
+      "titleRomaji": "Ai",
+      "pronunciation": "あい",
       "composer": "DECO*27",
       "unit": "Virtual_Singer",
       "publishedAt": 1770271200000,
@@ -4573,6 +5487,8 @@
     {
       "id": 617,
       "title": "ぽかぽかの星",
+      "titleRomaji": "Pokapokanohoshi",
+      "pronunciation": "ぽかぽかのほし",
       "composer": "はるまきごはん",
       "unit": "Virtual_Singer",
       "publishedAt": 1770357600000,
@@ -4583,6 +5499,8 @@
     {
       "id": 618,
       "title": "Fondant Step",
+      "titleRomaji": "Fondant Step",
+      "pronunciation": "ふぉんだんすてっぷ",
       "composer": "Heavenz",
       "unit": "Virtual_Singer",
       "publishedAt": 1770444000000,
@@ -4593,6 +5511,8 @@
     {
       "id": 619,
       "title": "Connecting",
+      "titleRomaji": "Connecting",
+      "pronunciation": "こねくてぃんぐ",
       "composer": "halyosy",
       "unit": "Virtual_Singer",
       "publishedAt": 1747980000000,
@@ -4603,6 +5523,8 @@
     {
       "id": 620,
       "title": "紗痲",
+      "titleRomaji": "Shama",
+      "pronunciation": "しゃま",
       "composer": "煮ル果実",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1746770400000,
@@ -4613,6 +5535,8 @@
     {
       "id": 621,
       "title": "東京サマーセッション",
+      "titleRomaji": "Toukyousamaasesshon",
+      "pronunciation": "とうきょうさまーせっしょん",
       "composer": "Gom, Oji",
       "unit": "More_More_Jump",
       "publishedAt": 1759471200000,
@@ -4623,6 +5547,8 @@
     {
       "id": 623,
       "title": "とうほう☆ワンダーランド",
+      "titleRomaji": "Touhouwandaarando",
+      "pronunciation": "とうほうわんだーらんど",
       "composer": "ZUN（上海アリス幻樂団）",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1746338400000,
@@ -4633,6 +5559,8 @@
     {
       "id": 624,
       "title": "チルノのパーフェクトさんすう学園",
+      "titleRomaji": "Chirunonopaafekutosansuugakuen",
+      "pronunciation": "ちるののぱーふぇくとさんすうがくえん",
       "composer": "ZUN（上海アリス幻樂団）",
       "unit": "Virtual_Singer",
       "publishedAt": 1746252000000,
@@ -4643,6 +5571,8 @@
     {
       "id": 625,
       "title": "このふざけた素晴らしき世界は、僕の為にある",
+      "titleRomaji": "Konofuzaketasubarashikisekaihabokunotameniaru",
+      "pronunciation": "このふざけたすばらしきせかいはぼくのためにある",
       "composer": "n.k",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1749448800000,
@@ -4653,6 +5583,8 @@
     {
       "id": 626,
       "title": "フィッシュアンドTips",
+      "titleRomaji": "Fisshuandochippusu",
+      "pronunciation": "ふぃっしゅあんどちっぷす",
       "composer": "ど～ぱみん",
       "unit": "Virtual_Singer",
       "publishedAt": 1747634400000,
@@ -4663,6 +5595,8 @@
     {
       "id": 627,
       "title": "テトリス",
+      "titleRomaji": "Tetorisu",
+      "pronunciation": "てとりす",
       "composer": "ロシア民謡",
       "unit": "Virtual_Singer",
       "publishedAt": 1748844000000,
@@ -4673,6 +5607,8 @@
     {
       "id": 628,
       "title": "モニタリング",
+      "titleRomaji": "Monitaringu",
+      "pronunciation": "もにたりんぐ",
       "composer": "DECO*27",
       "unit": "Virtual_Singer",
       "publishedAt": 1750053600000,
@@ -4683,6 +5619,8 @@
     {
       "id": 629,
       "title": "8.32",
+      "titleRomaji": "8.32",
+      "pronunciation": "はってんさんにー",
       "composer": "*Luna",
       "unit": "More_More_Jump",
       "publishedAt": 1756706400000,
@@ -4693,6 +5631,8 @@
     {
       "id": 630,
       "title": "幸福刑",
+      "titleRomaji": "Koufukukei",
+      "pronunciation": "こうふくけい",
       "composer": "LonePi",
       "unit": "Nightcord_25ji",
       "publishedAt": 1768827900000,
@@ -4703,6 +5643,8 @@
     {
       "id": 631,
       "title": "天才ロック",
+      "titleRomaji": "Tensairokku",
+      "pronunciation": "てんさいろっく",
       "composer": "カラスヤサボウ",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1782885600000,
@@ -4713,6 +5655,8 @@
     {
       "id": 632,
       "title": "Surges",
+      "titleRomaji": "Surges",
+      "pronunciation": "さーじず",
       "composer": "Orangestar",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1754978400000,
@@ -4723,6 +5667,8 @@
     {
       "id": 633,
       "title": "庭師のおはなしによると",
+      "titleRomaji": "Niwashinoohanashiniyoruto",
+      "pronunciation": "にわしのおはなしによると",
       "composer": "いのうつはSA",
       "unit": "Virtual_Singer",
       "publishedAt": 1750658400000,
@@ -4733,6 +5679,8 @@
     {
       "id": 634,
       "title": "光線歌",
+      "titleRomaji": "Kousenka",
+      "pronunciation": "こうせんか",
       "composer": "Guiano",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1748671200000,
@@ -4743,6 +5691,8 @@
     {
       "id": 635,
       "title": "ありのままのストーリーを",
+      "titleRomaji": "Arinomamanosutooriio",
+      "pronunciation": "ありのままのすとーりーを",
       "composer": "のぼる↑",
       "unit": "More_More_Jump",
       "publishedAt": 1753250400000,
@@ -4753,6 +5703,8 @@
     {
       "id": 636,
       "title": "エクスプロウル",
+      "titleRomaji": "Ekusupurouru",
+      "pronunciation": "えくすぷろうる",
       "composer": "晴いちばん",
       "unit": "Virtual_Singer",
       "publishedAt": 1752818400000,
@@ -4763,6 +5715,8 @@
     {
       "id": 637,
       "title": "笑えたらえーやん！",
+      "titleRomaji": "Waraetaraeeyan",
+      "pronunciation": "わらえたらえーやん",
       "composer": "inno",
       "unit": "Virtual_Singer",
       "publishedAt": 1751868000000,
@@ -4773,6 +5727,8 @@
     {
       "id": 638,
       "title": "花弁、それにまつわる音声",
+      "titleRomaji": "Kabensorenimatsuwaruonsei",
+      "pronunciation": "かべんそれにまつわるおんせい",
       "composer": "あばらや",
       "unit": "Virtual_Singer",
       "publishedAt": 1754114400000,
@@ -4783,6 +5739,8 @@
     {
       "id": 639,
       "title": "マリオネットダンサー",
+      "titleRomaji": "Marionettodansaa",
+      "pronunciation": "まりおねっとだんさー",
       "composer": "ひらぎ",
       "unit": "Virtual_Singer",
       "publishedAt": 1754200800000,
@@ -4793,6 +5751,8 @@
     {
       "id": 641,
       "title": "君が飛び降りるのならば",
+      "titleRomaji": "Kimigatobiorirunonaraba",
+      "pronunciation": "きみがとびおりるのならば",
       "composer": "Omoi",
       "unit": "Leo_need",
       "publishedAt": 1767592800000,
@@ -4803,6 +5763,8 @@
     {
       "id": 642,
       "title": "このまんまでいこう",
+      "titleRomaji": "Konomanmadeikou",
+      "pronunciation": "このまんまでいこう",
       "composer": "ハヤシケイ",
       "unit": "Leo_need",
       "publishedAt": 1771333500000,
@@ -4813,6 +5775,8 @@
     {
       "id": 643,
       "title": "About me",
+      "titleRomaji": "About me",
+      "pronunciation": "あばうとみー",
       "composer": "蝶々P",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1772344800000,
@@ -4823,6 +5787,8 @@
     {
       "id": 644,
       "title": "生きる",
+      "titleRomaji": "Ikiru",
+      "pronunciation": "いきる",
       "composer": "水野あつ",
       "unit": "Nightcord_25ji",
       "publishedAt": 1753682400000,
@@ -4833,6 +5799,8 @@
     {
       "id": 645,
       "title": "深海シティアンダーグラウンド",
+      "titleRomaji": "Shinkaishitiandaaguraundo",
+      "pronunciation": "しんかいしてぃあんだーぐらうんど",
       "composer": "田中B",
       "unit": "Leo_need",
       "publishedAt": 1758002400000,
@@ -4843,6 +5811,8 @@
     {
       "id": 646,
       "title": "透明なパレット",
+      "titleRomaji": "Toumeinaparetto",
+      "pronunciation": "とうめいなぱれっと",
       "composer": "Aqu3ra",
       "unit": "Leo_need",
       "publishedAt": 1752559200000,
@@ -4853,6 +5823,8 @@
     {
       "id": 647,
       "title": "SAN値直葬",
+      "titleRomaji": "Sanchichokusou",
+      "pronunciation": "さんちちょくそう",
       "composer": "STEAKA",
       "unit": "Virtual_Singer",
       "publishedAt": 1755842400000,
@@ -4863,6 +5835,8 @@
     {
       "id": 649,
       "title": "サヨナラ天国また来て地獄",
+      "titleRomaji": "Sayonaratengokumatakitejigoku",
+      "pronunciation": "さよならてんごくまたきてじごく",
       "composer": "john",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1756533600000,
@@ -4873,6 +5847,8 @@
     {
       "id": 650,
       "title": "あの夏が飽和する。",
+      "titleRomaji": "Anonatsugahouwasuru",
+      "pronunciation": "あのなつがほうわする",
       "composer": "カンザキイオリ",
       "unit": "Nightcord_25ji",
       "publishedAt": 1757311200000,
@@ -4883,6 +5859,8 @@
     {
       "id": 651,
       "title": "ホワイトハッピー",
+      "titleRomaji": "Howaitohappii",
+      "pronunciation": "ほわいとはっぴー",
       "composer": "MARETU",
       "unit": "Virtual_Singer",
       "publishedAt": 1760076000000,
@@ -4893,6 +5871,8 @@
     {
       "id": 652,
       "title": "カレシのジュード",
+      "titleRomaji": "Kareshinojuudo",
+      "pronunciation": "かれしのじゅーど",
       "composer": "syudou",
       "unit": "Virtual_Singer",
       "publishedAt": 1760421600000,
@@ -4903,6 +5883,8 @@
     {
       "id": 653,
       "title": "パメラ",
+      "titleRomaji": "Pamera",
+      "pronunciation": "ぱめら",
       "composer": "バルーン",
       "unit": "Leo_need",
       "publishedAt": 1760508000000,
@@ -4913,6 +5895,8 @@
     {
       "id": 654,
       "title": "ラストラス",
+      "titleRomaji": "Rasutorasu",
+      "pronunciation": "らすとらす",
       "composer": "*Luna",
       "unit": "Virtual_Singer",
       "publishedAt": 1756447200000,
@@ -4923,6 +5907,8 @@
     {
       "id": 655,
       "title": "リリィララ",
+      "titleRomaji": "Ririirara",
+      "pronunciation": "りりぃらら",
       "composer": "ざんぎ",
       "unit": "Virtual_Singer",
       "publishedAt": 1755496800000,
@@ -4933,6 +5919,8 @@
     {
       "id": 656,
       "title": "ブラッドドール",
+      "titleRomaji": "Buraddodooru",
+      "pronunciation": "ぶらっどどーる",
       "composer": "フユウ",
       "unit": "Virtual_Singer",
       "publishedAt": 1758520800000,
@@ -4943,6 +5931,8 @@
     {
       "id": 658,
       "title": "上弦の月",
+      "titleRomaji": "Jougennotsuki",
+      "pronunciation": "じょうげんのつき",
       "composer": "黒うさ",
       "unit": "Virtual_Singer",
       "publishedAt": 1767333600000,
@@ -4953,6 +5943,8 @@
     {
       "id": 659,
       "title": "あなたの空が泣くのなら",
+      "titleRomaji": "Anatanosoraganakunonara",
+      "pronunciation": "あなたのそらがなくのなら",
       "composer": "ユジー",
       "unit": "More_More_Jump",
       "publishedAt": 1761026400000,
@@ -4963,6 +5955,8 @@
     {
       "id": 660,
       "title": "とびだせ！わんだぴょい",
+      "titleRomaji": "Tobidasewandapyoi",
+      "pronunciation": "とびだせわんだぴょい",
       "composer": "なみぐる",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1771480800000,
@@ -4973,6 +5967,8 @@
     {
       "id": 661,
       "title": "卑怯戦隊うろたんだー",
+      "titleRomaji": "Hikyoosentaiurotandaa",
+      "pronunciation": "ひきょーせんたいうろたんだー",
       "composer": "シンP",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1778479200000,
@@ -4983,6 +5979,8 @@
     {
       "id": 662,
       "title": "告白",
+      "titleRomaji": "Kokuhaku",
+      "pronunciation": "こくはく",
       "composer": "内緒のピアス",
       "unit": "Nightcord_25ji",
       "publishedAt": 1774703100000,
@@ -4993,6 +5991,8 @@
     {
       "id": 663,
       "title": "ヴィーナス",
+      "titleRomaji": "Viinasu",
+      "pronunciation": "ヴぃーなす",
       "composer": "岩見 陸",
       "unit": "Virtual_Singer",
       "publishedAt": 1759557600000,
@@ -5003,6 +6003,8 @@
     {
       "id": 664,
       "title": "人マニア",
+      "titleRomaji": "Hitomania",
+      "pronunciation": "ひとまにあ",
       "composer": "原口沙輔",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1759816800000,
@@ -5013,6 +6015,8 @@
     {
       "id": 665,
       "title": "ロケットサイダー",
+      "titleRomaji": "Rokettosaidaa",
+      "pronunciation": "ろけっとさいだー",
       "composer": "ナユタン星人",
       "unit": "Leo_need",
       "publishedAt": 1762495200000,
@@ -5023,6 +6027,8 @@
     {
       "id": 666,
       "title": "少女A",
+      "titleRomaji": "Shoujoee",
+      "pronunciation": "しょうじょえー",
       "composer": "椎名もた",
       "unit": "Virtual_Singer",
       "publishedAt": 1759384800000,
@@ -5033,6 +6039,8 @@
     {
       "id": 667,
       "title": "㋰責任集合体",
+      "titleRomaji": "Musekininshuugoutai",
+      "pronunciation": "むせきにんしゅうごうたい",
       "composer": "マサラダ",
       "unit": "Virtual_Singer",
       "publishedAt": 1759903200000,
@@ -5043,6 +6051,8 @@
     {
       "id": 668,
       "title": "ネクラチューンサーカス",
+      "titleRomaji": "Nekurachuunsaakasu",
+      "pronunciation": "ねくらちゅーんさーかす",
       "composer": "かいりきベア",
       "unit": "Virtual_Singer",
       "publishedAt": 1760162400000,
@@ -5053,6 +6063,8 @@
     {
       "id": 669,
       "title": "げんてん",
+      "titleRomaji": "Genten",
+      "pronunciation": "げんてん",
       "composer": "大漠波新",
       "unit": "Virtual_Singer",
       "publishedAt": 1759730400000,
@@ -5063,6 +6075,8 @@
     {
       "id": 670,
       "title": "い〜やい〜やい〜や",
+      "titleRomaji": "I〜yai〜yai〜ya",
+      "pronunciation": "い〜やい〜やい〜や",
       "composer": "Neru & z’5",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1765778400000,
@@ -5073,6 +6087,8 @@
     {
       "id": 671,
       "title": "怪獣になりたい",
+      "titleRomaji": "Kaijuuninaritai",
+      "pronunciation": "かいじゅうになりたい",
       "composer": "Sakuzyo",
       "unit": "Virtual_Singer",
       "publishedAt": 1763877600000,
@@ -5083,6 +6099,8 @@
     {
       "id": 672,
       "title": "ハウトゥー世界征服",
+      "titleRomaji": "Hautuusekaiseifuku",
+      "pronunciation": "はうとぅーせかいせいふく",
       "composer": "Neru",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1759644000000,
@@ -5093,6 +6111,8 @@
     {
       "id": 674,
       "title": "MASTER高難易度楽曲メドレー",
+      "titleRomaji": "Masutaakounan'idogakkyokumedoree",
+      "pronunciation": "ますたーこうなんいどがっきょくめどれー",
       "composer": "-",
       "unit": "Leo_need",
       "publishedAt": 1759730400000,
@@ -5103,6 +6123,8 @@
     {
       "id": 675,
       "title": "プロセカULTIMATE楽曲メドレー",
+      "titleRomaji": "Purosekaarutimettogakkyokumedoree",
+      "pronunciation": "ぷろせかあるてぃめっとがっきょくめどれー",
       "composer": "-",
       "unit": "Virtual_Singer",
       "publishedAt": 1759212000000,
@@ -5113,6 +6135,8 @@
     {
       "id": 676,
       "title": "周年記念高難易度書き下ろし楽曲メドレー",
+      "titleRomaji": "Shuunenkinenkounan'idokakioroshigakkyokumedoree",
+      "pronunciation": "しゅうねんきねんこうなんいどかきおろしがっきょくめどれー",
       "composer": "-",
       "unit": "Virtual_Singer",
       "publishedAt": 1760162400000,
@@ -5123,6 +6147,8 @@
     {
       "id": 677,
       "title": "アベリア",
+      "titleRomaji": "Aberia",
+      "pronunciation": "あべりあ",
       "composer": "Aliey:S",
       "unit": "Virtual_Singer",
       "publishedAt": 1761544800000,
@@ -5133,6 +6159,8 @@
     {
       "id": 678,
       "title": "金時計",
+      "titleRomaji": "Kindokei",
+      "pronunciation": "きんどけい",
       "composer": "TakoyakiKZY",
       "unit": "Virtual_Singer",
       "publishedAt": 1762927200000,
@@ -5143,6 +6171,8 @@
     {
       "id": 679,
       "title": "CRASH THE PARTY",
+      "titleRomaji": "CRASH THE PARTY",
+      "pronunciation": "くらっしゅ ざ ぱーてぃ",
       "composer": "KIRA, monii, Johnny R",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1776344700000,
@@ -5153,6 +6183,8 @@
     {
       "id": 680,
       "title": "Who?",
+      "titleRomaji": "Who?",
+      "pronunciation": "ふー？",
       "composer": "Azari",
       "unit": "Nightcord_25ji",
       "publishedAt": 1776664800000,
@@ -5163,6 +6195,8 @@
     {
       "id": 681,
       "title": "星に一番近い場所",
+      "titleRomaji": "Hoshiniichibanchikaibasho",
+      "pronunciation": "ほしにいちばんちかいばしょ",
       "composer": "TOKOTOKO",
       "unit": "Leo_need",
       "publishedAt": 1778072700000,
@@ -5173,6 +6207,8 @@
     {
       "id": 682,
       "title": "あなたしか見えないの",
+      "titleRomaji": "Anatashikamienaino",
+      "pronunciation": "あなたしかみえないの",
       "composer": "r-906",
       "unit": "More_More_Jump",
       "publishedAt": 1779084000000,
@@ -5183,6 +6219,8 @@
     {
       "id": 683,
       "title": "カラフルファンデーション",
+      "titleRomaji": "Karafurufandeeshon",
+      "pronunciation": "からふるふぁんでーしょん",
       "composer": "みきとP",
       "unit": "More_More_Jump",
       "publishedAt": 1773122400000,
@@ -5193,6 +6231,8 @@
     {
       "id": 684,
       "title": "ファイター",
+      "titleRomaji": "Faitaa",
+      "pronunciation": "ふぁいたー",
       "composer": "jon-YAKITORY",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1763618400000,
@@ -5203,6 +6243,8 @@
     {
       "id": 685,
       "title": "電光刹歌",
+      "titleRomaji": "Denkousekka",
+      "pronunciation": "でんこうせっか",
       "composer": "かめりあ",
       "unit": "Virtual_Singer",
       "publishedAt": 1765000800000,
@@ -5213,6 +6255,8 @@
     {
       "id": 686,
       "title": "トレジャーガーデン",
+      "titleRomaji": "Torejaagaaden",
+      "pronunciation": "とれじゃーがーでん",
       "composer": "Ponchi♪",
       "unit": "Virtual_Singer",
       "publishedAt": 1765260000000,
@@ -5223,6 +6267,8 @@
     {
       "id": 687,
       "title": "ジェットブラック",
+      "titleRomaji": "Jettoburakku",
+      "pronunciation": "じぇっとぶらっく",
       "composer": "雄之助",
       "unit": "Virtual_Singer",
       "publishedAt": 1765173600000,
@@ -5233,6 +6279,8 @@
     {
       "id": 688,
       "title": "ウィーアーピコピコハンマーズ!!!!",
+      "titleRomaji": "Wiiaapikopikohanmaazu",
+      "pronunciation": "うぃーあーぴこぴこはんまーず",
       "composer": "cosMo＠暴走P",
       "unit": "Virtual_Singer",
       "publishedAt": 1765087200000,
@@ -5243,6 +6291,8 @@
     {
       "id": 689,
       "title": "最愛人生ランナー",
+      "titleRomaji": "Saiaijinseirannaa",
+      "pronunciation": "さいあいじんせいらんなー",
       "composer": "かいりきベア",
       "unit": "Virtual_Singer",
       "publishedAt": 1765346400000,
@@ -5253,6 +6303,8 @@
     {
       "id": 690,
       "title": "惑星ループ",
+      "titleRomaji": "Wakuseiruupu",
+      "pronunciation": "わくせいるーぷ",
       "composer": "ナユタン星人",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1767420000000,
@@ -5263,6 +6315,8 @@
     {
       "id": 691,
       "title": "0.0000034",
+      "titleRomaji": "0.0000034",
+      "pronunciation": "れいてんれいれいれいれいれいさんよん",
       "composer": "むさぬりゆ",
       "unit": "Virtual_Singer",
       "publishedAt": 1763964000000,
@@ -5273,6 +6327,8 @@
     {
       "id": 692,
       "title": "ぼかろころしあむ",
+      "titleRomaji": "Bokarokoroshiamu",
+      "pronunciation": "ぼかろころしあむ",
       "composer": "DIVELA",
       "unit": "Virtual_Singer",
       "publishedAt": 1767074400000,
@@ -5283,6 +6339,8 @@
     {
       "id": 693,
       "title": "erase or zero",
+      "titleRomaji": "erase or zero",
+      "pronunciation": "いれーすおあぜろ",
       "composer": "HzEdge（クリスタルP）",
       "unit": "More_More_Jump",
       "publishedAt": 1772258400000,
@@ -5293,6 +6351,8 @@
     {
       "id": 695,
       "title": "花結び",
+      "titleRomaji": "Hanamusubi",
+      "pronunciation": "はなむすび",
       "composer": "栗山夕璃",
       "unit": "Leo_need",
       "publishedAt": 1764482400000,
@@ -5303,6 +6363,8 @@
     {
       "id": 696,
       "title": "ドリーム・キス",
+      "titleRomaji": "Doriimu kisu",
+      "pronunciation": "どりーむ・きす",
       "composer": "吐息.",
       "unit": "Virtual_Singer",
       "publishedAt": 1766383200000,
@@ -5313,6 +6375,8 @@
     {
       "id": 697,
       "title": "Internet Junk Junkie",
+      "titleRomaji": "Internet Junk Junkie",
+      "pronunciation": "いんたーねっとじゃんくじゃんきー",
       "composer": "Capchii",
       "unit": "Virtual_Singer",
       "publishedAt": 1768197600000,
@@ -5323,6 +6387,8 @@
     {
       "id": 698,
       "title": "鎖の少女-Re Alive-",
+      "titleRomaji": "Kusarinoshoujoriaraibu",
+      "pronunciation": "くさりのしょうじょりあらいぶ",
       "composer": "のぼる↑",
       "unit": "Nightcord_25ji",
       "publishedAt": 1767679200000,
@@ -5333,6 +6399,8 @@
     {
       "id": 699,
       "title": "Catch the Wave",
+      "titleRomaji": "Catch the Wave",
+      "pronunciation": "きゃっちざうぇーぶ",
       "composer": "kz",
       "unit": "Virtual_Singer",
       "publishedAt": 1773057600000,
@@ -5343,6 +6411,8 @@
     {
       "id": 700,
       "title": "魔法少女とチョコレゐト",
+      "titleRomaji": "Mahoushoujotochokoreito",
+      "pronunciation": "まほうしょうじょとちょこれいと",
       "composer": "ピノキオピー",
       "unit": "More_More_Jump",
       "publishedAt": 1767247200000,
@@ -5353,6 +6423,8 @@
     {
       "id": 702,
       "title": "ラムネ",
+      "titleRomaji": "Ramune",
+      "pronunciation": "らむね",
       "composer": "Aqu3ra",
       "unit": "Leo_need",
       "publishedAt": 1772776800000,
@@ -5363,6 +6435,8 @@
     {
       "id": 703,
       "title": "バイオレンストリガー",
+      "titleRomaji": "Baiorensutorigaa",
+      "pronunciation": "ばいおれんすとりがー",
       "composer": "八王子P",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1773468000000,
@@ -5373,6 +6447,8 @@
     {
       "id": 704,
       "title": "黒塗り世界宛て書簡",
+      "titleRomaji": "Kuronurisekaiateshokan",
+      "pronunciation": "くろぬりせかいあてしょかん",
       "composer": "フロクロ",
       "unit": "Virtual_Singer",
       "publishedAt": 1767506400000,
@@ -5383,6 +6459,8 @@
     {
       "id": 705,
       "title": "ラズベリー＊モンスター",
+      "titleRomaji": "Razuberiimonsutaa",
+      "pronunciation": "らずべりーもんすたー",
       "composer": "Gom",
       "unit": "Leo_need",
       "publishedAt": 1780639200000,
@@ -5393,6 +6471,8 @@
     {
       "id": 706,
       "title": "永遠甚だしい",
+      "titleRomaji": "Eienhanahadashii",
+      "pronunciation": "えいえんはなはだしい",
       "composer": "獅子志司",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1781244000000,
@@ -5403,6 +6483,8 @@
     {
       "id": 709,
       "title": "初音ミクの消失−劇場版−",
+      "titleRomaji": "Hatsunemikunoshoushitsugekijouban",
+      "pronunciation": "はつねみくのしょうしつげきじょうばん",
       "composer": "cosMo@暴走P",
       "unit": "Virtual_Singer",
       "publishedAt": 1771740000000,
@@ -5413,6 +6495,8 @@
     {
       "id": 710,
       "title": "ヘッジホッグ",
+      "titleRomaji": "Hejjihoggu",
+      "pronunciation": "へっじほっぐ",
       "composer": "Noz.",
       "unit": "Leo_need",
       "publishedAt": 1776060000000,
@@ -5423,6 +6507,8 @@
     {
       "id": 711,
       "title": "ワンダーラスト",
+      "titleRomaji": "Wandaarasuto",
+      "pronunciation": "わんだーらすと",
       "composer": "sasakure.UK",
       "unit": "Virtual_Singer",
       "publishedAt": 1775109600000,
@@ -5433,6 +6519,8 @@
     {
       "id": 712,
       "title": "比較症候群",
+      "titleRomaji": "Hikakushoukougun",
+      "pronunciation": "ひかくしょうこうぐん",
       "composer": "葵木ゴウ",
       "unit": "Nightcord_25ji",
       "publishedAt": 1779429600000,
@@ -5443,6 +6531,8 @@
     {
       "id": 713,
       "title": "Nyanyanyanyanyanyanya!",
+      "titleRomaji": "Nyanyanyanyanyanyanya!",
+      "pronunciation": "にゃにゃにゃにゃにゃにゃにゃ",
       "composer": "daniwellP",
       "unit": "Virtual_Singer",
       "publishedAt": 1775368800000,
@@ -5453,6 +6543,8 @@
     {
       "id": 714,
       "title": "フロイライン＝オジョウサマ",
+      "titleRomaji": "Furoirain'ojousama",
+      "pronunciation": "ふろいらいんおじょうさま",
       "composer": "nyanyannya（大天才P）",
       "unit": "Virtual_Singer",
       "publishedAt": 1775282400000,
@@ -5463,6 +6555,8 @@
     {
       "id": 715,
       "title": "魔法少女幸福論",
+      "titleRomaji": "Mahoushoujokoufukuron",
+      "pronunciation": "まほうしょうじょこうふくろん",
       "composer": "トーマ",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1777701600000,
@@ -5473,6 +6567,8 @@
     {
       "id": 716,
       "title": "透過する温度",
+      "titleRomaji": "Toukasuruondo",
+      "pronunciation": "とうかするおんど",
       "composer": "ササノマリイ",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1768975200000,
@@ -5483,6 +6579,8 @@
     {
       "id": 717,
       "title": "Ribbon",
+      "titleRomaji": "Ribbon",
+      "pronunciation": "りぼん",
       "composer": "sabio/高村風太",
       "unit": "Virtual_Singer",
       "publishedAt": 1771135200000,
@@ -5493,6 +6591,8 @@
     {
       "id": 718,
       "title": "幕を下ろそう、パレードへ",
+      "titleRomaji": "Makuoorosoupareedohe",
+      "pronunciation": "まくをおろそうぱれーどへ",
       "composer": "海茶、多良レイト",
       "unit": "Virtual_Singer",
       "publishedAt": 1771048800000,
@@ -5503,6 +6603,8 @@
     {
       "id": 719,
       "title": "SHIAWASE FOR YOU!",
+      "titleRomaji": "SHIAWASE FOR YOU!",
+      "pronunciation": "しあわせふぉーゆー",
       "composer": "いよわ",
       "unit": "Virtual_Singer",
       "publishedAt": 1770530400000,
@@ -5513,6 +6615,8 @@
     {
       "id": 720,
       "title": "アリア",
+      "titleRomaji": "Aria",
+      "pronunciation": "ありあ",
       "composer": "なちぴ",
       "unit": "Virtual_Singer",
       "publishedAt": 1770962400000,
@@ -5523,6 +6627,8 @@
     {
       "id": 721,
       "title": "あいしていたのに",
+      "titleRomaji": "Aishiteitanoni",
+      "pronunciation": "あいしていたのに",
       "composer": "MARETU",
       "unit": "Virtual_Singer",
       "publishedAt": 1775196000000,
@@ -5533,6 +6639,8 @@
     {
       "id": 722,
       "title": "ダイダイダイダイダイキライ",
+      "titleRomaji": "Daidaidaidaidaikirai",
+      "pronunciation": "だいだいだいだいだいきらい",
       "composer": "雨良 Amala",
       "unit": "Virtual_Singer",
       "publishedAt": 1774936800000,
@@ -5543,6 +6651,8 @@
     {
       "id": 723,
       "title": "ラヴィ",
+      "titleRomaji": "Ravi",
+      "pronunciation": "らゔぃ",
       "composer": "すりぃ",
       "unit": "Nightcord_25ji",
       "publishedAt": 1773554400000,
@@ -5553,6 +6663,8 @@
     {
       "id": 724,
       "title": "ハオ",
+      "titleRomaji": "Hao",
+      "pronunciation": "はお",
       "composer": "DECO*27",
       "unit": "Virtual_Singer",
       "publishedAt": 1771221600000,
@@ -5563,6 +6675,8 @@
     {
       "id": 726,
       "title": "アルカリレットウセイ",
+      "titleRomaji": "Arukarirettousei",
+      "pronunciation": "あるかりれっとうせい",
       "composer": "かいりきベア",
       "unit": "Virtual_Singer",
       "publishedAt": 1773640800000,
@@ -5573,6 +6687,8 @@
     {
       "id": 727,
       "title": "T氏の話を信じるな",
+      "titleRomaji": "Tiishinohanashioshinjiruna",
+      "pronunciation": "てぃーしのはなしをしんじるな",
       "composer": "ピノキオピー",
       "unit": "Virtual_Singer",
       "publishedAt": 1775455200000,
@@ -5583,6 +6699,8 @@
     {
       "id": 728,
       "title": "スターダストレイン",
+      "titleRomaji": "Sutaadasutorein",
+      "pronunciation": "すたーだすとれいん",
       "composer": "STEAKA",
       "unit": "More_More_Jump",
       "publishedAt": 1786799100000,
@@ -5593,6 +6711,8 @@
     {
       "id": 729,
       "title": "LEMON MELON COOKIE",
+      "titleRomaji": "LEMON MELON COOKIE",
+      "pronunciation": "れもんめろんくっきー",
       "composer": "TAK",
       "unit": "More_More_Jump",
       "publishedAt": 1791093600000,
@@ -5603,6 +6723,8 @@
     {
       "id": 730,
       "title": "エメラルド",
+      "titleRomaji": "Emerarudo",
+      "pronunciation": "えめらるど",
       "composer": "キタニタツヤ",
       "unit": "Leo_need",
       "publishedAt": 1790694000000,
@@ -5613,6 +6735,8 @@
     {
       "id": 731,
       "title": "アルティメットセンパイ",
+      "titleRomaji": "Arutimettosenpai",
+      "pronunciation": "あるてぃめっとせんぱい",
       "composer": "ピノキオピー",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1791439200000,
@@ -5623,6 +6747,8 @@
     {
       "id": 732,
       "title": "天藍のアイスヘヴン",
+      "titleRomaji": "Tenrannoaisuhevun",
+      "pronunciation": "てんらんのあいすへゔん",
       "composer": "いるかアイス",
       "unit": "Virtual_Singer",
       "publishedAt": 1774245600000,
@@ -5633,6 +6759,8 @@
     {
       "id": 733,
       "title": "いますぐ輪廻",
+      "titleRomaji": "Imasugurinne",
+      "pronunciation": "いますぐりんね",
       "composer": "なきそ",
       "unit": "Virtual_Singer",
       "publishedAt": 1780898400000,
@@ -5643,6 +6771,8 @@
     {
       "id": 734,
       "title": "プロポーズ",
+      "titleRomaji": "Puropoozu",
+      "pronunciation": "ぷろぽーず",
       "composer": "内緒のピアス",
       "unit": "Nightcord_25ji",
       "publishedAt": 1780293600000,
@@ -5653,6 +6783,8 @@
     {
       "id": 735,
       "title": "傀儡のうつつ",
+      "titleRomaji": "Kugutsunoutsutsu",
+      "pronunciation": "くぐつのうつつ",
       "composer": "獅子志司",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1774850400000,
@@ -5663,6 +6795,8 @@
     {
       "id": 737,
       "title": "導火愛",
+      "titleRomaji": "Doukaai",
+      "pronunciation": "どうかあい",
       "composer": "Tonbi",
       "unit": "Virtual_Singer",
       "publishedAt": 1777010400000,
@@ -5673,6 +6807,8 @@
     {
       "id": 738,
       "title": "ストラタでまちあわせ",
+      "titleRomaji": "Sutoratademachiawase",
+      "pronunciation": "すとらたでまちあわせ",
       "composer": "メキメキ地蔵",
       "unit": "Virtual_Singer",
       "publishedAt": 1779688800000,
@@ -5683,6 +6819,8 @@
     {
       "id": 739,
       "title": "世界の歩き方",
+      "titleRomaji": "Sekainoarukikata",
+      "pronunciation": "せかいのあるきかた",
       "composer": "ユリイ・カノン",
       "unit": "Leo_need",
       "publishedAt": 1777374900000,
@@ -5693,6 +6831,8 @@
     {
       "id": 740,
       "title": "羽歌",
+      "titleRomaji": "Uka",
+      "pronunciation": "うか",
       "composer": "遼遼",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1778220000000,
@@ -5703,6 +6843,8 @@
     {
       "id": 741,
       "title": "アイ・メイカー！",
+      "titleRomaji": "Ai meikaa",
+      "pronunciation": "あい・めいかー",
       "composer": "マキシウキョウ",
       "unit": "Virtual_Singer",
       "publishedAt": 1783317600000,
@@ -5713,6 +6855,8 @@
     {
       "id": 742,
       "title": "旅に帰る",
+      "titleRomaji": "Tabinikaeru",
+      "pronunciation": "たびにかえる",
       "composer": "カンザキイオリ",
       "unit": "Leo_need",
       "publishedAt": 1781781300000,
@@ -5723,6 +6867,8 @@
     {
       "id": 743,
       "title": "ドリーマーズビート",
+      "titleRomaji": "Doriimaazubiito",
+      "pronunciation": "どりーまーずびーと",
       "composer": "40mP",
       "unit": "Leo_need",
       "publishedAt": 1780053300000,
@@ -5733,6 +6879,8 @@
     {
       "id": 750,
       "title": "ロスタイムメモリー",
+      "titleRomaji": "Rosutaimumemorii",
+      "pronunciation": "ろすたいむめもりー",
       "composer": "じん",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1786514400000,
@@ -5743,6 +6891,8 @@
     {
       "id": 751,
       "title": "アディショナルメモリー",
+      "titleRomaji": "Adishonarumemorii",
+      "pronunciation": "あでぃしょなるめもりー",
       "composer": "じん",
       "unit": "Leo_need",
       "publishedAt": 1786341600000,
@@ -5753,6 +6903,8 @@
     {
       "id": 752,
       "title": "アヤノの幸福理論",
+      "titleRomaji": "Ayanonokoufukuriron",
+      "pronunciation": "あやののこうふくりろん",
       "composer": "じん",
       "unit": "Nightcord_25ji",
       "publishedAt": 1786687200000,
@@ -5763,6 +6915,8 @@
     {
       "id": 753,
       "title": "空想フォレスト",
+      "titleRomaji": "Kuusouforesuto",
+      "pronunciation": "くうそうふぉれすと",
       "composer": "じん",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1786600800000,
@@ -5773,6 +6927,8 @@
     {
       "id": 754,
       "title": "光",
+      "titleRomaji": "Hikari",
+      "pronunciation": "ひかり",
       "composer": "水野あつ",
       "unit": "Nightcord_25ji",
       "publishedAt": 1783576800000,
@@ -5783,6 +6939,8 @@
     {
       "id": 755,
       "title": "初音狂奏曲第01番「彗惺」",
+      "titleRomaji": "Hatsunekyousoukyokudaiichibansuisei",
+      "pronunciation": "はつねきょうそうきょくだいいちばんすいせい",
       "composer": "よみぃ",
       "unit": "Virtual_Singer",
       "publishedAt": 1780984800000,
@@ -5793,6 +6951,8 @@
     {
       "id": 756,
       "title": "Gimme more!",
+      "titleRomaji": "Gimme more!",
+      "pronunciation": "ぎみーもあ",
       "composer": "めろくる",
       "unit": "More_More_Jump",
       "publishedAt": 1782799200000,
@@ -5803,6 +6963,8 @@
     {
       "id": 757,
       "title": "ひかりのあつめかた",
+      "titleRomaji": "Hikarinoatsumekata",
+      "pronunciation": "ひかりのあつめかた",
       "composer": "まかろり",
       "unit": "Virtual_Singer",
       "publishedAt": 1781503200000,
@@ -5813,6 +6975,8 @@
     {
       "id": 758,
       "title": "ラプス",
+      "titleRomaji": "Rapusu",
+      "pronunciation": "らぷす",
       "composer": "kr-KuuRa",
       "unit": "Virtual_Singer",
       "publishedAt": 1784268000000,
@@ -5823,6 +6987,8 @@
     {
       "id": 759,
       "title": "ハナタバ",
+      "titleRomaji": "Hanataba",
+      "pronunciation": "はなたば",
       "composer": "MIMI",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1783922400000,
@@ -5833,6 +6999,8 @@
     {
       "id": 760,
       "title": "オールイン・ワン",
+      "titleRomaji": "Ooruinwan",
+      "pronunciation": "おーるいんわん",
       "composer": "和田たけあき",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1781935200000,
@@ -5843,6 +7011,8 @@
     {
       "id": 761,
       "title": "星を探して♭♭",
+      "titleRomaji": "Hoshiosagashite",
+      "pronunciation": "ほしをさがして",
       "composer": "原口沙輔",
       "unit": "Nightcord_25ji",
       "publishedAt": 1794143100000,
@@ -5853,6 +7023,8 @@
     {
       "id": 763,
       "title": "ハイドレンジア",
+      "titleRomaji": "Haidorenjia",
+      "pronunciation": "はいどれんじあ",
       "composer": "LonePi",
       "unit": "Nightcord_25ji",
       "publishedAt": 1791612000000,
@@ -5863,6 +7035,8 @@
     {
       "id": 764,
       "title": "オツキミリサイタル",
+      "titleRomaji": "Otsukimirisaitaru",
+      "pronunciation": "おつきみりさいたる",
       "composer": "じん",
       "unit": "More_More_Jump",
       "publishedAt": 1786428000000,
@@ -5873,6 +7047,8 @@
     {
       "id": 765,
       "title": "レム",
+      "titleRomaji": "Remu",
+      "pronunciation": "れむ",
       "composer": "バルーン",
       "unit": "Leo_need",
       "publishedAt": 1785323700000,
@@ -5883,6 +7059,8 @@
     {
       "id": 766,
       "title": "アブノーマリティ･ダンシンガール",
+      "titleRomaji": "Abunoomaritidanshingaaru",
+      "pronunciation": "あぶのーまりてぃだんしんがーる",
       "composer": "ぐちり",
       "unit": "Leo_need",
       "publishedAt": 1790920800000,
@@ -5893,6 +7071,8 @@
     {
       "id": 767,
       "title": "デーモンロード",
+      "titleRomaji": "Deemonroodo",
+      "pronunciation": "でーもんろーど",
       "composer": "Kanaria",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1791266400000,
@@ -5903,6 +7083,8 @@
     {
       "id": 773,
       "title": "ダーリン",
+      "titleRomaji": "Daarin",
+      "pronunciation": "だーりん",
       "composer": "MARETU",
       "unit": "Virtual_Singer",
       "publishedAt": 1791525600000,
@@ -5913,6 +7095,8 @@
     {
       "id": 774,
       "title": "ラビットホール",
+      "titleRomaji": "Rabittohooru",
+      "pronunciation": "らびっとほーる",
       "composer": "DECO*27",
       "unit": "Virtual_Singer",
       "publishedAt": 1791007200000,
@@ -5923,6 +7107,8 @@
     {
       "id": 775,
       "title": "ドゥーマー",
+      "titleRomaji": "Duumaa",
+      "pronunciation": "どぅーまー",
       "composer": "東京真中",
       "unit": "Virtual_Singer",
       "publishedAt": 1791180000000,
@@ -5933,6 +7119,8 @@
     {
       "id": 776,
       "title": "推定ラブソング",
+      "titleRomaji": "Suiteirabusongu",
+      "pronunciation": "すいていらぶそんぐ",
       "composer": "あ子",
       "unit": "Virtual_Singer",
       "publishedAt": 1791352800000,
@@ -5943,6 +7131,8 @@
     {
       "id": 782,
       "title": "プシ",
+      "titleRomaji": "Pushi",
+      "pronunciation": "ぷし",
       "composer": "r-906",
       "unit": "Virtual_Singer",
       "publishedAt": 1793944800000,
@@ -5953,6 +7143,8 @@
     {
       "id": 783,
       "title": "ULTIM@TE☆BE∀M!!",
+      "titleRomaji": "ULTIM@TE☆BE∀M!!",
+      "pronunciation": "あるてぃめっとびーむ",
       "composer": "xi",
       "unit": "Virtual_Singer",
       "publishedAt": 1793426400000,
@@ -5963,6 +7155,8 @@
     {
       "id": 784,
       "title": "オブソミート",
+      "titleRomaji": "Obusomiito",
+      "pronunciation": "おぶそみーと",
       "composer": "サツキ",
       "unit": "Virtual_Singer",
       "publishedAt": 1790834400000,
@@ -5973,6 +7167,8 @@
     {
       "id": 788,
       "title": "アンチサイノウ",
+      "titleRomaji": "Anchisainou",
+      "pronunciation": "あんちさいのう",
       "composer": "syudou",
       "unit": "More_More_Jump",
       "publishedAt": 1787829300000,
@@ -5983,6 +7179,8 @@
     {
       "id": 789,
       "title": "天秤、指先で触れて",
+      "titleRomaji": "Tenbin、yubisakidefurete",
+      "pronunciation": "てんびん、ゆびさきでふれて",
       "composer": "卯花ロク",
       "unit": "Leo_need",
       "publishedAt": 1785477600000,
@@ -5993,6 +7191,8 @@
     {
       "id": 790,
       "title": "ピッコーン！！",
+      "titleRomaji": "Pikkoon",
+      "pronunciation": "ぴっこーん",
       "composer": "椎名もた",
       "unit": "Virtual_Singer",
       "publishedAt": 1784786400000,
@@ -6003,6 +7203,8 @@
     {
       "id": 791,
       "title": "シティライツ",
+      "titleRomaji": "Shitiraitsu",
+      "pronunciation": "してぃらいつ",
       "composer": "椎名もた",
       "unit": "Virtual_Singer",
       "publishedAt": 1784700000000,
@@ -6013,6 +7215,8 @@
     {
       "id": 792,
       "title": "アストロノーツ",
+      "titleRomaji": "Asutoronootsu",
+      "pronunciation": "あすとろのーつ",
       "composer": "椎名もた",
       "unit": "Virtual_Singer",
       "publishedAt": 1784613600000,
@@ -6023,6 +7227,8 @@
     {
       "id": 793,
       "title": "バカ通信",
+      "titleRomaji": "Bakatsuushin",
+      "pronunciation": "ばかつうしん",
       "composer": "isonosuke",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1792389600000,
@@ -6033,6 +7239,8 @@
     {
       "id": 794,
       "title": "デロスサントス",
+      "titleRomaji": "Derosusantosu",
+      "pronunciation": "でろすさんとす",
       "composer": "山本",
       "unit": "Virtual_Singer",
       "publishedAt": 1785736800000,
@@ -6043,6 +7251,8 @@
     {
       "id": 795,
       "title": "一億年恋してる",
+      "titleRomaji": "Ichiokunenkoishiteru",
+      "pronunciation": "いちおくねんこいしてる",
       "composer": "いのうつはSA",
       "unit": "Virtual_Singer",
       "publishedAt": 1785823200000,
@@ -6053,6 +7263,8 @@
     {
       "id": 802,
       "title": "君に贈る未来",
+      "titleRomaji": "Kiminiokurumirai",
+      "pronunciation": "きみにおくるみらい",
       "composer": "木瀬のん",
       "unit": "Virtual_Singer",
       "publishedAt": 1787551200000,
@@ -6063,6 +7275,8 @@
     {
       "id": 803,
       "title": "空に免じて",
+      "titleRomaji": "Soranimenjite",
+      "pronunciation": "そらにめんじて",
       "composer": "傘村トータ",
       "unit": "Virtual_Singer",
       "publishedAt": 1787896800000,
@@ -6073,6 +7287,8 @@
     {
       "id": 804,
       "title": "正解",
+      "titleRomaji": "Seikai",
+      "pronunciation": "せいかい",
       "composer": "雨良 Amala",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1788674400000,
@@ -6083,6 +7299,8 @@
     {
       "id": 805,
       "title": "きのせい",
+      "titleRomaji": "Kinosei",
+      "pronunciation": "きのせい",
       "composer": "imie",
       "unit": "Virtual_Singer",
       "publishedAt": 1790143200000,
@@ -6093,6 +7311,8 @@
     {
       "id": 809,
       "title": "敗走",
+      "titleRomaji": "Haisou",
+      "pronunciation": "はいそう",
       "composer": "傘村トータ",
       "unit": "Virtual_Singer",
       "publishedAt": 1789797600000,
@@ -6103,6 +7323,8 @@
     {
       "id": 810,
       "title": "ノーモアフィクション",
+      "titleRomaji": "Noomoafikushon",
+      "pronunciation": "のーもあふぃくしょん",
       "composer": "晴いちばん",
       "unit": "More_More_Jump",
       "publishedAt": 1794376800000,
@@ -6113,6 +7335,8 @@
     {
       "id": 811,
       "title": "ヘレディティ",
+      "titleRomaji": "Herediti",
+      "pronunciation": "へれでぃてぃ",
       "composer": "サツキ",
       "unit": "Wonderlands_Showtime",
       "publishedAt": 1789365600000,
@@ -6123,6 +7347,8 @@
     {
       "id": 812,
       "title": "星、ときどき光",
+      "titleRomaji": "Hoshi、tokidokihikari",
+      "pronunciation": "ほし、ときどきひかり",
       "composer": "あばらや",
       "unit": "Leo_need",
       "publishedAt": 1791784800000,
@@ -6133,6 +7359,8 @@
     {
       "id": 813,
       "title": "at",
+      "titleRomaji": "at",
+      "pronunciation": "あっと",
       "composer": "黒魔",
       "unit": "Virtual_Singer",
       "publishedAt": 1791698400000,
@@ -6143,6 +7371,8 @@
     {
       "id": 814,
       "title": "こわれちゃった！！",
+      "titleRomaji": "Kowarechatta",
+      "pronunciation": "こわれちゃった",
       "composer": "タケノコ少年",
       "unit": "Virtual_Singer",
       "publishedAt": 1790056800000,
@@ -6153,6 +7383,8 @@
     {
       "id": 824,
       "title": "Palette",
+      "titleRomaji": "Palette",
+      "pronunciation": "ぱれっと",
       "composer": "ゆよゆっぺ・meola",
       "unit": "Virtual_Singer",
       "publishedAt": 1792130400000,
@@ -6163,6 +7395,8 @@
     {
       "id": 825,
       "title": "ディスコティックブルー",
+      "titleRomaji": "Disukotikkuburuu",
+      "pronunciation": "でぃすこてぃっくぶるー",
       "composer": "Rulmry.",
       "unit": "Virtual_Singer",
       "publishedAt": 1792994400000,
@@ -6173,6 +7407,8 @@
     {
       "id": 826,
       "title": "スロウライト",
+      "titleRomaji": "Surouraito",
+      "pronunciation": "すろうらいと",
       "composer": "パンタレイ",
       "unit": "Virtual_Singer",
       "publishedAt": 1794808800000,
@@ -6183,6 +7419,8 @@
     {
       "id": 828,
       "title": "プレデター",
+      "titleRomaji": "Puredetaa",
+      "pronunciation": "ぷれでたー",
       "composer": "遼遼",
       "unit": "Vivid_Bad_Squad",
       "publishedAt": 1793599200000,
