@@ -498,12 +498,33 @@
     <!-- SECTION 2B: LIVE2D VIEWER (CUBISM 4)       -->
     <!-- ========================================== -->
     <section id="section-live2d" class="relative w-full h-full overflow-hidden hidden flex flex-col md:flex-row">
+      <!-- Left Character & Unit Panel (Collapsible) -->
+      <aside id="live2d-left-panel" class="w-full md:w-64 h-56 md:h-full min-h-0 overflow-hidden glass-panel border-b md:border-b-0 md:border-r border-slate-800 flex flex-col z-20 shrink-0">
+        <div class="p-3 border-b border-slate-800 flex items-center justify-between gap-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+            <i data-lucide="users" class="w-3.5 h-3.5 text-sky-400"></i>
+            <span>Karakter</span>
+          </div>
+          <button onclick="toggleLive2DLeftPanel()" class="p-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-400 hover:text-white transition-colors" title="Sembunyikan Panel Karakter">
+            <i data-lucide="panel-left-close" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+        <div id="live2d-unit-tabs" class="p-2 border-b border-slate-800 flex flex-wrap gap-1"></div>
+        <div id="live2d-char-list" class="flex-1 overflow-y-auto p-2 space-y-1.5"></div>
+      </aside>
+
       <!-- Live2D Canvas Stage -->
       <div id="live2d-canvas-wrap" class="relative flex-1 h-full overflow-hidden bg-[#0b0e17]">
         <canvas id="live2d-canvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
 
-        <!-- Active Model Badge -->
-        <div id="live2d-active-badge" class="hidden absolute top-4 left-4 z-10 px-3.5 py-2 rounded-xl glass-panel border border-slate-700/80 shadow-lg"></div>
+        <!-- Toggle Left Panel & Active Model Badge -->
+        <div class="absolute top-4 left-4 z-10 flex items-center gap-2">
+          <button id="btn-live2d-open-chars" onclick="toggleLive2DLeftPanel()" class="hidden px-3 py-2 rounded-xl glass-panel border border-slate-700/80 text-xs font-semibold text-slate-200 hover:text-white flex items-center gap-1.5 shadow-lg" title="Tampilkan Panel Karakter">
+            <i data-lucide="panel-left-open" class="w-3.5 h-3.5 text-sky-400"></i>
+            <span>Karakter</span>
+          </button>
+          <div id="live2d-active-badge" class="hidden px-3.5 py-2 rounded-xl glass-panel border border-slate-700/80 shadow-lg"></div>
+        </div>
 
         <!-- Empty State -->
         <div id="live2d-empty-state" class="pointer-events-none absolute inset-0 flex items-center justify-center z-10">
@@ -862,7 +883,7 @@
   <script src="js/navigation.js?v=3"></script>
   <script src="js/galleries/cardsAndStamps.js?v=6"></script>
   <script src="js/musicPlayer.js?v=6"></script>
-  <script src="js/live2d/live2dViewer.js?v=1"></script>
+  <script src="js/live2d/live2dViewer.js?v=2"></script>
   <script src="js/app.js?v=4"></script>
 </body>
 </html>

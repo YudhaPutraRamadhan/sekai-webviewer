@@ -16,6 +16,95 @@ let live2dPhysicsEnabled = true;
 let live2dBgColor = '#0b0e17';
 let live2dDragging = false;
 let live2dDragOffset = { x: 0, y: 0 };
+let activeLive2DUnit = 'All';
+let activeLive2DChar = 'All';
+let live2dLeftPanelOpen = true;
+
+const LIVE2D_UNIT_LABELS = {
+  All: 'All',
+  Leo_need: 'Leo/need',
+  More_More_Jump: 'MMJ',
+  Vivid_Bad_Squad: 'VBS',
+  Wonderlands_Showtime: 'WxS',
+  Nightcord_25ji: '25-ji',
+  Virtual_Singer: 'V.Singer',
+};
+
+function getModelCharacterName(m) {
+  return (m?.name || '').split('(')[0].trim() || m?.id || '';
+}
+
+function toggleLive2DLeftPanel() {
+  live2dLeftPanelOpen = !live2dLeftPanelOpen;
+  const panel = document.getElementById('live2d-left-panel');
+  const openBtn = document.getElementById('btn-live2d-open-chars');
+  if (panel) panel.classList.toggle('hidden', !live2dLeftPanelOpen);
+  if (openBtn) openBtn.classList.toggle('hidden', live2dLeftPanelOpen);
+  setTimeout(() => onWindowResizeLive2D(), 50);
+}
+
+function renderLive2DLeftPanel() {
+  const tabsEl = document.getElementById('live2d-unit-tabs');
+  const listEl = document.getElementById('live2d-char-list');
+  if (!tabsEl || !listEl) return;
+
+  const models = live2dCatalog?.models || [];
+  tabsEl.innerHTML = '';
+  Object.entries(LIVE2D_UNIT_LABELS).forEach(([uKey, label]) => {
+    const cnt = uKey === 'All' ? models.length : models.filter(m => m.unit === uKey).length;
+    const btn = document.createElement('button');
+    const isActive = activeLive2DUnit === uKey;
+    btn.className = `px-2 py-1 rounded-lg text-[10px] font-bold transition-all ${
+      isActive ? 'bg-sky-600 text-white' : 'bg-slate-800/80 text-slate-400 hover:text-white'
+    }`;
+    btn.textContent = `${label}${cnt ? ` (${cnt})` : ''}`;
+    btn.onclick = () => {
+      activeLive2DUnit = uKey;
+      activeLive2DChar = 'All';
+      renderLive2DLeftPanel();
+      renderLive2DPanel();
+    };
+    tabsEl.appendChild(btn);
+  });
+
+  const scoped = activeLive2DUnit === 'All' ? models : models.filter(m => m.unit === activeLive2DUnit);
+  const charMap = new Map();
+  scoped.forEach(m => {
+    const cname = getModelCharacterName(m);
+    if (!charMap.has(cname)) charMap.set(cname, { name: cname, unit: m.unit, models: [] });
+    charMap.get(cname).models.push(m);
+  });
+
+  listEl.innerHTML = '';
+  if (charMap.size === 0) {
+    listEl.innerHTML = '<div class="p-3 text-center text-[11px] text-slate-500">Belum ada karakter di unit ini.</div>';
+    return;
+  }
+
+  charMap.forEach((info, cname) => {
+    const isSelected = activeLive2DChar === cname;
+    const btn = document.createElement('button');
+    btn.className = `w-full text-left p-2.5 rounded-xl border transition-all flex items-center gap-2.5 ${
+      isSelected ? 'bg-sky-500/15 border-sky-500/60 text-white' : 'bg-slate-900/50 border-slate-800 hover:bg-slate-800/60 text-slate-300'
+    }`;
+    btn.onclick = () => {
+      activeLive2DChar = cname;
+      renderLive2DLeftPanel();
+      renderLive2DPanel();
+      if (info.models.length === 1) {
+        loadLive2DModel(info.models[0].id);
+      }
+    };
+    btn.innerHTML = `
+      <div class="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-300 flex items-center justify-center font-bold text-xs shrink-0">${cname[0] || '?'}</div>
+      <div class="min-w-0 flex-1">
+        <div class="text-xs font-bold truncate">${cname}</div>
+        <div class="text-[10px] text-slate-400">${LIVE2D_UNIT_LABELS[info.unit] || info.unit} • ${info.models.length} kostum</div>
+      </div>
+    `;
+    listEl.appendChild(btn);
+  });
+}
 
 async function initLive2DViewer() {
   if (!live2dCatalog) {
@@ -82,6 +171,7 @@ async function initLive2DViewer() {
     onWindowResizeLive2D();
   }
 
+  renderLive2DLeftPanel();
   renderLive2DPanel();
 }
 
@@ -233,6 +323,7 @@ function stopLive2DMotions() {
   if (mm && typeof mm.stopAllMotions === 'function') mm.stopAllMotions();
   activeMotionName = '';
   activeFacialName = '';
+  renderLive2DLeftPanel();
   renderLive2DPanel();
 }
 
@@ -276,6 +367,7 @@ function switchLive2DTab(tab) {
       ? 'flex-1 py-2 text-[11px] font-bold rounded-lg bg-sky-600 text-white shadow-sm transition-all'
       : 'flex-1 py-2 text-[11px] font-semibold rounded-lg text-slate-400 hover:text-white transition-all';
   });
+  renderLive2DLeftPanel();
   renderLive2DPanel();
 }
 
@@ -302,9 +394,12 @@ function renderLive2DPanel() {
 
   if (activeLive2DTab === 'models') {
     const searchVal = document.getElementById('live2d-panel-search')?.value.toLowerCase().trim() || '';
-    const models = (live2dCatalog?.models || []).filter(m =>
-      !searchVal || `${m.name} ${m.id} ${m.unit}`.toLowerCase().includes(searchVal)
-    );
+    const models = (live2dCatalog?.models || []).filter(m => {
+      if (activeLive2DUnit !== 'All' && m.unit !== activeLive2DUnit) return false;
+      if (activeLive2DChar !== 'All' && getModelCharacterName(m) !== activeLive2DChar) return false;
+      if (searchVal && !`${m.name} ${m.id} ${m.unit}`.toLowerCase().includes(searchVal)) return false;
+      return true;
+    });
 
     if (models.length === 0) {
       body.innerHTML = '<div class="p-4 text-center text-xs text-slate-500">Belum ada model Live2D diekstrak.</div>';
