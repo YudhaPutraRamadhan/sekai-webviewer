@@ -3,17 +3,79 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import struct
 import subprocess
 import zlib
+import msgpack
 import UnityPy
 
 ADB = r"C:\Program Files\BlueStacks_nxt\HD-Adb.exe"
+REMOTE_ABI = "/sdcard/Android/data/com.sega.pjsekai/files/data/AssetBundleInfo"
 OUT_ROOT = os.path.join("web_viewer", "live2d")
+SHARED_MOTIONS_ROOT = os.path.join(OUT_ROOT, "_motions")
 CATALOG_PATH = os.path.join("web_viewer", "live2d_catalog.json")
 
 UnityPy.config.FALLBACK_UNITY_VERSION = "2020.3.34f1"
 XOR_MASK = b"\xff\xff\xff\xff\xff\x00\x00\x00"
+
+CHARACTER_REGISTRY = {
+    "01ichika": ("Ichika Hoshino", "Leo_need", "ichika"),
+    "02saki": ("Saki Tenma", "Leo_need", "saki"),
+    "03honami": ("Honami Mochizuki", "Leo_need", "honami"),
+    "04shiho": ("Shiho Hinomori", "Leo_need", "shiho"),
+    "05minori": ("Minori Hanasato", "More_More_Jump", "minori"),
+    "06haruka": ("Haruka Kiritani", "More_More_Jump", "haruka"),
+    "07airi": ("Airi Momoi", "More_More_Jump", "airi"),
+    "08shizuku": ("Shizuku Hinomori", "More_More_Jump", "shizuku"),
+    "09kohane": ("Kohane Azusawa", "Vivid_Bad_Squad", "kohane"),
+    "10an": ("An Shiraishi", "Vivid_Bad_Squad", "an"),
+    "11akito": ("Akito Shinonome", "Vivid_Bad_Squad", "akito"),
+    "12touya": ("Toya Aoyagi", "Vivid_Bad_Squad", "touya"),
+    "13tsukasa": ("Tsukasa Tenma", "Wonderlands_Showtime", "tsukasa"),
+    "14emu": ("Emu Otori", "Wonderlands_Showtime", "emu"),
+    "15nene": ("Nene Kusanagi", "Wonderlands_Showtime", "nene"),
+    "16rui": ("Rui Kamishiro", "Wonderlands_Showtime", "rui"),
+    "17kanade": ("Kanade Yoisaki", "Nightcord_25ji", "kanade"),
+    "18mafuyu": ("Mafuyu Asahina", "Nightcord_25ji", "mafuyu"),
+    "19ena": ("Ena Shinonome", "Nightcord_25ji", "ena"),
+    "20mizuki": ("Mizuki Akiyama", "Nightcord_25ji", "mizuki"),
+    "21miku": ("Hatsune Miku", "Virtual_Singer", "miku"),
+    "22rin": ("Kagamine Rin", "Virtual_Singer", "rin"),
+    "23len": ("Kagamine Len", "Virtual_Singer", "len"),
+    "24luka": ("Megurine Luka", "Virtual_Singer", "luka"),
+    "25meiko": ("MEIKO", "Virtual_Singer", "meiko"),
+    "26kaito": ("KAITO", "Virtual_Singer", "kaito"),
+}
+
+COSTUME_LABELS = {
+    "casual": "Casual",
+    "casual_black": "Casual (Silhouette)",
+    "cloth001": "Casual",
+    "cloth002": "Casual 2",
+    "normal": "School Uniform",
+    "school": "School Uniform",
+    "school01": "School Uniform",
+    "school02": "School Uniform 2",
+    "unit": "Unit Outfit",
+    "culture": "School Festival",
+    "culture02": "School Festival 2",
+    "sports": "Sportswear",
+    "sports02": "Sportswear 2",
+    "swim": "Swimsuit",
+    "jc": "Junior High Uniform",
+    "vest": "Vest",
+    "coat": "Winter Coat",
+    "yukata": "Yukata",
+    "pajama": "Pajamas",
+    "pajamas": "Pajamas",
+    "black": "Silhouette",
+    "april2022": "April Fools' 2022",
+    "april2023": "April Fools' 2023",
+    "april2024": "April Fools' 2024",
+    "april2025": "April Fools' 2025",
+    "april2026": "April Fools' 2026",
+}
 
 
 def deobfuscate(data: bytes) -> bytes:
@@ -28,6 +90,19 @@ def deobfuscate(data: bytes) -> bytes:
 def load_files_map() -> dict:
     with open("files_list.txt", "r", encoding="utf-8", errors="ignore") as f:
         return {line.strip().split("/")[-1]: line.strip() for line in f if line.strip()}
+
+
+def load_bundle_names_from_device() -> set:
+    tmp = os.path.join("scratch", "temp_AssetBundleInfo.bin")
+    try:
+        subprocess.run([ADB, "pull", REMOTE_ABI, tmp], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        with open(tmp, "rb") as f:
+            data = msgpack.unpack(f, raw=False, strict_map_key=False)
+        bundles = data.get("bundles", {}) if isinstance(data, dict) else {}
+        return set(str(k) for k in bundles.keys())
+    finally:
+        if os.path.exists(tmp):
+            os.remove(tmp)
 
 
 def u32_to_f32(u: int) -> float:
@@ -49,7 +124,6 @@ def build_crc_map(moc_bytes: bytes) -> dict:
 
 
 def decode_streamed_clip(sdata: list, curve_count: int, stop_time: float) -> dict:
-    """Return {curve_idx: [(time, value), ...]} from Unity StreamedClip uint32 array."""
     curves = {i: [] for i in range(curve_count)}
     pos = 0
     n = len(sdata)
@@ -72,7 +146,7 @@ def decode_streamed_clip(sdata: list, curve_count: int, stop_time: float) -> dic
     return curves
 
 
-def decode_dense_clip(dclip: dict, start_idx: int, curve_count: int) -> dict:
+def decode_dense_clip(dclip: dict, curve_count: int) -> dict:
     curves = {i: [] for i in range(curve_count)}
     frame_count = dclip.get("m_FrameCount", 0)
     dense_count = dclip.get("m_CurveCount", 0)
@@ -103,7 +177,7 @@ def clip_to_motion3(clip_tree: dict, crc_map: dict, fade_in: float = 0.5, fade_o
 
     dclip = mclip.get("m_DenseClip", {})
     d_count = int(dclip.get("m_CurveCount", 0))
-    d_curves = decode_dense_clip(dclip, s_count, d_count)
+    d_curves = decode_dense_clip(dclip, d_count)
 
     c_data = mclip.get("m_ConstantClip", {}).get("data", [])
 
@@ -165,22 +239,124 @@ def pull_bundle(fmap: dict, bundle_name: str, local_path: str) -> bool:
     h = hashlib.md5(bundle_name.encode()).hexdigest()
     remote = fmap.get(h)
     if not remote:
-        print(f"WARN bundle not found in files_list.txt: {bundle_name}")
         return False
     subprocess.run([ADB, "pull", remote, local_path], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     return os.path.exists(local_path)
 
 
-def extract_live2d_model(fmap: dict, model_key: str, motion_key: str, display_name: str, unit: str):
-    model_dir = os.path.join(OUT_ROOT, model_key)
-    motions_dir = os.path.join(model_dir, "motions")
-    facials_dir = os.path.join(model_dir, "facials")
+def extract_clips_from_env(env, crc_map: dict, out_dir: str) -> tuple:
+    motions_dir = os.path.join(out_dir, "motions")
+    facials_dir = os.path.join(out_dir, "facials")
     os.makedirs(motions_dir, exist_ok=True)
     os.makedirs(facials_dir, exist_ok=True)
 
-    tmp_m = os.path.join("scratch", f"temp_l2d_m_{model_key}.bundle")
-    tmp_a = os.path.join("scratch", f"temp_l2d_a_{model_key}.bundle")
+    meta_by_name = {}
+    clips = {}
+    for obj in env.objects:
+        if obj.type.name == "AnimationClip":
+            t = obj.read_typetree()
+            clips[t.get("m_Name", "")] = t
+        elif obj.type.name == "MonoBehaviour":
+            d = obj.read()
+            if d.m_Name not in ("BuildModelData", "BuildMotionData"):
+                try:
+                    meta_by_name[d.m_Name] = obj.read_typetree()
+                except Exception:
+                    pass
 
+    motions = []
+    facials = []
+    for cname, clip_tree in sorted(clips.items()):
+        if not cname:
+            continue
+        meta = meta_by_name.get(cname, {})
+        fi = float(meta.get("FadeInTime", 0.5))
+        fo = float(meta.get("FadeOutTime", 0.5))
+        m3 = clip_to_motion3(clip_tree, crc_map, fi, fo)
+        if cname.startswith("face_"):
+            with open(os.path.join(facials_dir, f"{cname}.motion3.json"), "w", encoding="utf-8") as f:
+                json.dump(m3, f)
+            facials.append(cname)
+        else:
+            with open(os.path.join(motions_dir, f"{cname}.motion3.json"), "w", encoding="utf-8") as f:
+                json.dump(m3, f)
+            motions.append(cname)
+    return motions, facials
+
+
+def resolve_motion_base_key(model_key: str, all_bundles: set) -> str:
+    direct = f"{model_key}_motion_base"
+    if f"live2d/motion/{direct}" in all_bundles:
+        return direct
+    m = re.match(r"^((?:v2_)?\d+[a-z]+)_", model_key)
+    if m:
+        cand = f"{m.group(1)}_motion_base"
+        if f"live2d/motion/{cand}" in all_bundles:
+            return cand
+    return ""
+
+
+def describe_costume(model_key: str, char_code: str) -> tuple:
+    """Return (costume_label, version_tag, sort_order)."""
+    if model_key.startswith("v2_sub_child10_"):
+        return ("Childhood (Middle)", "sub", (3, "01"))
+    if model_key.startswith("v2_sub_child_"):
+        return ("Childhood (Young)", "sub", (3, "02"))
+
+    is_v2 = model_key.startswith("v2_")
+    prefix = f"v2_{char_code}_" if is_v2 else f"{char_code}_"
+    suffix = model_key[len(prefix):] if model_key.startswith(prefix) else model_key
+    label = COSTUME_LABELS.get(suffix) or suffix.replace("_", " ").title()
+    ver = "v2" if is_v2 else "v1"
+    # Prioritize Casual, School Uniform, Unit Outfit at the top of each version group
+    priority_map = {
+        "Casual": "01",
+        "School Uniform": "02",
+        "Unit Outfit": "03",
+        "Junior High Uniform": "04",
+        "School Festival": "05",
+        "School Festival 2": "06",
+        "Sportswear": "07",
+        "Sportswear 2": "08",
+        "Swimsuit": "09",
+    }
+    p_rank = priority_map.get(label, f"50_{label}")
+    return (label, ver, (1 if is_v2 else 2, p_rank))
+
+
+def extract_shared_motion_set(fmap: dict, motion_key: str, crc_map: dict, extracted_sets: dict) -> dict:
+    if not motion_key:
+        return {"motions": [], "facials": []}
+    if motion_key in extracted_sets:
+        return extracted_sets[motion_key]
+
+    out_dir = os.path.join(SHARED_MOTIONS_ROOT, motion_key)
+    tmp_a = os.path.join("scratch", f"temp_l2d_mot_{motion_key}.bundle")
+    try:
+        if not pull_bundle(fmap, f"live2d/motion/{motion_key}", tmp_a):
+            print(f"WARN motion bundle missing in files_list.txt: {motion_key}")
+            return {"motions": [], "facials": []}
+        env_a = UnityPy.load(deobfuscate(open(tmp_a, "rb").read()))
+        motions, facials = extract_clips_from_env(env_a, crc_map, out_dir)
+        res = {"motions": motions, "facials": facials}
+        extracted_sets[motion_key] = res
+        print(f"  [MotionSet] {motion_key}: {len(motions)} motions, {len(facials)} facials")
+        return res
+    finally:
+        if os.path.exists(tmp_a):
+            os.remove(tmp_a)
+
+
+def extract_single_model(fmap: dict, all_bundles: set, model_key: str, char_code: str, char_name: str, unit: str, extracted_sets: dict):
+    model_dir = os.path.join(OUT_ROOT, model_key)
+    # Clean legacy per-model motion/facial dirs before re-extracting only extra clips
+    for sub in ("motions", "facials"):
+        p = os.path.join(model_dir, sub)
+        if os.path.exists(p):
+            shutil.rmtree(p)
+    os.makedirs(model_dir, exist_ok=True)
+
+    tmp_m = os.path.join("scratch", f"temp_l2d_mod_{model_key}.bundle")
     try:
         if not pull_bundle(fmap, f"live2d/model/{model_key}", tmp_m):
             return None
@@ -190,7 +366,6 @@ def extract_live2d_model(fmap: dict, model_key: str, motion_key: str, display_na
         model3_json = {}
         physics3_bytes = b""
         textures = {}
-        build_data = {}
 
         for obj in env_m.objects:
             if obj.type.name == "TextAsset":
@@ -205,10 +380,6 @@ def extract_live2d_model(fmap: dict, model_key: str, motion_key: str, display_na
             elif obj.type.name == "Texture2D":
                 d = obj.read()
                 textures[d.m_Name] = d.image
-            elif obj.type.name == "MonoBehaviour":
-                d = obj.read()
-                if d.m_Name == "BuildModelData":
-                    build_data = obj.read_typetree()
 
         if not moc_bytes or not model3_json:
             print(f"ERR missing moc3 or model3 in {model_key}")
@@ -240,94 +411,113 @@ def extract_live2d_model(fmap: dict, model_key: str, motion_key: str, display_na
             {"Target": "Parameter", "Name": "LipSync", "Ids": lip_ids},
         ]
 
-        motion_entries = {}
-        facial_entries = {}
-
-        def process_env_clips(env):
-            meta_by_name = {}
-            clips = {}
-            for obj in env.objects:
-                if obj.type.name == "AnimationClip":
-                    t = obj.read_typetree()
-                    clips[t.get("m_Name", "")] = t
-                elif obj.type.name == "MonoBehaviour":
-                    d = obj.read()
-                    if d.m_Name not in ("BuildModelData", "BuildMotionData"):
-                        try:
-                            meta_by_name[d.m_Name] = obj.read_typetree()
-                        except Exception:
-                            pass
-
-            for cname, clip_tree in clips.items():
-                if not cname:
-                    continue
-                meta = meta_by_name.get(cname, {})
-                fi = float(meta.get("FadeInTime", 0.5))
-                fo = float(meta.get("FadeOutTime", 0.5))
-                m3 = clip_to_motion3(clip_tree, crc_map, fi, fo)
-                if cname.startswith("face_"):
-                    rel = f"facials/{cname}.motion3.json"
-                    with open(os.path.join(model_dir, rel), "w", encoding="utf-8") as f:
-                        json.dump(m3, f)
-                    facial_entries[cname] = rel
-                else:
-                    rel = f"motions/{cname}.motion3.json"
-                    with open(os.path.join(model_dir, rel), "w", encoding="utf-8") as f:
-                        json.dump(m3, f)
-                    motion_entries[cname] = rel
-
-        process_env_clips(env_m)
-
-        if motion_key and pull_bundle(fmap, f"live2d/motion/{motion_key}", tmp_a):
-            env_a = UnityPy.load(deobfuscate(open(tmp_a, "rb").read()))
-            process_env_clips(env_a)
-
         model3_name = f"{os.path.splitext(moc_name)[0]}.model3.json"
         with open(os.path.join(model_dir, model3_name), "w", encoding="utf-8") as f:
             json.dump(model3_json, f, indent=2)
 
-        motions_sorted = sorted(motion_entries.keys())
-        facials_sorted = sorted(facial_entries.keys())
-        print(f"Extracted {model_key}: {len(motions_sorted)} motions, {len(facials_sorted)} facials -> {model_dir}")
+        motion_key = resolve_motion_base_key(model_key, all_bundles)
+        base_set = extract_shared_motion_set(fmap, motion_key, crc_map, extracted_sets)
 
-        return {
+        extra_m, extra_f = extract_clips_from_env(env_m, crc_map, model_dir)
+        base_m_set = set(base_set.get("motions", []))
+        base_f_set = set(base_set.get("facials", []))
+        # Remove duplicate clip files that are already identical in shared motionBase
+        unique_extra_m = []
+        for cname in extra_m:
+            if cname in base_m_set:
+                dup = os.path.join(model_dir, "motions", f"{cname}.motion3.json")
+                if os.path.exists(dup):
+                    os.remove(dup)
+            else:
+                unique_extra_m.append(cname)
+
+        unique_extra_f = []
+        for cname in extra_f:
+            if cname in base_f_set:
+                dup = os.path.join(model_dir, "facials", f"{cname}.motion3.json")
+                if os.path.exists(dup):
+                    os.remove(dup)
+            else:
+                unique_extra_f.append(cname)
+
+        costume_label, ver_tag, sort_key = describe_costume(model_key, char_code)
+        print(f"  [Model] {model_key:28s} -> {costume_label} ({ver_tag}) | base={motion_key} (+{len(unique_extra_m)} extra)")
+
+        return sort_key, {
             "id": model_key,
-            "name": display_name,
+            "character": char_name,
+            "costumeLabel": costume_label,
+            "version": ver_tag,
+            "name": f"{char_name} ({costume_label} • {ver_tag})",
             "unit": unit,
             "model3": f"live2d/{model_key}/{model3_name}",
-            "motions": [{"name": k, "file": motion_entries[k]} for k in motions_sorted],
-            "facials": [{"name": k, "file": facial_entries[k]} for k in facials_sorted],
+            "motionBase": motion_key,
+            "extraMotions": unique_extra_m,
+            "extraFacials": unique_extra_f,
         }
     finally:
-        for p in (tmp_m, tmp_a):
-            if os.path.exists(p):
-                os.remove(p)
+        if os.path.exists(tmp_m):
+            os.remove(tmp_m)
+
+
+def discover_character_models(all_bundles: set, fmap: dict, char_code: str, short_slug: str) -> list:
+    matched = []
+    for b in sorted(all_bundles):
+        if not b.startswith("live2d/model/"):
+            continue
+        mkey = b[len("live2d/model/"):]
+        is_main = mkey.startswith(f"{char_code}_") or mkey.startswith(f"v2_{char_code}_")
+        is_child = mkey in (f"v2_sub_child_{short_slug}", f"v2_sub_child10_{short_slug}")
+        if (is_main or is_child) and hashlib.md5(b.encode()).hexdigest() in fmap:
+            matched.append(mkey)
+    return matched
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Extract Project SEKAI Live2D models and motions.")
-    parser.add_argument("--model", default="v2_01ichika_casual", help="Live2D model bundle name.")
-    parser.add_argument("--motion", default="v2_01ichika_motion_base", help="Live2D motion bundle name.")
-    parser.add_argument("--name", default="Ichika Hoshino (Casual v2)", help="Display name.")
-    parser.add_argument("--unit", default="Leo_need", help="Unit key.")
+    parser = argparse.ArgumentParser(description="Extract Project SEKAI Live2D costumes & shared motion sets.")
+    parser.add_argument("--char", default="01ichika", help="Character code (e.g. 01ichika) or 'all'.")
     args = parser.parse_args()
 
     fmap = load_files_map()
-    entry = extract_live2d_model(fmap, args.model, args.motion, args.name, args.unit)
-    if not entry:
-        return
+    all_bundles = load_bundle_names_from_device()
 
-    catalog = {"models": []}
+    catalog = {"motionSets": {}, "models": []}
     if os.path.exists(CATALOG_PATH):
-        with open(CATALOG_PATH, "r", encoding="utf-8") as f:
-            catalog = json.load(f)
+        try:
+            old = json.load(open(CATALOG_PATH, "r", encoding="utf-8"))
+            if "motionSets" in old:
+                catalog["motionSets"] = old.get("motionSets", {})
+                catalog["models"] = old.get("models", [])
+        except Exception:
+            pass
 
-    models = [m for m in catalog.get("models", []) if m.get("id") != entry["id"]]
-    models.append(entry)
-    catalog["models"] = models
+    target_chars = list(CHARACTER_REGISTRY.keys()) if args.char == "all" else [args.char]
+    extracted_sets = dict(catalog["motionSets"])
+
+    for ccode in target_chars:
+        if ccode not in CHARACTER_REGISTRY:
+            print(f"ERR unknown character code: {ccode}")
+            continue
+        char_name, unit, slug = CHARACTER_REGISTRY[ccode]
+        model_keys = discover_character_models(all_bundles, fmap, ccode, slug)
+        print(f"=== {char_name} ({ccode}): found {len(model_keys)} downloadable Live2D models ===")
+
+        char_entries = []
+        for mkey in model_keys:
+            res = extract_single_model(fmap, all_bundles, mkey, ccode, char_name, unit, extracted_sets)
+            if res:
+                char_entries.append(res)
+
+        char_entries.sort(key=lambda x: x[0])
+        new_ids = {e["id"] for _, e in char_entries}
+        kept = [m for m in catalog["models"] if m.get("character") != char_name and m.get("id") not in new_ids]
+        kept.extend(e for _, e in char_entries)
+        catalog["models"] = kept
+
+    catalog["motionSets"] = extracted_sets
     with open(CATALOG_PATH, "w", encoding="utf-8") as f:
         json.dump(catalog, f, ensure_ascii=False, indent=2)
-    print(f"Updated {CATALOG_PATH} ({len(models)} model(s)).")
+    print(f"Saved {CATALOG_PATH}: {len(catalog['models'])} models, {len(catalog['motionSets'])} motionSets.")
 
 
 if __name__ == "__main__":

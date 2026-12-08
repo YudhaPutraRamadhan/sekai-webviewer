@@ -1,1390 +1,1028 @@
 {
+  "motionSets": {
+    "01ichika_motion_base": {
+      "motions": [
+        "w-adult-blushed01",
+        "w-adult-blushed02",
+        "w-adult-blushed03",
+        "w-adult-blushed04",
+        "w-adult-delicious01",
+        "w-adult-delicious02",
+        "w-adult-delicious03",
+        "w-adult-glad01",
+        "w-adult-glad02",
+        "w-adult-glad03",
+        "w-adult-nod01",
+        "w-adult-nod02",
+        "w-adult-nod03",
+        "w-adult-nod04",
+        "w-adult-nod05",
+        "w-adult-piece01",
+        "w-adult-posenod02",
+        "w-adult-posetilthead01",
+        "w-adult-posetilthead03",
+        "w-adult-posetrouble02",
+        "w-adult-relief01",
+        "w-adult-shakehand01",
+        "w-adult-shakehead01",
+        "w-adult-think01",
+        "w-adult-think02",
+        "w-adult-tilthead01",
+        "w-adult-tilthead02",
+        "w-adult-tilthead03",
+        "w-adult-tilthead04",
+        "w-adult-tilthead05",
+        "w-adult-trouble01",
+        "w-adult-trouble02",
+        "w-animal-fidget01",
+        "w-animal-fidget02",
+        "w-animal-lookaway01",
+        "w-animal-nod01",
+        "w-animal-nod02",
+        "w-animal-nodtilthead0101",
+        "w-animal-posenod01",
+        "w-animal-shy01",
+        "w-animal-tilthead01",
+        "w-animal-tiltheadnod0101",
+        "w-animalnormal-nodtilthead0101",
+        "w-cool-angry01",
+        "w-cool-blushed01",
+        "w-cool-forward01",
+        "w-cool-forward02",
+        "w-cool-glad01",
+        "w-cool-nod01",
+        "w-cool-nod02",
+        "w-cool-nod03",
+        "w-cool-nodtilthead0102",
+        "w-cool-posenod01",
+        "w-cool-posenod02",
+        "w-cool-posenod03",
+        "w-cool-posesad01",
+        "w-cool-posetilthead03",
+        "w-cool-posetilthead04",
+        "w-cool-sad01",
+        "w-cool-shakehand01",
+        "w-cool-shakehead01",
+        "w-cool-shakehead02",
+        "w-cool-sigh01",
+        "w-cool-sigh02",
+        "w-cool-tilthead01",
+        "w-cool-tilthead0102",
+        "w-cool-tilthead02",
+        "w-cool-tilthead0201",
+        "w-cool-tilthead0204",
+        "w-cool-tilthead03",
+        "w-cool-tilthead04",
+        "w-cool-tilthead0402",
+        "w-cool-tiltheadnod0201",
+        "w-cool-trouble01",
+        "w-cute-angry01",
+        "w-cute-delicious01",
+        "w-cute-delicious02",
+        "w-cute-fidget01",
+        "w-cute-forward01",
+        "w-cute-forward02",
+        "w-cute-forward03",
+        "w-cute-forward03r",
+        "w-cute-glad01",
+        "w-cute-glad02",
+        "w-cute-glad03",
+        "w-cute-glad04",
+        "w-cute-glad05",
+        "w-cute-glad06",
+        "w-cute-glad06r",
+        "w-cute-nod01",
+        "w-cute-nod02",
+        "w-cute-nod03",
+        "w-cute-nod04",
+        "w-cute-nod05",
+        "w-cute-nod06",
+        "w-cute-piece01",
+        "w-cute-poseforward02",
+        "w-cute-posenod01",
+        "w-cute-posenod02",
+        "w-cute-posetilthead04",
+        "w-cute-posetilthead07",
+        "w-cute-posetilthead08",
+        "w-cute-shakehead01",
+        "w-cute-shakehead02",
+        "w-cute-shakehead03",
+        "w-cute-shy01",
+        "w-cute-shy02",
+        "w-cute-shy03",
+        "w-cute-sleep01",
+        "w-cute-sleep02",
+        "w-cute-smug01",
+        "w-cute-tilthead01",
+        "w-cute-tilthead02",
+        "w-cute-tilthead0203",
+        "w-cute-tilthead0207",
+        "w-cute-tilthead03",
+        "w-cute-tilthead0302",
+        "w-cute-tilthead0308",
+        "w-cute-tilthead04",
+        "w-cute-tilthead05",
+        "w-cute-tilthead06",
+        "w-cute-tilthead07",
+        "w-cute-tilthead0702",
+        "w-cute-tilthead0708",
+        "w-cute-tilthead08",
+        "w-cute-tilthead0803",
+        "w-cute-tilthead0807",
+        "w-cute-tilthead09",
+        "w-cute-wink02",
+        "w-cutehappy-shakeheadsad0201",
+        "w-cutenormal-tilthead0705",
+        "w-happy-angry01",
+        "w-happy-angry02",
+        "w-happy-forward01",
+        "w-happy-forward02",
+        "w-happy-glad01",
+        "w-happy-glad02",
+        "w-happy-lookaway01",
+        "w-happy-nod01",
+        "w-happy-nod02",
+        "w-happy-nod03",
+        "w-happy-nod04",
+        "w-happy-nod05",
+        "w-happy-piece01",
+        "w-happy-poseglad02",
+        "w-happy-posenod03",
+        "w-happy-posetilthead02",
+        "w-happy-purpose01",
+        "w-happy-sad01",
+        "w-happy-sad02",
+        "w-happy-shakehand01",
+        "w-happy-shakehead01",
+        "w-happy-shakehead02",
+        "w-happy-shakehead03",
+        "w-happy-shakehead05",
+        "w-happy-sigh01",
+        "w-happy-tilthead01",
+        "w-happy-tilthead02",
+        "w-happy-tilthead03",
+        "w-happy-tilthead04",
+        "w-happy-wandahoi01",
+        "w-normal-angry01",
+        "w-normal-armescape01l",
+        "w-normal-armescape01n",
+        "w-normal-armescape01r",
+        "w-normal-armescape02l",
+        "w-normal-armescape02n",
+        "w-normal-armescape02r",
+        "w-normal-armescape03ll",
+        "w-normal-armescape03ln",
+        "w-normal-armescape03lr",
+        "w-normal-armescape03rl",
+        "w-normal-armescape03rn",
+        "w-normal-armescape03rr",
+        "w-normal-armescape04ll",
+        "w-normal-armescape04ln",
+        "w-normal-armescape04lr",
+        "w-normal-armescape04rl",
+        "w-normal-armescape04rn",
+        "w-normal-armescape04rr",
+        "w-normal-blushed01",
+        "w-normal-default01",
+        "w-normal-fidget01",
+        "w-normal-forward01",
+        "w-normal-forward02",
+        "w-normal-forward03",
+        "w-normal-glad01",
+        "w-normal-glad02",
+        "w-normal-greeting01",
+        "w-normal-lookaway01",
+        "w-normal-nod01",
+        "w-normal-nod01r",
+        "w-normal-nod02",
+        "w-normal-nod03",
+        "w-normal-nod0301",
+        "w-normal-nod04",
+        "w-normal-nod05",
+        "w-normal-nod06",
+        "w-normal-piece01",
+        "w-normal-piece02",
+        "w-normal-pose01",
+        "w-normal-pose02",
+        "w-normal-pose03",
+        "w-normal-pose04",
+        "w-normal-pose05",
+        "w-normal-pose06",
+        "w-normal-posenod02",
+        "w-normal-posetrouble02",
+        "w-normal-purpose01",
+        "w-normal-relief01",
+        "w-normal-sad01",
+        "w-normal-shakehead01",
+        "w-normal-shakehead01r",
+        "w-normal-shakehead02",
+        "w-normal-shakehead03",
+        "w-normal-shakehead04",
+        "w-normal-shakehead05",
+        "w-normal-shakehead06",
+        "w-normal-shakehead06r",
+        "w-normal-shy01",
+        "w-normal-sigh01",
+        "w-normal-tilthead01",
+        "w-normal-tilthead0103",
+        "w-normal-tilthead0106",
+        "w-normal-tilthead01r",
+        "w-normal-tilthead02",
+        "w-normal-tilthead0206",
+        "w-normal-tilthead03",
+        "w-normal-tilthead0301",
+        "w-normal-tilthead0302",
+        "w-normal-tilthead0305",
+        "w-normal-tilthead04",
+        "w-normal-tilthead0406",
+        "w-normal-tilthead05",
+        "w-normal-tilthead0503",
+        "w-normal-tilthead0506",
+        "w-normal-tilthead06",
+        "w-normal-tilthead0601",
+        "w-normal-tilthead0602",
+        "w-normal-tilthead0605",
+        "w-normal-trouble01",
+        "w-normal-trouble02",
+        "w-normal-yurayura01",
+        "w-normalanimal-tiltheadnod0101",
+        "w-normalcool-tilthead0204",
+        "w-normalcute-nodshakehead0302"
+      ],
+      "facials": [
+        "face_angry_01",
+        "face_angry_02",
+        "face_breath_01",
+        "face_closeeye_01",
+        "face_closeeye_02",
+        "face_closeeye_03",
+        "face_cry_01",
+        "face_cry_02",
+        "face_cry_03",
+        "face_disgust_01",
+        "face_e_01",
+        "face_eat_01",
+        "face_eat_02",
+        "face_guruguru_01",
+        "face_hate_01",
+        "face_lookaway_01l",
+        "face_lookaway_01r",
+        "face_lookdown_01",
+        "face_ncsmile_03",
+        "face_ncsparkling_03",
+        "face_normal_01",
+        "face_oslookdown_01",
+        "face_ossad_01",
+        "face_osscream_01",
+        "face_ossmile_02",
+        "face_play_01",
+        "face_play_02",
+        "face_purpose_01",
+        "face_purpose_02",
+        "face_regret_01",
+        "face_sad_01",
+        "face_sad_02",
+        "face_sad_03",
+        "face_sad_04",
+        "face_sad_05",
+        "face_sharp_01",
+        "face_shy_01",
+        "face_shy_02",
+        "face_sigh_01",
+        "face_sleepy_01",
+        "face_smallmouth_01",
+        "face_smile_01",
+        "face_smile_02",
+        "face_smile_03",
+        "face_smile_04",
+        "face_smile_05",
+        "face_smile_06",
+        "face_smile_07",
+        "face_smile_09",
+        "face_smile_10",
+        "face_smile_11",
+        "face_sparkling_01",
+        "face_sparkling_02",
+        "face_sparkling_03",
+        "face_surprise_01",
+        "face_surprise_02",
+        "face_trouble_01",
+        "face_trouble_02",
+        "face_worry_01",
+        "face_worry_02"
+      ]
+    },
+    "v2_01ichika_motion_base": {
+      "motions": [
+        "w-adult01-blushed",
+        "w-adult01-lookuptilthead",
+        "w-adult01-nod",
+        "w-adult01-pose",
+        "w-adult01-shakehand",
+        "w-adult01-think",
+        "w-adult01-tilthead",
+        "w-adult02-blushed",
+        "w-adult02-delicious",
+        "w-adult02-glad",
+        "w-adult02-nod",
+        "w-adult02-pose",
+        "w-adult02-tilthead",
+        "w-adult02-trouble",
+        "w-adult05-blushed",
+        "w-adult05-nod",
+        "w-adult05-pose",
+        "w-adult05-think",
+        "w-adult05-tilthead",
+        "w-adult05-trouble",
+        "w-adult11-blushed03",
+        "w-adult11-delicious02",
+        "w-adult11-delicious03",
+        "w-adult11-glad02",
+        "w-adult11-nod",
+        "w-adult11-piece",
+        "w-adult11-tilthead",
+        "w-adult12-glad",
+        "w-adult12-nod",
+        "w-adult12-pose",
+        "w-adult12-relief",
+        "w-adult12-shakehead",
+        "w-adult12-tilthead",
+        "w-adult15-sleep",
+        "w-adult15-sleepB",
+        "w-animal01-nod",
+        "w-animal02-tilthead",
+        "w-animal0212-tiltheadnod",
+        "w-animal12-fidget02",
+        "w-animal12-fidget02B",
+        "w-animal12-lookright02",
+        "w-animal12-nod",
+        "w-animal12-pose",
+        "w-animal12-shy02",
+        "w-animal1202-nodtilthead",
+        "w-cool01-shakehand",
+        "w-cool01-thumb",
+        "w-cool02-guts",
+        "w-cool02-pose",
+        "w-cool02-thumb",
+        "w-cool02-tilthead",
+        "w-cool02-tiltheadB",
+        "w-cool0213-tilthead",
+        "w-cool06-blushed",
+        "w-cool06-nod",
+        "w-cool06-pose",
+        "w-cool06-tilthead",
+        "w-cool09-pose",
+        "w-cool09-tilthead",
+        "w-cool0913-tilthead",
+        "w-cool09normal15-tilthead",
+        "w-cool10-angry",
+        "w-cool10-forward",
+        "w-cool10-nod",
+        "w-cool10-pose",
+        "w-cool10-shakehead",
+        "w-cool10-tilthead",
+        "w-cool10-trouble",
+        "w-cool1013-nodtilthead",
+        "w-cool13-forward",
+        "w-cool13-nod",
+        "w-cool13-pose",
+        "w-cool13-shakehead",
+        "w-cool13-sigh",
+        "w-cool13-tilthead",
+        "w-cool16-pose",
+        "w-cool16-sad",
+        "w-cute-nbtilthead09",
+        "w-cute01-delicious02",
+        "w-cute01-forward03",
+        "w-cute01-glad",
+        "w-cute01-glad03",
+        "w-cute01-nbtilthead04",
+        "w-cute01-nod04",
+        "w-cute01-pose",
+        "w-cute01-shakehead04",
+        "w-cute01-shy",
+        "w-cute01-sleep05",
+        "w-cute01-sleep05B",
+        "w-cute01-tilthead",
+        "w-cute01-tilthead02",
+        "w-cute01-tilthead04",
+        "w-cute01-wink04",
+        "w-cute0111-tilthead",
+        "w-cute0112-tilthead",
+        "w-cute02-forward",
+        "w-cute02-glad",
+        "w-cute02-guts",
+        "w-cute02-nod",
+        "w-cute02-nodB",
+        "w-cute02-pose",
+        "w-cute02-tilthead",
+        "w-cute02-wink",
+        "w-cute0211-tilthead",
+        "w-cute0212-tilthead",
+        "w-cute11-delicious",
+        "w-cute11-deliciousB",
+        "w-cute11-fidget02",
+        "w-cute11-forward",
+        "w-cute11-glad",
+        "w-cute11-glad02",
+        "w-cute11-guts",
+        "w-cute11-nbforward",
+        "w-cute11-nbglad02",
+        "w-cute11-nbshy02",
+        "w-cute11-nbtilthead",
+        "w-cute11-piece",
+        "w-cute11-pose",
+        "w-cute11-shy02",
+        "w-cute11-shy02B",
+        "w-cute11-tilthead",
+        "w-cute11-tilthead02",
+        "w-cute11-wink",
+        "w-cute1101-tilthead",
+        "w-cute1102-tilthead",
+        "w-cute11normal15-tilthead",
+        "w-cute12-nbnod",
+        "w-cute12-nod",
+        "w-cute12-pose",
+        "w-cute12-shakehead",
+        "w-cute12-tilthead",
+        "w-cute1201-tilehead",
+        "w-cute1202-tilthead",
+        "w-cute12happy16-shakeheadsad",
+        "w-cute13-angry",
+        "w-cute13-forward",
+        "w-cute13-nod",
+        "w-cute13-tilthead",
+        "w-cute14-nod",
+        "w-cute14-pose",
+        "w-cute14-shakehead",
+        "w-cute14-smug",
+        "w-cute14-tilthead",
+        "w-happy01-shakehand",
+        "w-happy02-nod",
+        "w-happy02-pose",
+        "w-happy02-purpose",
+        "w-happy02-shakehand",
+        "w-happy09-angry",
+        "w-happy09-forward",
+        "w-happy09-nod",
+        "w-happy09-sigh",
+        "w-happy09-tilthead",
+        "w-happy11-guts",
+        "w-happy11-piece",
+        "w-happy11-pose",
+        "w-happy11-shakehand",
+        "w-happy14-angry",
+        "w-happy14-forward",
+        "w-happy14-glad",
+        "w-happy14-lookaway",
+        "w-happy14-nod",
+        "w-happy14-pose",
+        "w-happy14-shakehead",
+        "w-happy14-shakeheadC",
+        "w-happy14-tilthead",
+        "w-happy16-nod",
+        "w-happy16-sad",
+        "w-happy16-shakehead",
+        "w-happy16-tilthead",
+        "w-normal01-glad",
+        "w-normal01-guts",
+        "w-normal01-nod",
+        "w-normal01-piece",
+        "w-normal01-pose",
+        "w-normal01-purpose",
+        "w-normal01-shakehead",
+        "w-normal01-tilthead",
+        "w-normal01-tiltheadB",
+        "w-normal0103-tilthead",
+        "w-normal0107-tilthead",
+        "w-normal0115-tilthead",
+        "w-normal02-piece",
+        "w-normal02-shakehead",
+        "w-normal03-blushed",
+        "w-normal03-forward",
+        "w-normal03-lookleft",
+        "w-normal03-lookright",
+        "w-normal03-nod",
+        "w-normal03-pose",
+        "w-normal03-relief",
+        "w-normal03-shakehead",
+        "w-normal03-shakeheadB",
+        "w-normal03-tilthead",
+        "w-normal03-tiltheadB",
+        "w-normal03-trouble",
+        "w-normal0301-tilthead",
+        "w-normal0316-tilthead",
+        "w-normal04-blushed",
+        "w-normal04-forward",
+        "w-normal04-nod",
+        "w-normal04-pose",
+        "w-normal04-poseB",
+        "w-normal04-relief",
+        "w-normal04-shakehead",
+        "w-normal04-tilthead",
+        "w-normal04-trouble",
+        "w-normal07-nod",
+        "w-normal07-pose",
+        "w-normal07-sad",
+        "w-normal07-shakehead",
+        "w-normal07-sigh",
+        "w-normal07-tilthead",
+        "w-normal07-tiltheadB",
+        "w-normal0701-tilthead",
+        "w-normal07cool02-tilthead",
+        "w-normal08-nod",
+        "w-normal08-pose",
+        "w-normal08-sad",
+        "w-normal08-tilthead",
+        "w-normal08-tiltheadB",
+        "w-normal15-greeting",
+        "w-normal15-lookaround",
+        "w-normal15-lookleft",
+        "w-normal15-lookright",
+        "w-normal15-nod",
+        "w-normal15-pose",
+        "w-normal15-shakehead",
+        "w-normal15-shy",
+        "w-normal15-tilthead",
+        "w-normal15-wink",
+        "w-normal1501-tilthead",
+        "w-normal1503-tilthead",
+        "w-normal16-angry",
+        "w-normal16-forward",
+        "w-normal16-nod",
+        "w-normal16-pose",
+        "w-normal16-shakehead",
+        "w-normal16-tilthead",
+        "w-normal1603-tilthead",
+        "w-normal1605-tilthead",
+        "w-normal1607-tilthead",
+        "w-normal16cute12-nodshakehead",
+        "w-normal17-fidget",
+        "w-normal17-forward",
+        "w-normal17-nod",
+        "w-normal17-pose",
+        "w-normal17-shakehead",
+        "w-normal17-tilthead",
+        "w-normal1701-tilthead",
+        "w-noromal16-angry",
+        "w-noromal16-forward",
+        "w-noromal16-nod",
+        "w-noromal16-pose",
+        "w-noromal16-shakehead",
+        "w-noromal16-tilthead",
+        "w-pure12-fidget",
+        "w-pure12-nod",
+        "w-pure12-pose",
+        "w-pure12-shakehead",
+        "w-pure12-shy",
+        "w-pure12-tilthead",
+        "w-special02-guruguru",
+        "w-special11-cheek",
+        "w-special11-cheekB",
+        "w-special11-cheekC",
+        "w-special11-musical",
+        "w-special11-musicalL",
+        "w-special11-musicalR",
+        "w-special11-wandahoi",
+        "w-special15-yurayura"
+      ],
+      "facials": [
+        "face_angry_01",
+        "face_angry_02",
+        "face_breath_01",
+        "face_closeeye_01",
+        "face_closeeye_02",
+        "face_closeeye_03",
+        "face_closeeye_04",
+        "face_closeeye_05",
+        "face_closeeye_06",
+        "face_cry_01",
+        "face_cry_02",
+        "face_cry_03",
+        "face_cry_04",
+        "face_cry_05",
+        "face_disgust_01",
+        "face_e_01",
+        "face_eat_01",
+        "face_eat_02",
+        "face_guruguru_01",
+        "face_hate_01",
+        "face_lookaway_01l",
+        "face_lookaway_01r",
+        "face_lookdown_01",
+        "face_ncsmile_03",
+        "face_ncsparkling_03",
+        "face_normal_01",
+        "face_oslookdown_01",
+        "face_ossad_01",
+        "face_osscream_01",
+        "face_ossmile_02",
+        "face_ossurprise_01",
+        "face_play_01",
+        "face_play_02",
+        "face_purpose_01",
+        "face_purpose_02",
+        "face_regret_01",
+        "face_sad_01",
+        "face_sad_02",
+        "face_sad_03",
+        "face_sad_04",
+        "face_sad_05",
+        "face_sad_06",
+        "face_shadow_01",
+        "face_sharp_01",
+        "face_shy_01",
+        "face_shy_02",
+        "face_shy_03",
+        "face_sigh_01",
+        "face_sleepy_01",
+        "face_smallmouth_01",
+        "face_smile_01",
+        "face_smile_02",
+        "face_smile_03",
+        "face_smile_04",
+        "face_smile_05",
+        "face_smile_06",
+        "face_smile_07",
+        "face_smile_08",
+        "face_smile_09",
+        "face_smile_10",
+        "face_smile_11",
+        "face_sneeze_01",
+        "face_sparkling_01",
+        "face_sparkling_02",
+        "face_sparkling_03",
+        "face_surprise_01",
+        "face_surprise_02",
+        "face_surprise_03",
+        "face_trouble_01",
+        "face_trouble_02",
+        "face_worry_01",
+        "face_worry_02",
+        "face_yawn_01"
+      ]
+    },
+    "v2_sub_child10_ichika_motion_base": {
+      "motions": [
+        "c-child-angry01",
+        "c-child-angry02",
+        "c-child-angry03",
+        "c-child-angry04",
+        "c-child-angry05",
+        "c-child-forward01",
+        "c-child-forward02",
+        "c-child-lookaway01",
+        "c-child-nod01",
+        "c-child-nod02",
+        "c-child-nod03",
+        "c-child-nod04",
+        "c-child-nod05",
+        "c-child-nod06",
+        "c-child-nod07",
+        "c-child-pose01",
+        "c-child-pose02",
+        "c-child-pose03",
+        "c-child-pose04",
+        "c-child-pose05",
+        "c-child-pose06",
+        "c-child-sad01",
+        "c-child-sad02",
+        "c-child-shakehead01",
+        "c-child-shakehead02",
+        "c-child-shakehead03",
+        "c-child-shakehead04",
+        "c-child-shakehead05",
+        "c-child-tilthead01",
+        "c-child-tilthead02",
+        "c-child-tilthead03",
+        "c-child-tilthead04",
+        "c-child-tilthead05",
+        "c-child-tilthead06",
+        "c-child-tilthead07",
+        "w-animal-nod01",
+        "w-animal-tilthead01",
+        "w-cool-shakehand01",
+        "w-cute-nod02",
+        "w-cute-tilthead03",
+        "w-normal-angry01",
+        "w-normal-blushed01",
+        "w-normal-fidget01",
+        "w-normal-forward01",
+        "w-normal-forward02",
+        "w-normal-forward03",
+        "w-normal-glad01",
+        "w-normal-glad02",
+        "w-normal-greeting01",
+        "w-normal-nod01",
+        "w-normal-nod01r",
+        "w-normal-nod02",
+        "w-normal-nod03",
+        "w-normal-nod04",
+        "w-normal-nod05",
+        "w-normal-nod06",
+        "w-normal-pose01",
+        "w-normal-pose02",
+        "w-normal-pose03",
+        "w-normal-pose04",
+        "w-normal-pose05",
+        "w-normal-pose06",
+        "w-normal-posenod02",
+        "w-normal-purpose01",
+        "w-normal-relief01",
+        "w-normal-sad01",
+        "w-normal-shakehead02",
+        "w-normal-shakehead03",
+        "w-normal-shakehead04",
+        "w-normal-shakehead05",
+        "w-normal-shakehead06",
+        "w-normal-shy01",
+        "w-normal-sigh01",
+        "w-normal-tilthead01",
+        "w-normal-tilthead0103",
+        "w-normal-tilthead0106",
+        "w-normal-tilthead01r",
+        "w-normal-tilthead02",
+        "w-normal-tilthead03",
+        "w-normal-tilthead0301",
+        "w-normal-tilthead0302",
+        "w-normal-tilthead0305",
+        "w-normal-tilthead04",
+        "w-normal-tilthead0406",
+        "w-normal-tilthead0503",
+        "w-normal-tilthead0506",
+        "w-normal-tilthead06",
+        "w-normal-tilthead0601",
+        "w-normal-tilthead0605",
+        "w-normal-trouble01",
+        "w-normal-trouble02"
+      ],
+      "facials": [
+        "face_angry_01",
+        "face_closeeye_01",
+        "face_closeeye_02",
+        "face_hawawa_01",
+        "face_hawawa_02L",
+        "face_hawawa_02R",
+        "face_hawawa_03",
+        "face_normal_01",
+        "face_sad_01",
+        "face_shy_01",
+        "face_smallmouth_01",
+        "face_smile_01",
+        "face_smile_02",
+        "face_smile_03",
+        "face_sparkling_02",
+        "face_surprise_01",
+        "face_surprise_02"
+      ]
+    },
+    "v2_sub_child_ichika_motion_base": {
+      "motions": [
+        "c-child-angry01",
+        "c-child-angry02",
+        "c-child-angry03",
+        "c-child-angry04",
+        "c-child-angry05",
+        "c-child-forward01",
+        "c-child-forward02",
+        "c-child-lookaway01",
+        "c-child-nod01",
+        "c-child-nod02",
+        "c-child-nod03",
+        "c-child-nod04",
+        "c-child-nod05",
+        "c-child-nod06",
+        "c-child-nod07",
+        "c-child-pose01",
+        "c-child-pose02",
+        "c-child-pose03",
+        "c-child-pose04",
+        "c-child-pose05",
+        "c-child-pose06",
+        "c-child-sad01",
+        "c-child-sad02",
+        "c-child-shakehead01",
+        "c-child-shakehead02",
+        "c-child-shakehead03",
+        "c-child-shakehead04",
+        "c-child-shakehead05",
+        "c-child-tilthead01",
+        "c-child-tilthead01B",
+        "c-child-tilthead02",
+        "c-child-tilthead02B",
+        "c-child-tilthead03",
+        "c-child-tilthead04",
+        "c-child-tilthead05",
+        "c-child-tilthead06",
+        "c-child-tilthead06B",
+        "c-child-tilthead07"
+      ],
+      "facials": [
+        "face_angry_01",
+        "face_closeeye_01",
+        "face_closeeye_02",
+        "face_normal_01",
+        "face_sad_01",
+        "face_smallmouth_01",
+        "face_smile_01",
+        "face_smile_02",
+        "face_smile_03",
+        "face_surprise_01"
+      ]
+    }
+  },
   "models": [
     {
       "id": "v2_01ichika_casual",
-      "name": "Ichika Hoshino (Casual v2)",
+      "character": "Ichika Hoshino",
+      "costumeLabel": "Casual",
+      "version": "v2",
+      "name": "Ichika Hoshino (Casual • v2)",
       "unit": "Leo_need",
       "model3": "live2d/v2_01ichika_casual/01ichika_clothes2_4_t10.model3.json",
-      "motions": [
-        {
-          "name": "w-adult01-blushed",
-          "file": "motions/w-adult01-blushed.motion3.json"
-        },
-        {
-          "name": "w-adult01-lookuptilthead",
-          "file": "motions/w-adult01-lookuptilthead.motion3.json"
-        },
-        {
-          "name": "w-adult01-nod",
-          "file": "motions/w-adult01-nod.motion3.json"
-        },
-        {
-          "name": "w-adult01-pose",
-          "file": "motions/w-adult01-pose.motion3.json"
-        },
-        {
-          "name": "w-adult01-shakehand",
-          "file": "motions/w-adult01-shakehand.motion3.json"
-        },
-        {
-          "name": "w-adult01-think",
-          "file": "motions/w-adult01-think.motion3.json"
-        },
-        {
-          "name": "w-adult01-tilthead",
-          "file": "motions/w-adult01-tilthead.motion3.json"
-        },
-        {
-          "name": "w-adult02-blushed",
-          "file": "motions/w-adult02-blushed.motion3.json"
-        },
-        {
-          "name": "w-adult02-delicious",
-          "file": "motions/w-adult02-delicious.motion3.json"
-        },
-        {
-          "name": "w-adult02-glad",
-          "file": "motions/w-adult02-glad.motion3.json"
-        },
-        {
-          "name": "w-adult02-nod",
-          "file": "motions/w-adult02-nod.motion3.json"
-        },
-        {
-          "name": "w-adult02-pose",
-          "file": "motions/w-adult02-pose.motion3.json"
-        },
-        {
-          "name": "w-adult02-tilthead",
-          "file": "motions/w-adult02-tilthead.motion3.json"
-        },
-        {
-          "name": "w-adult02-trouble",
-          "file": "motions/w-adult02-trouble.motion3.json"
-        },
-        {
-          "name": "w-adult05-blushed",
-          "file": "motions/w-adult05-blushed.motion3.json"
-        },
-        {
-          "name": "w-adult05-nod",
-          "file": "motions/w-adult05-nod.motion3.json"
-        },
-        {
-          "name": "w-adult05-pose",
-          "file": "motions/w-adult05-pose.motion3.json"
-        },
-        {
-          "name": "w-adult05-think",
-          "file": "motions/w-adult05-think.motion3.json"
-        },
-        {
-          "name": "w-adult05-tilthead",
-          "file": "motions/w-adult05-tilthead.motion3.json"
-        },
-        {
-          "name": "w-adult05-trouble",
-          "file": "motions/w-adult05-trouble.motion3.json"
-        },
-        {
-          "name": "w-adult11-blushed03",
-          "file": "motions/w-adult11-blushed03.motion3.json"
-        },
-        {
-          "name": "w-adult11-delicious02",
-          "file": "motions/w-adult11-delicious02.motion3.json"
-        },
-        {
-          "name": "w-adult11-delicious03",
-          "file": "motions/w-adult11-delicious03.motion3.json"
-        },
-        {
-          "name": "w-adult11-glad02",
-          "file": "motions/w-adult11-glad02.motion3.json"
-        },
-        {
-          "name": "w-adult11-nod",
-          "file": "motions/w-adult11-nod.motion3.json"
-        },
-        {
-          "name": "w-adult11-piece",
-          "file": "motions/w-adult11-piece.motion3.json"
-        },
-        {
-          "name": "w-adult11-tilthead",
-          "file": "motions/w-adult11-tilthead.motion3.json"
-        },
-        {
-          "name": "w-adult12-glad",
-          "file": "motions/w-adult12-glad.motion3.json"
-        },
-        {
-          "name": "w-adult12-nod",
-          "file": "motions/w-adult12-nod.motion3.json"
-        },
-        {
-          "name": "w-adult12-pose",
-          "file": "motions/w-adult12-pose.motion3.json"
-        },
-        {
-          "name": "w-adult12-relief",
-          "file": "motions/w-adult12-relief.motion3.json"
-        },
-        {
-          "name": "w-adult12-shakehead",
-          "file": "motions/w-adult12-shakehead.motion3.json"
-        },
-        {
-          "name": "w-adult12-tilthead",
-          "file": "motions/w-adult12-tilthead.motion3.json"
-        },
-        {
-          "name": "w-adult15-sleep",
-          "file": "motions/w-adult15-sleep.motion3.json"
-        },
-        {
-          "name": "w-adult15-sleepB",
-          "file": "motions/w-adult15-sleepB.motion3.json"
-        },
-        {
-          "name": "w-animal01-nod",
-          "file": "motions/w-animal01-nod.motion3.json"
-        },
-        {
-          "name": "w-animal02-tilthead",
-          "file": "motions/w-animal02-tilthead.motion3.json"
-        },
-        {
-          "name": "w-animal0212-tiltheadnod",
-          "file": "motions/w-animal0212-tiltheadnod.motion3.json"
-        },
-        {
-          "name": "w-animal12-fidget02",
-          "file": "motions/w-animal12-fidget02.motion3.json"
-        },
-        {
-          "name": "w-animal12-fidget02B",
-          "file": "motions/w-animal12-fidget02B.motion3.json"
-        },
-        {
-          "name": "w-animal12-lookright02",
-          "file": "motions/w-animal12-lookright02.motion3.json"
-        },
-        {
-          "name": "w-animal12-nod",
-          "file": "motions/w-animal12-nod.motion3.json"
-        },
-        {
-          "name": "w-animal12-pose",
-          "file": "motions/w-animal12-pose.motion3.json"
-        },
-        {
-          "name": "w-animal12-shy02",
-          "file": "motions/w-animal12-shy02.motion3.json"
-        },
-        {
-          "name": "w-animal1202-nodtilthead",
-          "file": "motions/w-animal1202-nodtilthead.motion3.json"
-        },
-        {
-          "name": "w-cool01-shakehand",
-          "file": "motions/w-cool01-shakehand.motion3.json"
-        },
-        {
-          "name": "w-cool01-thumb",
-          "file": "motions/w-cool01-thumb.motion3.json"
-        },
-        {
-          "name": "w-cool02-guts",
-          "file": "motions/w-cool02-guts.motion3.json"
-        },
-        {
-          "name": "w-cool02-pose",
-          "file": "motions/w-cool02-pose.motion3.json"
-        },
-        {
-          "name": "w-cool02-thumb",
-          "file": "motions/w-cool02-thumb.motion3.json"
-        },
-        {
-          "name": "w-cool02-tilthead",
-          "file": "motions/w-cool02-tilthead.motion3.json"
-        },
-        {
-          "name": "w-cool02-tiltheadB",
-          "file": "motions/w-cool02-tiltheadB.motion3.json"
-        },
-        {
-          "name": "w-cool0213-tilthead",
-          "file": "motions/w-cool0213-tilthead.motion3.json"
-        },
-        {
-          "name": "w-cool06-blushed",
-          "file": "motions/w-cool06-blushed.motion3.json"
-        },
-        {
-          "name": "w-cool06-nod",
-          "file": "motions/w-cool06-nod.motion3.json"
-        },
-        {
-          "name": "w-cool06-pose",
-          "file": "motions/w-cool06-pose.motion3.json"
-        },
-        {
-          "name": "w-cool06-tilthead",
-          "file": "motions/w-cool06-tilthead.motion3.json"
-        },
-        {
-          "name": "w-cool09-pose",
-          "file": "motions/w-cool09-pose.motion3.json"
-        },
-        {
-          "name": "w-cool09-tilthead",
-          "file": "motions/w-cool09-tilthead.motion3.json"
-        },
-        {
-          "name": "w-cool0913-tilthead",
-          "file": "motions/w-cool0913-tilthead.motion3.json"
-        },
-        {
-          "name": "w-cool09normal15-tilthead",
-          "file": "motions/w-cool09normal15-tilthead.motion3.json"
-        },
-        {
-          "name": "w-cool10-angry",
-          "file": "motions/w-cool10-angry.motion3.json"
-        },
-        {
-          "name": "w-cool10-forward",
-          "file": "motions/w-cool10-forward.motion3.json"
-        },
-        {
-          "name": "w-cool10-nod",
-          "file": "motions/w-cool10-nod.motion3.json"
-        },
-        {
-          "name": "w-cool10-pose",
-          "file": "motions/w-cool10-pose.motion3.json"
-        },
-        {
-          "name": "w-cool10-shakehead",
-          "file": "motions/w-cool10-shakehead.motion3.json"
-        },
-        {
-          "name": "w-cool10-tilthead",
-          "file": "motions/w-cool10-tilthead.motion3.json"
-        },
-        {
-          "name": "w-cool10-trouble",
-          "file": "motions/w-cool10-trouble.motion3.json"
-        },
-        {
-          "name": "w-cool1013-nodtilthead",
-          "file": "motions/w-cool1013-nodtilthead.motion3.json"
-        },
-        {
-          "name": "w-cool13-forward",
-          "file": "motions/w-cool13-forward.motion3.json"
-        },
-        {
-          "name": "w-cool13-nod",
-          "file": "motions/w-cool13-nod.motion3.json"
-        },
-        {
-          "name": "w-cool13-pose",
-          "file": "motions/w-cool13-pose.motion3.json"
-        },
-        {
-          "name": "w-cool13-shakehead",
-          "file": "motions/w-cool13-shakehead.motion3.json"
-        },
-        {
-          "name": "w-cool13-sigh",
-          "file": "motions/w-cool13-sigh.motion3.json"
-        },
-        {
-          "name": "w-cool13-tilthead",
-          "file": "motions/w-cool13-tilthead.motion3.json"
-        },
-        {
-          "name": "w-cool16-pose",
-          "file": "motions/w-cool16-pose.motion3.json"
-        },
-        {
-          "name": "w-cool16-sad",
-          "file": "motions/w-cool16-sad.motion3.json"
-        },
-        {
-          "name": "w-cute-nbtilthead09",
-          "file": "motions/w-cute-nbtilthead09.motion3.json"
-        },
-        {
-          "name": "w-cute01-delicious02",
-          "file": "motions/w-cute01-delicious02.motion3.json"
-        },
-        {
-          "name": "w-cute01-forward03",
-          "file": "motions/w-cute01-forward03.motion3.json"
-        },
-        {
-          "name": "w-cute01-glad",
-          "file": "motions/w-cute01-glad.motion3.json"
-        },
-        {
-          "name": "w-cute01-glad03",
-          "file": "motions/w-cute01-glad03.motion3.json"
-        },
-        {
-          "name": "w-cute01-nbtilthead04",
-          "file": "motions/w-cute01-nbtilthead04.motion3.json"
-        },
-        {
-          "name": "w-cute01-nod04",
-          "file": "motions/w-cute01-nod04.motion3.json"
-        },
-        {
-          "name": "w-cute01-pose",
-          "file": "motions/w-cute01-pose.motion3.json"
-        },
-        {
-          "name": "w-cute01-shakehead04",
-          "file": "motions/w-cute01-shakehead04.motion3.json"
-        },
-        {
-          "name": "w-cute01-shy",
-          "file": "motions/w-cute01-shy.motion3.json"
-        },
-        {
-          "name": "w-cute01-sleep05",
-          "file": "motions/w-cute01-sleep05.motion3.json"
-        },
-        {
-          "name": "w-cute01-sleep05B",
-          "file": "motions/w-cute01-sleep05B.motion3.json"
-        },
-        {
-          "name": "w-cute01-tilthead",
-          "file": "motions/w-cute01-tilthead.motion3.json"
-        },
-        {
-          "name": "w-cute01-tilthead02",
-          "file": "motions/w-cute01-tilthead02.motion3.json"
-        },
-        {
-          "name": "w-cute01-tilthead04",
-          "file": "motions/w-cute01-tilthead04.motion3.json"
-        },
-        {
-          "name": "w-cute01-wink04",
-          "file": "motions/w-cute01-wink04.motion3.json"
-        },
-        {
-          "name": "w-cute0111-tilthead",
-          "file": "motions/w-cute0111-tilthead.motion3.json"
-        },
-        {
-          "name": "w-cute0112-tilthead",
-          "file": "motions/w-cute0112-tilthead.motion3.json"
-        },
-        {
-          "name": "w-cute02-forward",
-          "file": "motions/w-cute02-forward.motion3.json"
-        },
-        {
-          "name": "w-cute02-glad",
-          "file": "motions/w-cute02-glad.motion3.json"
-        },
-        {
-          "name": "w-cute02-guts",
-          "file": "motions/w-cute02-guts.motion3.json"
-        },
-        {
-          "name": "w-cute02-nod",
-          "file": "motions/w-cute02-nod.motion3.json"
-        },
-        {
-          "name": "w-cute02-nodB",
-          "file": "motions/w-cute02-nodB.motion3.json"
-        },
-        {
-          "name": "w-cute02-pose",
-          "file": "motions/w-cute02-pose.motion3.json"
-        },
-        {
-          "name": "w-cute02-tilthead",
-          "file": "motions/w-cute02-tilthead.motion3.json"
-        },
-        {
-          "name": "w-cute02-wink",
-          "file": "motions/w-cute02-wink.motion3.json"
-        },
-        {
-          "name": "w-cute0211-tilthead",
-          "file": "motions/w-cute0211-tilthead.motion3.json"
-        },
-        {
-          "name": "w-cute0212-tilthead",
-          "file": "motions/w-cute0212-tilthead.motion3.json"
-        },
-        {
-          "name": "w-cute11-delicious",
-          "file": "motions/w-cute11-delicious.motion3.json"
-        },
-        {
-          "name": "w-cute11-deliciousB",
-          "file": "motions/w-cute11-deliciousB.motion3.json"
-        },
-        {
-          "name": "w-cute11-fidget02",
-          "file": "motions/w-cute11-fidget02.motion3.json"
-        },
-        {
-          "name": "w-cute11-forward",
-          "file": "motions/w-cute11-forward.motion3.json"
-        },
-        {
-          "name": "w-cute11-glad",
-          "file": "motions/w-cute11-glad.motion3.json"
-        },
-        {
-          "name": "w-cute11-glad02",
-          "file": "motions/w-cute11-glad02.motion3.json"
-        },
-        {
-          "name": "w-cute11-guts",
-          "file": "motions/w-cute11-guts.motion3.json"
-        },
-        {
-          "name": "w-cute11-nbforward",
-          "file": "motions/w-cute11-nbforward.motion3.json"
-        },
-        {
-          "name": "w-cute11-nbglad02",
-          "file": "motions/w-cute11-nbglad02.motion3.json"
-        },
-        {
-          "name": "w-cute11-nbshy02",
-          "file": "motions/w-cute11-nbshy02.motion3.json"
-        },
-        {
-          "name": "w-cute11-nbtilthead",
-          "file": "motions/w-cute11-nbtilthead.motion3.json"
-        },
-        {
-          "name": "w-cute11-piece",
-          "file": "motions/w-cute11-piece.motion3.json"
-        },
-        {
-          "name": "w-cute11-pose",
-          "file": "motions/w-cute11-pose.motion3.json"
-        },
-        {
-          "name": "w-cute11-shy02",
-          "file": "motions/w-cute11-shy02.motion3.json"
-        },
-        {
-          "name": "w-cute11-shy02B",
-          "file": "motions/w-cute11-shy02B.motion3.json"
-        },
-        {
-          "name": "w-cute11-tilthead",
-          "file": "motions/w-cute11-tilthead.motion3.json"
-        },
-        {
-          "name": "w-cute11-tilthead02",
-          "file": "motions/w-cute11-tilthead02.motion3.json"
-        },
-        {
-          "name": "w-cute11-wink",
-          "file": "motions/w-cute11-wink.motion3.json"
-        },
-        {
-          "name": "w-cute1101-tilthead",
-          "file": "motions/w-cute1101-tilthead.motion3.json"
-        },
-        {
-          "name": "w-cute1102-tilthead",
-          "file": "motions/w-cute1102-tilthead.motion3.json"
-        },
-        {
-          "name": "w-cute11normal15-tilthead",
-          "file": "motions/w-cute11normal15-tilthead.motion3.json"
-        },
-        {
-          "name": "w-cute12-nbnod",
-          "file": "motions/w-cute12-nbnod.motion3.json"
-        },
-        {
-          "name": "w-cute12-nod",
-          "file": "motions/w-cute12-nod.motion3.json"
-        },
-        {
-          "name": "w-cute12-pose",
-          "file": "motions/w-cute12-pose.motion3.json"
-        },
-        {
-          "name": "w-cute12-shakehead",
-          "file": "motions/w-cute12-shakehead.motion3.json"
-        },
-        {
-          "name": "w-cute12-tilthead",
-          "file": "motions/w-cute12-tilthead.motion3.json"
-        },
-        {
-          "name": "w-cute1201-tilehead",
-          "file": "motions/w-cute1201-tilehead.motion3.json"
-        },
-        {
-          "name": "w-cute1202-tilthead",
-          "file": "motions/w-cute1202-tilthead.motion3.json"
-        },
-        {
-          "name": "w-cute12happy16-shakeheadsad",
-          "file": "motions/w-cute12happy16-shakeheadsad.motion3.json"
-        },
-        {
-          "name": "w-cute13-angry",
-          "file": "motions/w-cute13-angry.motion3.json"
-        },
-        {
-          "name": "w-cute13-forward",
-          "file": "motions/w-cute13-forward.motion3.json"
-        },
-        {
-          "name": "w-cute13-nod",
-          "file": "motions/w-cute13-nod.motion3.json"
-        },
-        {
-          "name": "w-cute13-tilthead",
-          "file": "motions/w-cute13-tilthead.motion3.json"
-        },
-        {
-          "name": "w-cute14-nod",
-          "file": "motions/w-cute14-nod.motion3.json"
-        },
-        {
-          "name": "w-cute14-pose",
-          "file": "motions/w-cute14-pose.motion3.json"
-        },
-        {
-          "name": "w-cute14-shakehead",
-          "file": "motions/w-cute14-shakehead.motion3.json"
-        },
-        {
-          "name": "w-cute14-smug",
-          "file": "motions/w-cute14-smug.motion3.json"
-        },
-        {
-          "name": "w-cute14-tilthead",
-          "file": "motions/w-cute14-tilthead.motion3.json"
-        },
-        {
-          "name": "w-happy01-shakehand",
-          "file": "motions/w-happy01-shakehand.motion3.json"
-        },
-        {
-          "name": "w-happy02-nod",
-          "file": "motions/w-happy02-nod.motion3.json"
-        },
-        {
-          "name": "w-happy02-pose",
-          "file": "motions/w-happy02-pose.motion3.json"
-        },
-        {
-          "name": "w-happy02-purpose",
-          "file": "motions/w-happy02-purpose.motion3.json"
-        },
-        {
-          "name": "w-happy02-shakehand",
-          "file": "motions/w-happy02-shakehand.motion3.json"
-        },
-        {
-          "name": "w-happy09-angry",
-          "file": "motions/w-happy09-angry.motion3.json"
-        },
-        {
-          "name": "w-happy09-forward",
-          "file": "motions/w-happy09-forward.motion3.json"
-        },
-        {
-          "name": "w-happy09-nod",
-          "file": "motions/w-happy09-nod.motion3.json"
-        },
-        {
-          "name": "w-happy09-sigh",
-          "file": "motions/w-happy09-sigh.motion3.json"
-        },
-        {
-          "name": "w-happy09-tilthead",
-          "file": "motions/w-happy09-tilthead.motion3.json"
-        },
-        {
-          "name": "w-happy11-guts",
-          "file": "motions/w-happy11-guts.motion3.json"
-        },
-        {
-          "name": "w-happy11-piece",
-          "file": "motions/w-happy11-piece.motion3.json"
-        },
-        {
-          "name": "w-happy11-pose",
-          "file": "motions/w-happy11-pose.motion3.json"
-        },
-        {
-          "name": "w-happy11-shakehand",
-          "file": "motions/w-happy11-shakehand.motion3.json"
-        },
-        {
-          "name": "w-happy14-angry",
-          "file": "motions/w-happy14-angry.motion3.json"
-        },
-        {
-          "name": "w-happy14-forward",
-          "file": "motions/w-happy14-forward.motion3.json"
-        },
-        {
-          "name": "w-happy14-glad",
-          "file": "motions/w-happy14-glad.motion3.json"
-        },
-        {
-          "name": "w-happy14-lookaway",
-          "file": "motions/w-happy14-lookaway.motion3.json"
-        },
-        {
-          "name": "w-happy14-nod",
-          "file": "motions/w-happy14-nod.motion3.json"
-        },
-        {
-          "name": "w-happy14-pose",
-          "file": "motions/w-happy14-pose.motion3.json"
-        },
-        {
-          "name": "w-happy14-shakehead",
-          "file": "motions/w-happy14-shakehead.motion3.json"
-        },
-        {
-          "name": "w-happy14-shakeheadC",
-          "file": "motions/w-happy14-shakeheadC.motion3.json"
-        },
-        {
-          "name": "w-happy14-tilthead",
-          "file": "motions/w-happy14-tilthead.motion3.json"
-        },
-        {
-          "name": "w-happy16-nod",
-          "file": "motions/w-happy16-nod.motion3.json"
-        },
-        {
-          "name": "w-happy16-sad",
-          "file": "motions/w-happy16-sad.motion3.json"
-        },
-        {
-          "name": "w-happy16-shakehead",
-          "file": "motions/w-happy16-shakehead.motion3.json"
-        },
-        {
-          "name": "w-happy16-tilthead",
-          "file": "motions/w-happy16-tilthead.motion3.json"
-        },
-        {
-          "name": "w-normal01-glad",
-          "file": "motions/w-normal01-glad.motion3.json"
-        },
-        {
-          "name": "w-normal01-guts",
-          "file": "motions/w-normal01-guts.motion3.json"
-        },
-        {
-          "name": "w-normal01-nod",
-          "file": "motions/w-normal01-nod.motion3.json"
-        },
-        {
-          "name": "w-normal01-piece",
-          "file": "motions/w-normal01-piece.motion3.json"
-        },
-        {
-          "name": "w-normal01-pose",
-          "file": "motions/w-normal01-pose.motion3.json"
-        },
-        {
-          "name": "w-normal01-purpose",
-          "file": "motions/w-normal01-purpose.motion3.json"
-        },
-        {
-          "name": "w-normal01-shakehead",
-          "file": "motions/w-normal01-shakehead.motion3.json"
-        },
-        {
-          "name": "w-normal01-tilthead",
-          "file": "motions/w-normal01-tilthead.motion3.json"
-        },
-        {
-          "name": "w-normal01-tiltheadB",
-          "file": "motions/w-normal01-tiltheadB.motion3.json"
-        },
-        {
-          "name": "w-normal0103-tilthead",
-          "file": "motions/w-normal0103-tilthead.motion3.json"
-        },
-        {
-          "name": "w-normal0107-tilthead",
-          "file": "motions/w-normal0107-tilthead.motion3.json"
-        },
-        {
-          "name": "w-normal0115-tilthead",
-          "file": "motions/w-normal0115-tilthead.motion3.json"
-        },
-        {
-          "name": "w-normal02-piece",
-          "file": "motions/w-normal02-piece.motion3.json"
-        },
-        {
-          "name": "w-normal02-shakehead",
-          "file": "motions/w-normal02-shakehead.motion3.json"
-        },
-        {
-          "name": "w-normal03-blushed",
-          "file": "motions/w-normal03-blushed.motion3.json"
-        },
-        {
-          "name": "w-normal03-forward",
-          "file": "motions/w-normal03-forward.motion3.json"
-        },
-        {
-          "name": "w-normal03-lookleft",
-          "file": "motions/w-normal03-lookleft.motion3.json"
-        },
-        {
-          "name": "w-normal03-lookright",
-          "file": "motions/w-normal03-lookright.motion3.json"
-        },
-        {
-          "name": "w-normal03-nod",
-          "file": "motions/w-normal03-nod.motion3.json"
-        },
-        {
-          "name": "w-normal03-pose",
-          "file": "motions/w-normal03-pose.motion3.json"
-        },
-        {
-          "name": "w-normal03-relief",
-          "file": "motions/w-normal03-relief.motion3.json"
-        },
-        {
-          "name": "w-normal03-shakehead",
-          "file": "motions/w-normal03-shakehead.motion3.json"
-        },
-        {
-          "name": "w-normal03-shakeheadB",
-          "file": "motions/w-normal03-shakeheadB.motion3.json"
-        },
-        {
-          "name": "w-normal03-tilthead",
-          "file": "motions/w-normal03-tilthead.motion3.json"
-        },
-        {
-          "name": "w-normal03-tiltheadB",
-          "file": "motions/w-normal03-tiltheadB.motion3.json"
-        },
-        {
-          "name": "w-normal03-trouble",
-          "file": "motions/w-normal03-trouble.motion3.json"
-        },
-        {
-          "name": "w-normal0301-tilthead",
-          "file": "motions/w-normal0301-tilthead.motion3.json"
-        },
-        {
-          "name": "w-normal0316-tilthead",
-          "file": "motions/w-normal0316-tilthead.motion3.json"
-        },
-        {
-          "name": "w-normal04-blushed",
-          "file": "motions/w-normal04-blushed.motion3.json"
-        },
-        {
-          "name": "w-normal04-forward",
-          "file": "motions/w-normal04-forward.motion3.json"
-        },
-        {
-          "name": "w-normal04-nod",
-          "file": "motions/w-normal04-nod.motion3.json"
-        },
-        {
-          "name": "w-normal04-pose",
-          "file": "motions/w-normal04-pose.motion3.json"
-        },
-        {
-          "name": "w-normal04-poseB",
-          "file": "motions/w-normal04-poseB.motion3.json"
-        },
-        {
-          "name": "w-normal04-relief",
-          "file": "motions/w-normal04-relief.motion3.json"
-        },
-        {
-          "name": "w-normal04-shakehead",
-          "file": "motions/w-normal04-shakehead.motion3.json"
-        },
-        {
-          "name": "w-normal04-tilthead",
-          "file": "motions/w-normal04-tilthead.motion3.json"
-        },
-        {
-          "name": "w-normal04-trouble",
-          "file": "motions/w-normal04-trouble.motion3.json"
-        },
-        {
-          "name": "w-normal07-nod",
-          "file": "motions/w-normal07-nod.motion3.json"
-        },
-        {
-          "name": "w-normal07-pose",
-          "file": "motions/w-normal07-pose.motion3.json"
-        },
-        {
-          "name": "w-normal07-sad",
-          "file": "motions/w-normal07-sad.motion3.json"
-        },
-        {
-          "name": "w-normal07-shakehead",
-          "file": "motions/w-normal07-shakehead.motion3.json"
-        },
-        {
-          "name": "w-normal07-sigh",
-          "file": "motions/w-normal07-sigh.motion3.json"
-        },
-        {
-          "name": "w-normal07-tilthead",
-          "file": "motions/w-normal07-tilthead.motion3.json"
-        },
-        {
-          "name": "w-normal07-tiltheadB",
-          "file": "motions/w-normal07-tiltheadB.motion3.json"
-        },
-        {
-          "name": "w-normal0701-tilthead",
-          "file": "motions/w-normal0701-tilthead.motion3.json"
-        },
-        {
-          "name": "w-normal07cool02-tilthead",
-          "file": "motions/w-normal07cool02-tilthead.motion3.json"
-        },
-        {
-          "name": "w-normal08-nod",
-          "file": "motions/w-normal08-nod.motion3.json"
-        },
-        {
-          "name": "w-normal08-pose",
-          "file": "motions/w-normal08-pose.motion3.json"
-        },
-        {
-          "name": "w-normal08-sad",
-          "file": "motions/w-normal08-sad.motion3.json"
-        },
-        {
-          "name": "w-normal08-tilthead",
-          "file": "motions/w-normal08-tilthead.motion3.json"
-        },
-        {
-          "name": "w-normal08-tiltheadB",
-          "file": "motions/w-normal08-tiltheadB.motion3.json"
-        },
-        {
-          "name": "w-normal15-greeting",
-          "file": "motions/w-normal15-greeting.motion3.json"
-        },
-        {
-          "name": "w-normal15-lookaround",
-          "file": "motions/w-normal15-lookaround.motion3.json"
-        },
-        {
-          "name": "w-normal15-lookleft",
-          "file": "motions/w-normal15-lookleft.motion3.json"
-        },
-        {
-          "name": "w-normal15-lookright",
-          "file": "motions/w-normal15-lookright.motion3.json"
-        },
-        {
-          "name": "w-normal15-nod",
-          "file": "motions/w-normal15-nod.motion3.json"
-        },
-        {
-          "name": "w-normal15-pose",
-          "file": "motions/w-normal15-pose.motion3.json"
-        },
-        {
-          "name": "w-normal15-shakehead",
-          "file": "motions/w-normal15-shakehead.motion3.json"
-        },
-        {
-          "name": "w-normal15-shy",
-          "file": "motions/w-normal15-shy.motion3.json"
-        },
-        {
-          "name": "w-normal15-tilthead",
-          "file": "motions/w-normal15-tilthead.motion3.json"
-        },
-        {
-          "name": "w-normal15-wink",
-          "file": "motions/w-normal15-wink.motion3.json"
-        },
-        {
-          "name": "w-normal1501-tilthead",
-          "file": "motions/w-normal1501-tilthead.motion3.json"
-        },
-        {
-          "name": "w-normal1503-tilthead",
-          "file": "motions/w-normal1503-tilthead.motion3.json"
-        },
-        {
-          "name": "w-normal16-angry",
-          "file": "motions/w-normal16-angry.motion3.json"
-        },
-        {
-          "name": "w-normal16-forward",
-          "file": "motions/w-normal16-forward.motion3.json"
-        },
-        {
-          "name": "w-normal16-nod",
-          "file": "motions/w-normal16-nod.motion3.json"
-        },
-        {
-          "name": "w-normal16-pose",
-          "file": "motions/w-normal16-pose.motion3.json"
-        },
-        {
-          "name": "w-normal16-shakehead",
-          "file": "motions/w-normal16-shakehead.motion3.json"
-        },
-        {
-          "name": "w-normal16-tilthead",
-          "file": "motions/w-normal16-tilthead.motion3.json"
-        },
-        {
-          "name": "w-normal1603-tilthead",
-          "file": "motions/w-normal1603-tilthead.motion3.json"
-        },
-        {
-          "name": "w-normal1605-tilthead",
-          "file": "motions/w-normal1605-tilthead.motion3.json"
-        },
-        {
-          "name": "w-normal1607-tilthead",
-          "file": "motions/w-normal1607-tilthead.motion3.json"
-        },
-        {
-          "name": "w-normal16cute12-nodshakehead",
-          "file": "motions/w-normal16cute12-nodshakehead.motion3.json"
-        },
-        {
-          "name": "w-normal17-fidget",
-          "file": "motions/w-normal17-fidget.motion3.json"
-        },
-        {
-          "name": "w-normal17-forward",
-          "file": "motions/w-normal17-forward.motion3.json"
-        },
-        {
-          "name": "w-normal17-nod",
-          "file": "motions/w-normal17-nod.motion3.json"
-        },
-        {
-          "name": "w-normal17-pose",
-          "file": "motions/w-normal17-pose.motion3.json"
-        },
-        {
-          "name": "w-normal17-shakehead",
-          "file": "motions/w-normal17-shakehead.motion3.json"
-        },
-        {
-          "name": "w-normal17-tilthead",
-          "file": "motions/w-normal17-tilthead.motion3.json"
-        },
-        {
-          "name": "w-normal1701-tilthead",
-          "file": "motions/w-normal1701-tilthead.motion3.json"
-        },
-        {
-          "name": "w-noromal16-angry",
-          "file": "motions/w-noromal16-angry.motion3.json"
-        },
-        {
-          "name": "w-noromal16-forward",
-          "file": "motions/w-noromal16-forward.motion3.json"
-        },
-        {
-          "name": "w-noromal16-nod",
-          "file": "motions/w-noromal16-nod.motion3.json"
-        },
-        {
-          "name": "w-noromal16-pose",
-          "file": "motions/w-noromal16-pose.motion3.json"
-        },
-        {
-          "name": "w-noromal16-shakehead",
-          "file": "motions/w-noromal16-shakehead.motion3.json"
-        },
-        {
-          "name": "w-noromal16-tilthead",
-          "file": "motions/w-noromal16-tilthead.motion3.json"
-        },
-        {
-          "name": "w-pure12-fidget",
-          "file": "motions/w-pure12-fidget.motion3.json"
-        },
-        {
-          "name": "w-pure12-nod",
-          "file": "motions/w-pure12-nod.motion3.json"
-        },
-        {
-          "name": "w-pure12-pose",
-          "file": "motions/w-pure12-pose.motion3.json"
-        },
-        {
-          "name": "w-pure12-shakehead",
-          "file": "motions/w-pure12-shakehead.motion3.json"
-        },
-        {
-          "name": "w-pure12-shy",
-          "file": "motions/w-pure12-shy.motion3.json"
-        },
-        {
-          "name": "w-pure12-tilthead",
-          "file": "motions/w-pure12-tilthead.motion3.json"
-        },
-        {
-          "name": "w-special02-guruguru",
-          "file": "motions/w-special02-guruguru.motion3.json"
-        },
-        {
-          "name": "w-special11-cheek",
-          "file": "motions/w-special11-cheek.motion3.json"
-        },
-        {
-          "name": "w-special11-cheekB",
-          "file": "motions/w-special11-cheekB.motion3.json"
-        },
-        {
-          "name": "w-special11-cheekC",
-          "file": "motions/w-special11-cheekC.motion3.json"
-        },
-        {
-          "name": "w-special11-musical",
-          "file": "motions/w-special11-musical.motion3.json"
-        },
-        {
-          "name": "w-special11-musicalL",
-          "file": "motions/w-special11-musicalL.motion3.json"
-        },
-        {
-          "name": "w-special11-musicalR",
-          "file": "motions/w-special11-musicalR.motion3.json"
-        },
-        {
-          "name": "w-special11-wandahoi",
-          "file": "motions/w-special11-wandahoi.motion3.json"
-        },
-        {
-          "name": "w-special15-yurayura",
-          "file": "motions/w-special15-yurayura.motion3.json"
-        }
-      ],
-      "facials": [
-        {
-          "name": "face_angry_01",
-          "file": "facials/face_angry_01.motion3.json"
-        },
-        {
-          "name": "face_angry_02",
-          "file": "facials/face_angry_02.motion3.json"
-        },
-        {
-          "name": "face_breath_01",
-          "file": "facials/face_breath_01.motion3.json"
-        },
-        {
-          "name": "face_closeeye_01",
-          "file": "facials/face_closeeye_01.motion3.json"
-        },
-        {
-          "name": "face_closeeye_02",
-          "file": "facials/face_closeeye_02.motion3.json"
-        },
-        {
-          "name": "face_closeeye_03",
-          "file": "facials/face_closeeye_03.motion3.json"
-        },
-        {
-          "name": "face_closeeye_04",
-          "file": "facials/face_closeeye_04.motion3.json"
-        },
-        {
-          "name": "face_closeeye_05",
-          "file": "facials/face_closeeye_05.motion3.json"
-        },
-        {
-          "name": "face_closeeye_06",
-          "file": "facials/face_closeeye_06.motion3.json"
-        },
-        {
-          "name": "face_cry_01",
-          "file": "facials/face_cry_01.motion3.json"
-        },
-        {
-          "name": "face_cry_02",
-          "file": "facials/face_cry_02.motion3.json"
-        },
-        {
-          "name": "face_cry_03",
-          "file": "facials/face_cry_03.motion3.json"
-        },
-        {
-          "name": "face_cry_04",
-          "file": "facials/face_cry_04.motion3.json"
-        },
-        {
-          "name": "face_cry_05",
-          "file": "facials/face_cry_05.motion3.json"
-        },
-        {
-          "name": "face_disgust_01",
-          "file": "facials/face_disgust_01.motion3.json"
-        },
-        {
-          "name": "face_e_01",
-          "file": "facials/face_e_01.motion3.json"
-        },
-        {
-          "name": "face_eat_01",
-          "file": "facials/face_eat_01.motion3.json"
-        },
-        {
-          "name": "face_eat_02",
-          "file": "facials/face_eat_02.motion3.json"
-        },
-        {
-          "name": "face_guruguru_01",
-          "file": "facials/face_guruguru_01.motion3.json"
-        },
-        {
-          "name": "face_hate_01",
-          "file": "facials/face_hate_01.motion3.json"
-        },
-        {
-          "name": "face_lookaway_01l",
-          "file": "facials/face_lookaway_01l.motion3.json"
-        },
-        {
-          "name": "face_lookaway_01r",
-          "file": "facials/face_lookaway_01r.motion3.json"
-        },
-        {
-          "name": "face_lookdown_01",
-          "file": "facials/face_lookdown_01.motion3.json"
-        },
-        {
-          "name": "face_ncsmile_03",
-          "file": "facials/face_ncsmile_03.motion3.json"
-        },
-        {
-          "name": "face_ncsparkling_03",
-          "file": "facials/face_ncsparkling_03.motion3.json"
-        },
-        {
-          "name": "face_normal_01",
-          "file": "facials/face_normal_01.motion3.json"
-        },
-        {
-          "name": "face_oslookdown_01",
-          "file": "facials/face_oslookdown_01.motion3.json"
-        },
-        {
-          "name": "face_ossad_01",
-          "file": "facials/face_ossad_01.motion3.json"
-        },
-        {
-          "name": "face_osscream_01",
-          "file": "facials/face_osscream_01.motion3.json"
-        },
-        {
-          "name": "face_ossmile_02",
-          "file": "facials/face_ossmile_02.motion3.json"
-        },
-        {
-          "name": "face_ossurprise_01",
-          "file": "facials/face_ossurprise_01.motion3.json"
-        },
-        {
-          "name": "face_play_01",
-          "file": "facials/face_play_01.motion3.json"
-        },
-        {
-          "name": "face_play_02",
-          "file": "facials/face_play_02.motion3.json"
-        },
-        {
-          "name": "face_purpose_01",
-          "file": "facials/face_purpose_01.motion3.json"
-        },
-        {
-          "name": "face_purpose_02",
-          "file": "facials/face_purpose_02.motion3.json"
-        },
-        {
-          "name": "face_regret_01",
-          "file": "facials/face_regret_01.motion3.json"
-        },
-        {
-          "name": "face_sad_01",
-          "file": "facials/face_sad_01.motion3.json"
-        },
-        {
-          "name": "face_sad_02",
-          "file": "facials/face_sad_02.motion3.json"
-        },
-        {
-          "name": "face_sad_03",
-          "file": "facials/face_sad_03.motion3.json"
-        },
-        {
-          "name": "face_sad_04",
-          "file": "facials/face_sad_04.motion3.json"
-        },
-        {
-          "name": "face_sad_05",
-          "file": "facials/face_sad_05.motion3.json"
-        },
-        {
-          "name": "face_sad_06",
-          "file": "facials/face_sad_06.motion3.json"
-        },
-        {
-          "name": "face_shadow_01",
-          "file": "facials/face_shadow_01.motion3.json"
-        },
-        {
-          "name": "face_sharp_01",
-          "file": "facials/face_sharp_01.motion3.json"
-        },
-        {
-          "name": "face_shy_01",
-          "file": "facials/face_shy_01.motion3.json"
-        },
-        {
-          "name": "face_shy_02",
-          "file": "facials/face_shy_02.motion3.json"
-        },
-        {
-          "name": "face_shy_03",
-          "file": "facials/face_shy_03.motion3.json"
-        },
-        {
-          "name": "face_sigh_01",
-          "file": "facials/face_sigh_01.motion3.json"
-        },
-        {
-          "name": "face_sleepy_01",
-          "file": "facials/face_sleepy_01.motion3.json"
-        },
-        {
-          "name": "face_smallmouth_01",
-          "file": "facials/face_smallmouth_01.motion3.json"
-        },
-        {
-          "name": "face_smile_01",
-          "file": "facials/face_smile_01.motion3.json"
-        },
-        {
-          "name": "face_smile_02",
-          "file": "facials/face_smile_02.motion3.json"
-        },
-        {
-          "name": "face_smile_03",
-          "file": "facials/face_smile_03.motion3.json"
-        },
-        {
-          "name": "face_smile_04",
-          "file": "facials/face_smile_04.motion3.json"
-        },
-        {
-          "name": "face_smile_05",
-          "file": "facials/face_smile_05.motion3.json"
-        },
-        {
-          "name": "face_smile_06",
-          "file": "facials/face_smile_06.motion3.json"
-        },
-        {
-          "name": "face_smile_07",
-          "file": "facials/face_smile_07.motion3.json"
-        },
-        {
-          "name": "face_smile_08",
-          "file": "facials/face_smile_08.motion3.json"
-        },
-        {
-          "name": "face_smile_09",
-          "file": "facials/face_smile_09.motion3.json"
-        },
-        {
-          "name": "face_smile_10",
-          "file": "facials/face_smile_10.motion3.json"
-        },
-        {
-          "name": "face_smile_11",
-          "file": "facials/face_smile_11.motion3.json"
-        },
-        {
-          "name": "face_sneeze_01",
-          "file": "facials/face_sneeze_01.motion3.json"
-        },
-        {
-          "name": "face_sparkling_01",
-          "file": "facials/face_sparkling_01.motion3.json"
-        },
-        {
-          "name": "face_sparkling_02",
-          "file": "facials/face_sparkling_02.motion3.json"
-        },
-        {
-          "name": "face_sparkling_03",
-          "file": "facials/face_sparkling_03.motion3.json"
-        },
-        {
-          "name": "face_surprise_01",
-          "file": "facials/face_surprise_01.motion3.json"
-        },
-        {
-          "name": "face_surprise_02",
-          "file": "facials/face_surprise_02.motion3.json"
-        },
-        {
-          "name": "face_surprise_03",
-          "file": "facials/face_surprise_03.motion3.json"
-        },
-        {
-          "name": "face_trouble_01",
-          "file": "facials/face_trouble_01.motion3.json"
-        },
-        {
-          "name": "face_trouble_02",
-          "file": "facials/face_trouble_02.motion3.json"
-        },
-        {
-          "name": "face_worry_01",
-          "file": "facials/face_worry_01.motion3.json"
-        },
-        {
-          "name": "face_worry_02",
-          "file": "facials/face_worry_02.motion3.json"
-        },
-        {
-          "name": "face_yawn_01",
-          "file": "facials/face_yawn_01.motion3.json"
-        }
-      ]
+      "motionBase": "v2_01ichika_motion_base",
+      "extraMotions": [],
+      "extraFacials": []
+    },
+    {
+      "id": "v2_01ichika_school01",
+      "character": "Ichika Hoshino",
+      "costumeLabel": "School Uniform",
+      "version": "v2",
+      "name": "Ichika Hoshino (School Uniform • v2)",
+      "unit": "Leo_need",
+      "model3": "live2d/v2_01ichika_school01/v2_01ichika_school_t07.model3.json",
+      "motionBase": "v2_01ichika_motion_base",
+      "extraMotions": [],
+      "extraFacials": []
+    },
+    {
+      "id": "v2_01ichika_unit",
+      "character": "Ichika Hoshino",
+      "costumeLabel": "Unit Outfit",
+      "version": "v2",
+      "name": "Ichika Hoshino (Unit Outfit • v2)",
+      "unit": "Leo_need",
+      "model3": "live2d/v2_01ichika_unit/01ichika_unit2_t05.model3.json",
+      "motionBase": "v2_01ichika_motion_base",
+      "extraMotions": [],
+      "extraFacials": []
+    },
+    {
+      "id": "v2_01ichika_april2025",
+      "character": "Ichika Hoshino",
+      "costumeLabel": "April Fools' 2025",
+      "version": "v2",
+      "name": "Ichika Hoshino (April Fools' 2025 • v2)",
+      "unit": "Leo_need",
+      "model3": "live2d/v2_01ichika_april2025/01ichika_2025aprilfool_t01.model3.json",
+      "motionBase": "v2_01ichika_motion_base",
+      "extraMotions": [],
+      "extraFacials": []
+    },
+    {
+      "id": "v2_01ichika_april2026",
+      "character": "Ichika Hoshino",
+      "costumeLabel": "April Fools' 2026",
+      "version": "v2",
+      "name": "Ichika Hoshino (April Fools' 2026 • v2)",
+      "unit": "Leo_need",
+      "model3": "live2d/v2_01ichika_april2026/01ichika_clothes2_2026april_t01.model3.json",
+      "motionBase": "v2_01ichika_motion_base",
+      "extraMotions": [],
+      "extraFacials": []
+    },
+    {
+      "id": "v2_01ichika_casual_black",
+      "character": "Ichika Hoshino",
+      "costumeLabel": "Casual (Silhouette)",
+      "version": "v2",
+      "name": "Ichika Hoshino (Casual (Silhouette) • v2)",
+      "unit": "Leo_need",
+      "model3": "live2d/v2_01ichika_casual_black/01ichika_clothes2_4_t06_black.model3.json",
+      "motionBase": "v2_01ichika_motion_base",
+      "extraMotions": [],
+      "extraFacials": []
+    },
+    {
+      "id": "01ichika_cloth001",
+      "character": "Ichika Hoshino",
+      "costumeLabel": "Casual",
+      "version": "v1",
+      "name": "Ichika Hoshino (Casual • v1)",
+      "unit": "Leo_need",
+      "model3": "live2d/01ichika_cloth001/01ichika_cloth001_3.1_f_t01.model3.json",
+      "motionBase": "01ichika_motion_base",
+      "extraMotions": [],
+      "extraFacials": []
+    },
+    {
+      "id": "01ichika_normal",
+      "character": "Ichika Hoshino",
+      "costumeLabel": "School Uniform",
+      "version": "v1",
+      "name": "Ichika Hoshino (School Uniform • v1)",
+      "unit": "Leo_need",
+      "model3": "live2d/01ichika_normal/01ichika_normal_3.0_f_t04.model3.json",
+      "motionBase": "01ichika_motion_base",
+      "extraMotions": [],
+      "extraFacials": []
+    },
+    {
+      "id": "01ichika_unit",
+      "character": "Ichika Hoshino",
+      "costumeLabel": "Unit Outfit",
+      "version": "v1",
+      "name": "Ichika Hoshino (Unit Outfit • v1)",
+      "unit": "Leo_need",
+      "model3": "live2d/01ichika_unit/01ichika_unit_3.0_f_t03.model3.json",
+      "motionBase": "01ichika_motion_base",
+      "extraMotions": [],
+      "extraFacials": []
+    },
+    {
+      "id": "01ichika_jc",
+      "character": "Ichika Hoshino",
+      "costumeLabel": "Junior High Uniform",
+      "version": "v1",
+      "name": "Ichika Hoshino (Junior High Uniform • v1)",
+      "unit": "Leo_need",
+      "model3": "live2d/01ichika_jc/01ichika_normal_3.0_f_t03.model3.json",
+      "motionBase": "01ichika_motion_base",
+      "extraMotions": [],
+      "extraFacials": []
+    },
+    {
+      "id": "01ichika_culture",
+      "character": "Ichika Hoshino",
+      "costumeLabel": "School Festival",
+      "version": "v1",
+      "name": "Ichika Hoshino (School Festival • v1)",
+      "unit": "Leo_need",
+      "model3": "live2d/01ichika_culture/01ichika_culture_t01.model3.json",
+      "motionBase": "01ichika_motion_base",
+      "extraMotions": [],
+      "extraFacials": []
+    },
+    {
+      "id": "01ichika_sports",
+      "character": "Ichika Hoshino",
+      "costumeLabel": "Sportswear",
+      "version": "v1",
+      "name": "Ichika Hoshino (Sportswear • v1)",
+      "unit": "Leo_need",
+      "model3": "live2d/01ichika_sports/01ichika_sports_t01.model3.json",
+      "motionBase": "01ichika_motion_base",
+      "extraMotions": [],
+      "extraFacials": []
+    },
+    {
+      "id": "01ichika_sports02",
+      "character": "Ichika Hoshino",
+      "costumeLabel": "Sportswear 2",
+      "version": "v1",
+      "name": "Ichika Hoshino (Sportswear 2 • v1)",
+      "unit": "Leo_need",
+      "model3": "live2d/01ichika_sports02/01ichika_sports02_t01.model3.json",
+      "motionBase": "01ichika_motion_base",
+      "extraMotions": [],
+      "extraFacials": []
+    },
+    {
+      "id": "01ichika_swim",
+      "character": "Ichika Hoshino",
+      "costumeLabel": "Swimsuit",
+      "version": "v1",
+      "name": "Ichika Hoshino (Swimsuit • v1)",
+      "unit": "Leo_need",
+      "model3": "live2d/01ichika_swim/01ichika_swimsuit.model3.json",
+      "motionBase": "01ichika_motion_base",
+      "extraMotions": [],
+      "extraFacials": []
+    },
+    {
+      "id": "v2_sub_child10_ichika",
+      "character": "Ichika Hoshino",
+      "costumeLabel": "Childhood (Middle)",
+      "version": "sub",
+      "name": "Ichika Hoshino (Childhood (Middle) • sub)",
+      "unit": "Leo_need",
+      "model3": "live2d/v2_sub_child10_ichika/sub_ichikachild10_t05.model3.json",
+      "motionBase": "v2_sub_child10_ichika_motion_base",
+      "extraMotions": [],
+      "extraFacials": []
+    },
+    {
+      "id": "v2_sub_child_ichika",
+      "character": "Ichika Hoshino",
+      "costumeLabel": "Childhood (Young)",
+      "version": "sub",
+      "name": "Ichika Hoshino (Childhood (Young) • sub)",
+      "unit": "Leo_need",
+      "model3": "live2d/v2_sub_child_ichika/sub_ichikachild02_t02.model3.json",
+      "motionBase": "v2_sub_child_ichika_motion_base",
+      "extraMotions": [],
+      "extraFacials": []
     }
   ]
 }
