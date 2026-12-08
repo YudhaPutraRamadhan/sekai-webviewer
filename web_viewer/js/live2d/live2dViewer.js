@@ -41,6 +41,53 @@ function extractFacialTargetParams(motionJson) {
   return params;
 }
 
+function resolveLive2DClipUrl(entry, relOrUrl) {
+  if (!relOrUrl) return '';
+  if (relOrUrl.startsWith('live2d/')) return relOrUrl;
+  const baseDir = entry.model3.substring(0, entry.model3.lastIndexOf('/'));
+  return `${baseDir}/${relOrUrl}`;
+}
+
+function getEntryMotions(entry) {
+  if (!entry) return [];
+  if (Array.isArray(entry.motions)) return entry.motions;
+  if (entry._resolvedMotions) return entry._resolvedMotions;
+  const baseSet = live2dCatalog?.motionSets?.[entry.motionBase] || { motions: [] };
+  const list = [
+    ...(baseSet.motions || []).map(name => ({
+      name,
+      file: `live2d/_motions/${entry.motionBase}/motions/${name}.motion3.json`,
+    })),
+    ...(entry.extraMotions || []).map(name => ({
+      name,
+      file: `live2d/${entry.id}/motions/${name}.motion3.json`,
+    })),
+  ];
+  list.sort((a, b) => a.name.localeCompare(b.name));
+  entry._resolvedMotions = list;
+  return list;
+}
+
+function getEntryFacials(entry) {
+  if (!entry) return [];
+  if (Array.isArray(entry.facials)) return entry.facials;
+  if (entry._resolvedFacials) return entry._resolvedFacials;
+  const baseSet = live2dCatalog?.motionSets?.[entry.motionBase] || { facials: [] };
+  const list = [
+    ...(baseSet.facials || []).map(name => ({
+      name,
+      file: `live2d/_motions/${entry.motionBase}/facials/${name}.motion3.json`,
+    })),
+    ...(entry.extraFacials || []).map(name => ({
+      name,
+      file: `live2d/${entry.id}/facials/${name}.motion3.json`,
+    })),
+  ];
+  list.sort((a, b) => a.name.localeCompare(b.name));
+  entry._resolvedFacials = list;
+  return list;
+}
+
 function attachLive2DFacialAndBlinkController(model) {
   const im = model?.internalModel;
   if (!im) return;
@@ -56,8 +103,7 @@ function attachLive2DFacialAndBlinkController(model) {
       const mm = im.motionManager;
       const qm = mm?.queueManager;
       if (qm && typeof qm.isFinished === 'function' && qm.isFinished()) {
-        const baseDir = activeLive2DEntry.model3.substring(0, activeLive2DEntry.model3.lastIndexOf('/'));
-        const cached = live2dJsonCache.get(`${baseDir}/${activeMotionRelFile}`);
+        const cached = live2dJsonCache.get(resolveLive2DClipUrl(activeLive2DEntry, activeMotionRelFile));
         if (cached) {
           const replayMotion = mm.createMotion(cached, 'motion', activeMotionName);
           if (typeof qm.startMotionPriority === 'function') {
@@ -135,7 +181,7 @@ const LIVE2D_UNIT_LABELS = {
 };
 
 function getModelCharacterName(m) {
-  return (m?.name || '').split('(')[0].trim() || m?.id || '';
+  return m?.character || (m?.name || '').split('(')[0].trim() || m?.id || '';
 }
 
 function toggleLive2DLeftPanel() {
@@ -155,7 +201,8 @@ function renderLive2DLeftPanel() {
   const models = live2dCatalog?.models || [];
   tabsEl.innerHTML = '';
   Object.entries(LIVE2D_UNIT_LABELS).forEach(([uKey, label]) => {
-    const cnt = uKey === 'All' ? models.length : models.filter(m => m.unit === uKey).length;
+    const unitModels = uKey === 'All' ? models : models.filter(m => m.unit === uKey);
+    const cnt = new Set(unitModels.map(m => getModelCharacterName(m))).size;
     const btn = document.createElement('button');
     const isActive = activeLive2DUnit === uKey;
     btn.className = `px-2 py-1 rounded-lg text-[10px] font-bold transition-all ${
@@ -195,7 +242,7 @@ function renderLive2DLeftPanel() {
       activeLive2DChar = cname;
       renderLive2DLeftPanel();
       renderLive2DPanel();
-      if (info.models.length === 1) {
+      if (info.models.length > 0 && getModelCharacterName(activeLive2DEntry) !== cname) {
         loadLive2DModel(info.models[0].id);
       }
     };
@@ -213,7 +260,7 @@ function renderLive2DLeftPanel() {
 async function initLive2DViewer() {
   if (!live2dCatalog) {
     try {
-      const res = await fetch('live2d_catalog.json?v=1');
+      const res = await fetch(`live2d_catalog.json?v=${Date.now()}`);
       if (res.ok) live2dCatalog = await res.json();
     } catch (e) {
       console.warn('[Live2D] Failed to load live2d_catalog.json:', e);
@@ -340,15 +387,21 @@ function setLive2DZoom(val) {
 }
 
 function getDefaultLive2DMotion(entry) {
-  const motions = entry?.motions || [];
+  const motions = getEntryMotions(entry);
   return motions.find(m => m.name === 'w-normal01-nod')
-    || motions.find(m => m.name.includes('normal01-nod'))
-    || motions.find(m => m.name.includes('normal01-pose'))
+    || motions.find(m => m.name === 'm-normal01-nod')
+    || motions.find(m => m.name === 'm-cool01-nod')
+    || motions.find(m => m.name === 'w-normal-nod01')
+    || motions.find(m => m.name === 'm-normal-nod01')
+    || motions.find(m => m.name === 'c-child-nod01')
+    || motions.find(m => /(?:normal01-nod|nod01)$/i.test(m.name))
+    || motions.find(m => /nod/i.test(m.name))
+    || motions.find(m => /pose/i.test(m.name))
     || motions[0] || null;
 }
 
 function getDefaultLive2DFacial(entry) {
-  const facials = entry?.facials || [];
+  const facials = getEntryFacials(entry);
   return facials.find(f => f.name === 'face_normal_01')
     || facials.find(f => f.name.includes('normal_01'))
     || facials[0] || null;
@@ -438,10 +491,12 @@ async function loadLive2DModel(modelId) {
     live2dApp.render();
 
     if (badgeEl) {
+      const mCount = getEntryMotions(entry).length;
+      const fCount = getEntryFacials(entry).length;
       badgeEl.classList.remove('hidden');
       badgeEl.innerHTML = `
         <div class="text-xs font-bold text-white">${entry.name}</div>
-        <div class="text-[10px] text-sky-300 font-mono">${entry.id} • ${entry.motions.length} motions • ${entry.facials.length} facials</div>
+        <div class="text-[10px] text-sky-300 font-mono">${entry.id} • ${mCount} motions • ${fCount} facials</div>
       `;
     }
   } catch (err) {
@@ -453,8 +508,7 @@ async function loadLive2DModel(modelId) {
 
 async function playLive2DMotionFile(kind, name, relFile, instant = false) {
   if (!live2dModel || !activeLive2DEntry) return;
-  const baseDir = activeLive2DEntry.model3.substring(0, activeLive2DEntry.model3.lastIndexOf('/'));
-  const url = `${baseDir}/${relFile}`;
+  const url = resolveLive2DClipUrl(activeLive2DEntry, relFile);
 
   try {
     let motionJson = live2dJsonCache.get(url);
@@ -572,15 +626,31 @@ function switchLive2DTab(tab) {
 }
 
 function parseMotionMeta(name) {
-  const m = name.match(/^w-(noromal|normal|cute|cool|happy|adult|pure|animal|special)([^-]+)-(.+)$/i);
-  if (!m) {
-    return { mood: 'Other', action: 'Other', code: name.replace(/^w-/, '') };
+  // Format A (v2): w-normal01-nod, m-cool10-pose
+  let m = name.match(/^[wmc]-(noromal|normal|cute|cool|happy|adult|pure|animal|special|child)([^-]+)-(.+)$/i);
+  let moodRaw = '';
+  let variant = '';
+  let rawAct = '';
+
+  if (m) {
+    moodRaw = m[1];
+    variant = m[2];
+    rawAct = m[3];
+  } else {
+    // Format B (v1 / child): w-normal-nod01, c-child-nod01, w-adult-posenod02
+    const m1 = name.match(/^[wmc]-(noromal|normal|cute|cool|happy|adult|pure|animal|special|child)-([a-zA-Z]+)(\d+.*)$/i);
+    if (m1) {
+      moodRaw = m1[1];
+      rawAct = m1[2];
+      variant = m1[3];
+    } else {
+      return { mood: 'Other', action: 'Other', code: name.replace(/^[wmc]-/, '') };
+    }
   }
-  let mood = m[1].toLowerCase();
+
+  let mood = moodRaw.toLowerCase();
   if (mood === 'noromal') mood = 'normal';
   mood = mood[0].toUpperCase() + mood.slice(1);
-  const variant = m[2];
-  const rawAct = m[3];
 
   let action = 'Other';
   let suffix = '';
@@ -652,17 +722,25 @@ function renderLive2DPanel() {
 
     models.forEach(m => {
       const isSelected = activeLive2DEntry?.id === m.id;
+      const ver = m.version || (m.id.startsWith('v2_') ? 'v2' : 'v1');
+      const verCls = ver === 'v2'
+        ? 'bg-sky-500/20 text-sky-300 border-sky-500/40'
+        : ver === 'sub'
+          ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
+          : 'bg-slate-800 text-slate-400 border-slate-700';
+      const titleLbl = m.costumeLabel ? `${m.costumeLabel}` : m.name;
+      const charSub = m.character ? `${m.character} • ` : '';
       const btn = document.createElement('button');
-      btn.className = `w-full text-left p-3 rounded-xl border transition-all flex items-center gap-3 ${
-        isSelected ? 'bg-sky-500/15 border-sky-500/60 text-white' : 'bg-slate-900/50 border-slate-800 hover:bg-slate-800/60 text-slate-300'
+      btn.className = `w-full text-left p-2.5 rounded-xl border transition-all flex items-center justify-between gap-2.5 ${
+        isSelected ? 'bg-sky-500/15 border-sky-500/60 text-white shadow-sm' : 'bg-slate-900/50 border-slate-800 hover:bg-slate-800/60 text-slate-300'
       }`;
       btn.onclick = () => loadLive2DModel(m.id);
       btn.innerHTML = `
-        <div class="w-9 h-9 rounded-lg bg-sky-500/20 text-sky-300 flex items-center justify-center font-bold text-xs shrink-0">2D</div>
         <div class="min-w-0 flex-1">
-          <div class="text-xs font-bold truncate">${m.name}</div>
-          <div class="text-[10px] text-slate-400 font-mono truncate">${m.id}</div>
+          <div class="text-xs font-bold truncate">${titleLbl}</div>
+          <div class="text-[10px] text-slate-400 font-mono truncate">${charSub}${m.id}</div>
         </div>
+        <span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold border shrink-0 ${verCls}">${ver}</span>
       `;
       body.appendChild(btn);
     });
@@ -675,7 +753,7 @@ function renderLive2DPanel() {
       return;
     }
     const isFacial = activeLive2DTab === 'facials';
-    const list = isFacial ? activeLive2DEntry.facials : activeLive2DEntry.motions;
+    const list = isFacial ? getEntryFacials(activeLive2DEntry) : getEntryMotions(activeLive2DEntry);
     const searchVal = document.getElementById('live2d-panel-search')?.value.toLowerCase().trim() || '';
     const filtered = list.filter(it => !searchVal || it.name.toLowerCase().includes(searchVal));
 
@@ -726,7 +804,7 @@ function renderLive2DPanel() {
 
       const moodBar = document.createElement('div');
       moodBar.className = 'flex items-center gap-1 overflow-x-auto pb-1';
-      const moodOrder = ['All', 'Normal', 'Cute', 'Cool', 'Happy', 'Adult', 'Pure', 'Animal', 'Special', 'Other'];
+      const moodOrder = ['All', 'Normal', 'Cute', 'Cool', 'Happy', 'Adult', 'Pure', 'Animal', 'Special', 'Child', 'Other'];
       moodOrder.filter(m => moodCounts[m]).forEach(mood => {
         const mb = document.createElement('button');
         const isM = activeLive2DMood === mood;
