@@ -354,25 +354,25 @@ function getDefaultLive2DFacial(entry) {
     || facials[0] || null;
 }
 
-async function resetLive2DMotion() {
+async function resetLive2DMotion(instant = false) {
   if (!live2dModel || !activeLive2DEntry) return;
   const defMotion = getDefaultLive2DMotion(activeLive2DEntry);
   if (defMotion) {
-    await playLive2DMotionFile('motion', defMotion.name, defMotion.file);
+    await playLive2DMotionFile('motion', defMotion.name, defMotion.file, instant);
   }
 }
 
-async function resetLive2DFacial() {
+async function resetLive2DFacial(instant = false) {
   if (!live2dModel || !activeLive2DEntry) return;
   const defFacial = getDefaultLive2DFacial(activeLive2DEntry);
   if (defFacial) {
-    await playLive2DMotionFile('facial', defFacial.name, defFacial.file);
+    await playLive2DMotionFile('facial', defFacial.name, defFacial.file, instant);
   }
 }
 
-async function applyDefaultLive2DMotionAndFacial() {
-  await resetLive2DMotion();
-  await resetLive2DFacial();
+async function applyDefaultLive2DMotionAndFacial(instant = false) {
+  await resetLive2DMotion(instant);
+  await resetLive2DFacial(instant);
 }
 
 function resetLive2DView() {
@@ -427,10 +427,15 @@ async function loadLive2DModel(modelId) {
 
     live2dModel = model;
     attachLive2DFacialAndBlinkController(model);
+    applyLive2DSceneSettings();
+    // Apply default motion & facial instantaneously (0 fade-in) and advance 1 tick BEFORE adding to stage so T-pose never renders
+    await applyDefaultLive2DMotionAndFacial(true);
+    if (typeof model.update === 'function') {
+      model.update(16.67);
+    }
     live2dApp.stage.addChild(model);
     fitLive2DModel(true);
-    applyLive2DSceneSettings();
-    await applyDefaultLive2DMotionAndFacial();
+    live2dApp.render();
 
     if (badgeEl) {
       badgeEl.classList.remove('hidden');
@@ -446,7 +451,7 @@ async function loadLive2DModel(modelId) {
   }
 }
 
-async function playLive2DMotionFile(kind, name, relFile) {
+async function playLive2DMotionFile(kind, name, relFile, instant = false) {
   if (!live2dModel || !activeLive2DEntry) return;
   const baseDir = activeLive2DEntry.model3.substring(0, activeLive2DEntry.model3.lastIndexOf('/'));
   const url = `${baseDir}/${relFile}`;
@@ -462,13 +467,31 @@ async function playLive2DMotionFile(kind, name, relFile) {
 
     if (kind === 'facial') {
       activeFacialName = name;
-      live2dFacialState.prev = { ...live2dFacialState.current };
-      live2dFacialState.target = extractFacialTargetParams(motionJson);
-      live2dFacialState.blendStart = performance.now();
+      const targetParams = extractFacialTargetParams(motionJson);
+      if (instant) {
+        live2dFacialState.prev = { ...targetParams };
+        live2dFacialState.current = { ...targetParams };
+        live2dFacialState.target = targetParams;
+        live2dFacialState.blendStart = 0;
+      } else {
+        live2dFacialState.prev = { ...live2dFacialState.current };
+        live2dFacialState.target = targetParams;
+        live2dFacialState.blendStart = performance.now();
+      }
     } else {
       const internal = live2dModel.internalModel;
       const mm = internal.motionManager;
-      const motion = mm.createMotion(motionJson, kind, name);
+      let jsonToCreate = motionJson;
+      if (instant && Array.isArray(motionJson.Curves)) {
+        jsonToCreate = {
+          ...motionJson,
+          Curves: motionJson.Curves.map(c => ({ ...c, FadeInTime: 0 })),
+        };
+      }
+      const motion = mm.createMotion(jsonToCreate, kind, name);
+      if (instant && typeof motion.setFadeInTime === 'function') {
+        motion.setFadeInTime(0);
+      }
       activeMotionName = name;
       activeMotionRelFile = relFile;
       if (mm.queueManager && typeof mm.queueManager.startMotionPriority === 'function') {
@@ -661,7 +684,7 @@ function renderLive2DPanel() {
       stopBtn.id = 'btn-live2d-reset-facial';
       stopBtn.className = 'w-full mb-3 py-1.5 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300 border border-slate-700 flex items-center justify-center gap-1.5';
       stopBtn.textContent = 'Reset Facial (normal_01)';
-      stopBtn.onclick = resetLive2DFacial;
+      stopBtn.onclick = () => resetLive2DFacial(false);
       body.appendChild(stopBtn);
 
       const grid = document.createElement('div');
