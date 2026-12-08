@@ -1,8 +1,11 @@
 import argparse
 import hashlib
+import html as htmllib
 import json
 import os
+import re
 import subprocess
+import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 import UnityPy
 
@@ -149,6 +152,31 @@ def make_romaji_title(title: str, pronunciation: str) -> str:
         return rom or title
     return title
 
+
+def fetch_sekaipedia_song_names() -> dict:
+    """Fetch official English/Romaji song titles keyed by song ID from Sekaipedia."""
+    url = "https://www.sekaipedia.org/wiki/Song_data_list"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        raw = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", errors="ignore")
+        tables = re.findall(r"<table[^>]*>(.*?)</table>", raw, re.S)
+        if not tables:
+            return {}
+        rows = re.findall(r"<tr[^>]*>(.*?)</tr>", tables[0], re.S)[1:]
+        mapping = {}
+        for r in rows:
+            cells = [
+                htmllib.unescape(re.sub(r"<[^>]+>", "", c)).strip()
+                for c in re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", r, re.S)
+            ]
+            if len(cells) >= 3 and cells[0].isdigit() and cells[2]:
+                mapping[int(cells[0])] = cells[2]
+        print(f"Fetched {len(mapping)} song titles from Sekaipedia.", flush=True)
+        return mapping
+    except Exception as e:
+        print(f"WARN could not fetch Sekaipedia Song_data_list: {e}", flush=True)
+        return {}
+
 UnityPy.config.FALLBACK_UNITY_VERSION = "2020.3.34f1"
 XOR_MASK = b"\xff\xff\xff\xff\xff\x00\x00\x00"
 
@@ -289,6 +317,7 @@ def main():
         for fut in futures:
             fut.result()
 
+    sekaipedia_names = fetch_sekaipedia_song_names()
     catalog_tracks = []
     for mid, m, v, mp3_name, png_name, mp3_path, png_path in entries:
         if os.path.exists(mp3_path):
@@ -297,7 +326,7 @@ def main():
             catalog_tracks.append({
                 "id": mid,
                 "title": title,
-                "titleRomaji": make_romaji_title(title, pronunciation),
+                "titleRomaji": sekaipedia_names.get(mid) or make_romaji_title(title, pronunciation),
                 "pronunciation": pronunciation,
                 "composer": m.get("composer", ""),
                 "unit": infer_unit(v),
