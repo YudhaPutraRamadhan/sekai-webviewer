@@ -5,6 +5,7 @@ let live2dCatalog = null;
 let activeLive2DEntry = null;
 let activeLive2DTab = 'models';
 let activeMotionName = '';
+let activeMotionRelFile = '';
 let activeFacialName = '';
 let live2dZoom = 1.0;
 let live2dBaseScale = 1.0;
@@ -49,6 +50,24 @@ function attachLive2DFacialAndBlinkController(model) {
   im.on('beforeModelUpdate', () => {
     const core = im.coreModel;
     if (!core || typeof core.setParameterValueById !== 'function') return;
+
+    // 0. Loop Motion auto-replay when current motion finishes
+    if (live2dLoopMotion && !live2dIsPaused && activeMotionName && activeMotionRelFile && activeLive2DEntry) {
+      const mm = im.motionManager;
+      const qm = mm?.queueManager;
+      if (qm && typeof qm.isFinished === 'function' && qm.isFinished()) {
+        const baseDir = activeLive2DEntry.model3.substring(0, activeLive2DEntry.model3.lastIndexOf('/'));
+        const cached = live2dJsonCache.get(`${baseDir}/${activeMotionRelFile}`);
+        if (cached) {
+          const replayMotion = mm.createMotion(cached, 'motion', activeMotionName);
+          if (typeof qm.startMotionPriority === 'function') {
+            qm.startMotionPriority(replayMotion, false, 3);
+          } else {
+            qm.startMotion(replayMotion, false, performance.now() / 1000);
+          }
+        }
+      }
+    }
 
     const now = performance.now();
     // 1. Multiplicative Auto-Blink factor (1.0 = open, 0.0 = blink closed)
@@ -388,6 +407,7 @@ async function loadLive2DModel(modelId) {
 
   activeLive2DEntry = entry;
   activeMotionName = '';
+  activeMotionRelFile = '';
   activeFacialName = '';
   live2dFacialState = { current: {}, prev: {}, target: {}, blendStart: 0, blendDur: 200 };
   live2dBlinkState = { nextBlinkAt: 0, blinkStartAt: 0, isBlinking: false };
@@ -450,6 +470,7 @@ async function playLive2DMotionFile(kind, name, relFile) {
       const mm = internal.motionManager;
       const motion = mm.createMotion(motionJson, kind, name);
       activeMotionName = name;
+      activeMotionRelFile = relFile;
       if (mm.queueManager && typeof mm.queueManager.startMotionPriority === 'function') {
         mm.queueManager.startMotionPriority(motion, false, 3);
       } else {
@@ -463,11 +484,16 @@ async function playLive2DMotionFile(kind, name, relFile) {
   }
 }
 
+function setLive2DLoopMotion(enabled) {
+  live2dLoopMotion = !!enabled;
+}
+
 function stopLive2DMotions() {
   if (!live2dModel) return;
   const mm = live2dModel.internalModel?.motionManager;
   if (mm && typeof mm.stopAllMotions === 'function') mm.stopAllMotions();
   activeMotionName = '';
+  activeMotionRelFile = '';
   activeFacialName = '';
   renderLive2DLeftPanel();
   renderLive2DPanel();
@@ -659,7 +685,7 @@ function renderLive2DPanel() {
       topControls.innerHTML = `
         <div class="flex items-center justify-between gap-2">
           <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
-            <input type="checkbox" ${live2dLoopMotion ? 'checked' : ''} onchange="live2dLoopMotion=this.checked" class="w-4 h-4 rounded bg-slate-800 border-slate-700 text-sky-500">
+            <input id="chk-live2d-loop-motion" type="checkbox" ${live2dLoopMotion ? 'checked' : ''} onchange="setLive2DLoopMotion(this.checked)" class="w-4 h-4 rounded bg-slate-800 border-slate-700 text-sky-500">
             <span>Loop Motion</span>
           </label>
           <button id="btn-live2d-reset-motion" onclick="resetLive2DMotion()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-300 border border-slate-700">Reset Motion</button>
@@ -712,14 +738,18 @@ function renderLive2DPanel() {
 
         const wrap = document.createElement('div');
         wrap.className = 'flex flex-wrap gap-1.5';
+        const seenLabels = {};
         items.forEach(it => {
           const active = activeMotionName === it.name;
+          const baseLbl = activeLive2DMood === 'All' ? `${it.meta.mood[0]}:${it.meta.code}` : it.meta.code;
+          seenLabels[baseLbl] = (seenLabels[baseLbl] || 0) + 1;
+          const finalLbl = seenLabels[baseLbl] > 1 ? `${baseLbl} (${seenLabels[baseLbl]})` : baseLbl;
           const b = document.createElement('button');
           b.className = `px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold border transition-all ${
             active ? 'bg-teal-500 text-slate-950 border-teal-400 shadow-sm' : 'bg-slate-900/70 border-slate-800 text-slate-300 hover:border-slate-600'
           }`;
           b.title = it.name;
-          b.textContent = activeLive2DMood === 'All' ? `${it.meta.mood[0]}:${it.meta.code}` : it.meta.code;
+          b.textContent = finalLbl;
           b.onclick = () => playLive2DMotionFile('motion', it.name, it.file);
           wrap.appendChild(b);
         });
