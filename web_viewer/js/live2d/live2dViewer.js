@@ -629,8 +629,14 @@ function setLive2DZoom(val) {
 
 function getDefaultLive2DMotion(entry) {
   const motions = getEntryMotions(entry);
+  const id = entry?.id || '';
+  if (/(?:11akito|12touya)/.test(id)) {
+    const m13 = motions.find(m => m.name === 'm-normal13-nod');
+    if (m13) return m13;
+  }
   return motions.find(m => m.name === 'w-normal01-nod')
     || motions.find(m => m.name === 'm-normal01-nod')
+    || motions.find(m => m.name === 'm-normal13-nod')
     || motions.find(m => m.name === 'm-cool01-nod')
     || motions.find(m => m.name === 'w-normal-nod01')
     || motions.find(m => m.name === 'm-normal-nod01')
