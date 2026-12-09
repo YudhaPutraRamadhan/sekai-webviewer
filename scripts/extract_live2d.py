@@ -96,6 +96,13 @@ COSTUME_LABELS = {
     "longunit": "Unit Outfit (Long Hair)",
     "longunit_black": "Unit Outfit (Long Hair, Silhouette)",
     "unit_black": "Unit Outfit (Silhouette)",
+    "unit_black_zoom": "Unit Outfit (Silhouette, Zoom)",
+    "unit_nls": "Unit Outfit (Alt)",
+    "cloth01black": "Casual (Silhouette)",
+    "christmas": "Christmas",
+    "dc": "Stage Outfit (DC)",
+    "liondance": "Lion Dance",
+    "igs_princess": "Princess Costume",
     "black": "Silhouette",
     "april2022": "April Fools' 2022",
     "april2023": "April Fools' 2023",
@@ -103,6 +110,7 @@ COSTUME_LABELS = {
     "april2025": "April Fools' 2025",
     "april2025_school": "April Fools' 2025 (School)",
     "april2026": "April Fools' 2026",
+    "april2026_transform": "April Fools' 2026 (Transform)",
 }
 
 
