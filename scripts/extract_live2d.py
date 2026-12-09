@@ -111,6 +111,20 @@ COSTUME_LABELS = {
     "april2025_school": "April Fools' 2025 (School)",
     "april2026": "April Fools' 2026",
     "april2026_transform": "April Fools' 2026 (Transform)",
+    "april001": "April Fools' (Early)",
+    "casualblack": "Casual (Silhouette)",
+    "darkcloth001": "Casual (Dark)",
+    "darkunit": "Unit Outfit (Dark)",
+    "jc_cloth": "Junior High Casual",
+    "jccloth": "Junior High Casual",
+    "school01_02": "School Uniform (Alt)",
+    "school01_zoom": "School Uniform (Zoom)",
+    "school_back": "School Uniform (Back)",
+    "school_back02": "School Uniform (Back 2)",
+    "school_v1_back": "School Uniform v1 (Back)",
+    "culture_02": "School Festival (Alt)",
+    "culture_back": "School Festival (Back)",
+    "still_nig19": "Story Still (N25-19)",
 }
 
 
