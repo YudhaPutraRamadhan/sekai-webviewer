@@ -125,6 +125,29 @@ COSTUME_LABELS = {
     "culture_02": "School Festival (Alt)",
     "culture_back": "School Festival (Back)",
     "still_nig19": "Story Still (N25-19)",
+    # Virtual Singer Original & SEKAI variants
+    "normalblack": "Original (Silhouette)",
+    "normal_black": "Original (Silhouette)",
+    "band": "Leo/need (Band)",
+    "bandblack": "Leo/need (Band, Silhouette)",
+    "band_black": "Leo/need (Band, Silhouette)",
+    "band_april2025": "Leo/need (April Fools' 2025)",
+    "band_april2026": "Leo/need (April Fools' 2026)",
+    "idol": "MORE MORE JUMP! (Idol)",
+    "idolblack": "MORE MORE JUMP! (Idol, Silhouette)",
+    "idol_april2025": "MORE MORE JUMP! (April Fools' 2025)",
+    "idol_april2026": "MORE MORE JUMP! (April Fools' 2026)",
+    "street": "Vivid BAD SQUAD (Street)",
+    "streetblack": "Vivid BAD SQUAD (Street, Silhouette)",
+    "street_april2025": "Vivid BAD SQUAD (April Fools' 2025)",
+    "street_april2026": "Vivid BAD SQUAD (April Fools' 2026)",
+    "wonder": "Wonderlands×Showtime (Wonder)",
+    "wonderblack": "Wonderlands×Showtime (Wonder, Silhouette)",
+    "wonder_april2025": "Wonderlands×Showtime (April Fools' 2025)",
+    "wonder_april2026": "Wonderlands×Showtime (April Fools' 2026)",
+    "night": "25-ji, Nightcord de. (Night)",
+    "night_april2025": "25-ji, Nightcord de. (April Fools' 2025)",
+    "night_april2026": "25-ji, Nightcord de. (April Fools' 2026)",
 }
 
 
@@ -373,10 +396,15 @@ def describe_costume(model_key: str, char_code: str) -> tuple:
     is_v2 = model_key.startswith("v2_")
     prefix = f"v2_{char_code}_" if is_v2 else f"{char_code}_"
     suffix = model_key[len(prefix):] if model_key.startswith(prefix) else model_key
-    label = COSTUME_LABELS.get(suffix) or suffix.replace("_", " ").title()
+    is_vs = char_code[:2] in ("21", "22", "23", "24", "25", "26")
+    if is_vs and suffix == "normal":
+        label = "Original"
+    else:
+        label = COSTUME_LABELS.get(suffix) or suffix.replace("_", " ").title()
     ver = "v2" if is_v2 else "v1"
-    # Prioritize Casual, School Uniform, Unit Outfit at the top of each version group
+    # Prioritize Original, Casual, School Uniform, Unit Outfit at the top of each version group
     priority_map = {
+        "Original": "00",
         "Casual": "01",
         "School Uniform": "02",
         "Unit Outfit": "03",
