@@ -68,6 +68,25 @@ function getEntryMotions(entry) {
   return list;
 }
 
+function isMotionSupportedByModel(entry, motionName, handGroups) {
+  if (!entry || !handGroups) return true;
+  const baseHands = live2dCatalog?.motionSets?.[entry.motionBase]?.motionHands;
+  const reqHands = (baseHands && baseHands[motionName]) || entry.extraMotionHands?.[motionName];
+  if (!Array.isArray(reqHands) || reqHands.length === 0) return true;
+  for (const pid of reqHands) {
+    if (pid.startsWith('ParamHandL') && !handGroups.supportedLSet.has(pid)) return false;
+    if (pid.startsWith('ParamHandR') && !handGroups.supportedRSet.has(pid)) return false;
+  }
+  return true;
+}
+
+function getSupportedEntryMotions(entry) {
+  const all = getEntryMotions(entry);
+  const handGroups = (activeLive2DEntry?.id === entry?.id) ? live2dModel?.internalModel?._handGroups : null;
+  if (!handGroups) return all;
+  return all.filter(m => isMotionSupportedByModel(entry, m.name, handGroups));
+}
+
 function getEntryFacials(entry) {
   if (!entry) return [];
   if (Array.isArray(entry.facials)) return entry.facials;
@@ -713,7 +732,7 @@ async function loadLive2DModel(modelId) {
     live2dApp.render();
 
     if (badgeEl) {
-      const mCount = getEntryMotions(entry).length;
+      const mCount = getSupportedEntryMotions(entry).length;
       const fCount = getEntryFacials(entry).length;
       badgeEl.classList.remove('hidden');
       badgeEl.innerHTML = `
@@ -721,6 +740,7 @@ async function loadLive2DModel(modelId) {
         <div class="text-[10px] text-sky-300 font-mono">${entry.id} • ${mCount} motions • ${fCount} facials</div>
       `;
     }
+    renderLive2DPanel();
   } catch (err) {
     console.error('[Live2D] Failed to load model:', err);
   } finally {
@@ -974,7 +994,7 @@ function renderLive2DPanel() {
       return;
     }
     const isFacial = activeLive2DTab === 'facials';
-    const list = isFacial ? getEntryFacials(activeLive2DEntry) : getEntryMotions(activeLive2DEntry);
+    const list = isFacial ? getEntryFacials(activeLive2DEntry) : getSupportedEntryMotions(activeLive2DEntry);
     const searchVal = document.getElementById('live2d-panel-search')?.value.toLowerCase().trim() || '';
     const filtered = list.filter(it => !searchVal || it.name.toLowerCase().includes(searchVal));
 
