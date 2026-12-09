@@ -1,6 +1,7 @@
 // Live2D Viewer (Cubism 4 Core + PixiJS + pixi-live2d-display)
 let live2dApp = null;
 let live2dModel = null;
+let live2dLoadSeq = 0;
 let live2dCatalog = null;
 let activeLive2DEntry = null;
 let activeLive2DTab = 'models';
@@ -699,6 +700,7 @@ async function loadLive2DModel(modelId) {
   const entry = live2dCatalog.models.find(m => m.id === modelId);
   if (!entry || !live2dApp) return;
 
+  const mySeq = ++live2dLoadSeq;
   const emptyEl = document.getElementById('live2d-empty-state');
   const loadingEl = document.getElementById('live2d-loading-state');
   const badgeEl = document.getElementById('live2d-active-badge');
@@ -724,12 +726,17 @@ async function loadLive2DModel(modelId) {
       autoInteract: false,
       autoUpdate: !live2dIsPaused,
     });
+    if (mySeq !== live2dLoadSeq) {
+      model.destroy({ children: true });
+      return;
+    }
 
     live2dModel = model;
     attachLive2DFacialAndBlinkController(model);
     applyLive2DSceneSettings();
     // Apply default motion & facial instantaneously (0 fade-in) and advance 1 tick BEFORE adding to stage so T-pose never renders
     await applyDefaultLive2DMotionAndFacial(true);
+    if (mySeq !== live2dLoadSeq || live2dModel !== model) return;
     if (typeof model.update === 'function') {
       model.update(16.67);
     }
@@ -748,15 +755,19 @@ async function loadLive2DModel(modelId) {
     }
     renderLive2DPanel();
   } catch (err) {
-    console.error('[Live2D] Failed to load model:', err);
+    if (mySeq === live2dLoadSeq) {
+      console.error('[Live2D] Failed to load model:', err);
+    }
   } finally {
-    if (loadingEl) loadingEl.classList.add('hidden');
+    if (mySeq === live2dLoadSeq && loadingEl) loadingEl.classList.add('hidden');
   }
 }
 
 async function playLive2DMotionFile(kind, name, relFile, instant = false) {
-  if (!live2dModel || !activeLive2DEntry) return;
-  const url = resolveLive2DClipUrl(activeLive2DEntry, relFile);
+  const targetEntry = activeLive2DEntry;
+  const targetModel = live2dModel;
+  if (!targetModel || !targetEntry) return;
+  const url = resolveLive2DClipUrl(targetEntry, relFile);
 
   try {
     let motionJson = live2dJsonCache.get(url);
@@ -766,6 +777,7 @@ async function playLive2DMotionFile(kind, name, relFile, instant = false) {
       motionJson = await res.json();
       live2dJsonCache.set(url, motionJson);
     }
+    if (live2dModel !== targetModel || activeLive2DEntry !== targetEntry || !live2dModel?.internalModel) return;
 
     if (kind === 'facial') {
       activeFacialName = name;
