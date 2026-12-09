@@ -50,12 +50,16 @@ function resolveLive2DClipUrl(entry, relOrUrl) {
   return `${baseDir}/${relOrUrl}`;
 }
 
+function isBackFacingLive2DModel(entry) {
+  return /_back(?:\d+)?$/i.test(entry?.id || '');
+}
+
 function getEntryMotions(entry) {
   if (!entry) return [];
   if (Array.isArray(entry.motions)) return entry.motions;
   if (entry._resolvedMotions) return entry._resolvedMotions;
   const baseSet = live2dCatalog?.motionSets?.[entry.motionBase] || { motions: [] };
-  const list = [
+  let list = [
     ...(baseSet.motions || []).map(name => ({
       name,
       file: `live2d/_motions/${entry.motionBase}/motions/${name}.motion3.json`,
@@ -65,6 +69,10 @@ function getEntryMotions(entry) {
       file: `live2d/${entry.id}/motions/${name}.motion3.json`,
     })),
   ];
+  if (isBackFacingLive2DModel(entry)) {
+    const allowedBackMotions = new Set(['w-normal16-nod', 'w-normal17-nod']);
+    list = list.filter(m => allowedBackMotions.has(m.name));
+  }
   list.sort((a, b) => a.name.localeCompare(b.name));
   entry._resolvedMotions = list;
   return list;
@@ -94,7 +102,7 @@ function getEntryFacials(entry) {
   if (Array.isArray(entry.facials)) return entry.facials;
   if (entry._resolvedFacials) return entry._resolvedFacials;
   const baseSet = live2dCatalog?.motionSets?.[entry.motionBase] || { facials: [] };
-  const list = [
+  let list = [
     ...(baseSet.facials || []).map(name => ({
       name,
       file: `live2d/_motions/${entry.motionBase}/facials/${name}.motion3.json`,
@@ -104,6 +112,9 @@ function getEntryFacials(entry) {
       file: `live2d/${entry.id}/facials/${name}.motion3.json`,
     })),
   ];
+  if (isBackFacingLive2DModel(entry)) {
+    list = list.filter(f => f.name === 'face_normal_01');
+  }
   list.sort((a, b) => a.name.localeCompare(b.name));
   entry._resolvedFacials = list;
   return list;
