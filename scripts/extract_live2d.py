@@ -249,6 +249,19 @@ def pull_bundle(fmap: dict, bundle_name: str, local_path: str) -> bool:
     return os.path.exists(local_path)
 
 
+def collect_motion_required_hands(m3: dict) -> list:
+    req = []
+    for c in m3.get("Curves", []):
+        cid = c.get("Id", "")
+        if not cid.startswith("ParamHand"):
+            continue
+        segs = c.get("Segments", [])
+        vals = ([segs[1]] if len(segs) >= 2 else []) + segs[4::3]
+        if any(v > 0.5 for v in vals):
+            req.append(cid)
+    return req
+
+
 def extract_clips_from_env(env, crc_map: dict, out_dir: str) -> tuple:
     motions_dir = os.path.join(out_dir, "motions")
     facials_dir = os.path.join(out_dir, "facials")
@@ -271,6 +284,7 @@ def extract_clips_from_env(env, crc_map: dict, out_dir: str) -> tuple:
 
     motions = []
     facials = []
+    motion_hands = {}
     for cname, clip_tree in sorted(clips.items()):
         if not cname:
             continue
@@ -286,7 +300,10 @@ def extract_clips_from_env(env, crc_map: dict, out_dir: str) -> tuple:
             with open(os.path.join(motions_dir, f"{cname}.motion3.json"), "w", encoding="utf-8") as f:
                 json.dump(m3, f)
             motions.append(cname)
-    return motions, facials
+            req_h = collect_motion_required_hands(m3)
+            if req_h:
+                motion_hands[cname] = req_h
+    return motions, facials, motion_hands
 
 
 def resolve_motion_base_key(model_key: str, all_bundles: set) -> str:
@@ -342,8 +359,8 @@ def extract_shared_motion_set(fmap: dict, motion_key: str, crc_map: dict, extrac
             print(f"WARN motion bundle missing in files_list.txt: {motion_key}")
             return {"motions": [], "facials": []}
         env_a = UnityPy.load(deobfuscate(open(tmp_a, "rb").read()))
-        motions, facials = extract_clips_from_env(env_a, crc_map, out_dir)
-        res = {"motions": motions, "facials": facials}
+        motions, facials, motion_hands = extract_clips_from_env(env_a, crc_map, out_dir)
+        res = {"motions": motions, "facials": facials, "motionHands": motion_hands}
         extracted_sets[motion_key] = res
         print(f"  [MotionSet] {motion_key}: {len(motions)} motions, {len(facials)} facials")
         return res
@@ -423,11 +440,12 @@ def extract_single_model(fmap: dict, all_bundles: set, model_key: str, char_code
         motion_key = resolve_motion_base_key(model_key, all_bundles)
         base_set = extract_shared_motion_set(fmap, motion_key, crc_map, extracted_sets)
 
-        extra_m, extra_f = extract_clips_from_env(env_m, crc_map, model_dir)
+        extra_m, extra_f, extra_m_hands = extract_clips_from_env(env_m, crc_map, model_dir)
         base_m_set = set(base_set.get("motions", []))
         base_f_set = set(base_set.get("facials", []))
         # Remove duplicate clip files that are already identical in shared motionBase
         unique_extra_m = []
+        unique_extra_m_hands = {}
         for cname in extra_m:
             if cname in base_m_set:
                 dup = os.path.join(model_dir, "motions", f"{cname}.motion3.json")
@@ -435,6 +453,8 @@ def extract_single_model(fmap: dict, all_bundles: set, model_key: str, char_code
                     os.remove(dup)
             else:
                 unique_extra_m.append(cname)
+                if cname in extra_m_hands:
+                    unique_extra_m_hands[cname] = extra_m_hands[cname]
 
         unique_extra_f = []
         for cname in extra_f:
@@ -458,6 +478,7 @@ def extract_single_model(fmap: dict, all_bundles: set, model_key: str, char_code
             "model3": f"live2d/{model_key}/{model3_name}",
             "motionBase": motion_key,
             "extraMotions": unique_extra_m,
+            "extraMotionHands": unique_extra_m_hands,
             "extraFacials": unique_extra_f,
         }
     finally:
@@ -478,10 +499,43 @@ def discover_character_models(all_bundles: set, fmap: dict, char_code: str, shor
     return matched
 
 
+def refresh_motion_hands_in_catalog():
+    if not os.path.exists(CATALOG_PATH):
+        print("Catalog not found.")
+        return
+    catalog = json.load(open(CATALOG_PATH, "r", encoding="utf-8"))
+    for mbase, ms in catalog.get("motionSets", {}).items():
+        mh = {}
+        for mname in ms.get("motions", []):
+            fp = os.path.join(SHARED_MOTIONS_ROOT, mbase, "motions", f"{mname}.motion3.json")
+            if os.path.exists(fp):
+                req = collect_motion_required_hands(json.load(open(fp, "r", encoding="utf-8")))
+                if req:
+                    mh[mname] = req
+        ms["motionHands"] = mh
+    for m in catalog.get("models", []):
+        emh = {}
+        for mname in m.get("extraMotions", []):
+            fp = os.path.join(OUT_ROOT, m["id"], "motions", f"{mname}.motion3.json")
+            if os.path.exists(fp):
+                req = collect_motion_required_hands(json.load(open(fp, "r", encoding="utf-8")))
+                if req:
+                    emh[mname] = req
+        m["extraMotionHands"] = emh
+    with open(CATALOG_PATH, "w", encoding="utf-8") as f:
+        json.dump(catalog, f, ensure_ascii=False, indent=2)
+    print(f"Refreshed motionHands in {CATALOG_PATH} for {len(catalog.get('motionSets', {}))} motionSets.")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Extract Project SEKAI Live2D costumes & shared motion sets.")
     parser.add_argument("--char", default="01ichika", help="Character code (e.g. 01ichika) or 'all'.")
+    parser.add_argument("--refresh-hands", action="store_true", help="Rebuild motionHands metadata from extracted .motion3.json files without ADB.")
     args = parser.parse_args()
+
+    if args.refresh_hands:
+        refresh_motion_hands_in_catalog()
+        return
 
     fmap = load_files_map()
     all_bundles = load_bundle_names_from_device()
