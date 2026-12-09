@@ -2,6 +2,7 @@
 let live2dApp = null;
 let live2dModel = null;
 let live2dNeckPatch = null;
+let mizukiCultureCompanionCache = null;
 let live2dLoadSeq = 0;
 let live2dCatalog = null;
 let activeLive2DEntry = null;
@@ -609,60 +610,110 @@ function onWindowResizeLive2D() {
   if (live2dModel) fitLive2DModel(false);
 }
 
-function updateLive2DNeckPatch() {
-  if (!live2dNeckPatch || !live2dModel || activeLive2DEntry?.id !== '20mizuki_culture') return;
-  const core = live2dModel.internalModel?.coreModel;
-  const m = core?._model;
-  const ci = m?.canvasinfo;
-  if (!m || !ci) return;
+async function ensureMizukiCultureCompanionAssets() {
+  if (mizukiCultureCompanionCache) return mizukiCultureCompanionCache;
+  if (typeof Live2DCubismCore === 'undefined') return null;
+  const [mocRes, texT08, texT01] = await Promise.all([
+    fetch('live2d/v2_20mizuki_culture/v2_20mizuki_culture_t08.moc3'),
+    PIXI.Texture.fromURL('live2d/v2_20mizuki_culture/v2_20mizuki_culture_t08.2048/texture_00.png'),
+    PIXI.Texture.fromURL('live2d/20mizuki_culture/20mizuki_culture_t01.2048/texture_00.png'),
+  ]);
+  if (!mocRes.ok) return null;
+  const buf = await mocRes.arrayBuffer();
+  const moc = Live2DCubismCore.Moc.fromArrayBuffer(buf);
+  const compModel = Live2DCubismCore.Model.fromMoc(moc);
+  compModel.update();
+  mizukiCultureCompanionCache = { moc, compModel, texT08, texT01 };
+  return mizukiCultureCompanionCache;
+}
 
-  const drawables = m.drawables;
-  const faceIdx = drawables.ids.indexOf('face');
-  const collarIdx = drawables.ids.indexOf('ArtMesh3');
-  if (faceIdx < 0 || collarIdx < 0) return;
+async function setupMizukiCultureCompanion(model) {
+  const assets = await ensureMizukiCultureCompanionAssets();
+  const core = model?.internalModel?.coreModel;
+  const m1 = core?._model;
+  if (!assets || !core || !m1) return null;
 
-  const getBounds = (idx) => {
-    const pos = drawables.vertexPositions[idx];
-    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-    for (let i = 0; i < pos.length; i += 2) {
-      if (pos[i] < minX) minX = pos[i];
-      if (pos[i] > maxX) maxX = pos[i];
-      if (pos[i + 1] < minY) minY = pos[i + 1];
-      if (pos[i + 1] > maxY) maxY = pos[i + 1];
+  const { compModel, texT08, texT01 } = assets;
+  const paramPairs = [];
+  for (let i1 = 0; i1 < m1.parameters.count; i1++) {
+    const pid = m1.parameters.ids[i1];
+    const i2 = compModel.parameters.ids.indexOf(pid);
+    if (i2 >= 0) paramPairs.push([i1, i2]);
+  }
+  const artMesh25Idx1 = m1.drawables.ids.indexOf('ArtMesh25');
+
+  const container = new PIXI.Container();
+  const meshSpecs = [
+    { src: m1, id: 'ArtMesh25', tex: texT01 },
+    { src: compModel, id: 'ArtMesh31', tex: texT08 },
+    { src: compModel, id: 'ArtMesh57', tex: texT08 },
+    { src: compModel, id: 'ArtMesh84', tex: texT08 },
+    { src: compModel, id: 'ArtMesh56', tex: texT08 },
+    { src: compModel, id: 'ArtMesh30', tex: texT08 },
+    { src: compModel, id: 'ArtMesh11', tex: texT08 },
+    { src: compModel, id: 'ArtMesh29', tex: texT08 },
+  ];
+
+  const items = [];
+  for (const spec of meshSpecs) {
+    const dIdx = spec.src.drawables.ids.indexOf(spec.id);
+    if (dIdx < 0) continue;
+    const rawUvs = spec.src.drawables.vertexUvs[dIdx];
+    const uvs = new Float32Array(rawUvs.length);
+    for (let k = 0; k < rawUvs.length; k += 2) {
+      uvs[k] = rawUvs[k];
+      uvs[k + 1] = 1.0 - rawUvs[k + 1];
     }
-    return { minX, maxX, minY, maxY, cx: (minX + maxX) * 0.5 };
+    const indices = Uint16Array.from(spec.src.drawables.indices[dIdx]);
+    const verts = new Float32Array(rawUvs.length);
+    const mesh = new PIXI.SimpleMesh(spec.tex, verts, uvs, indices, PIXI.DRAW_MODES.TRIANGLES);
+    if (mesh.state) mesh.state.culling = false;
+    container.addChild(mesh);
+    items.push({ src: spec.src, dIdx, verts, mesh });
+  }
+  container._companionItems = items;
+
+  const origUpdate = core.update.bind(core);
+  core.update = () => {
+    origUpdate();
+    if (artMesh25Idx1 >= 0) {
+      m1.drawables.opacities[artMesh25Idx1] = 0;
+      m1.drawables.dynamicFlags[artMesh25Idx1] = 0;
+    }
+    for (let i = 0; i < paramPairs.length; i++) {
+      const pair = paramPairs[i];
+      compModel.parameters.values[pair[1]] = m1.parameters.values[pair[0]];
+    }
+    compModel.update();
   };
 
-  const fb = getBounds(faceIdx);
-  const cb = getBounds(collarIdx);
-  const ppu = ci.PixelsPerUnit || 1000;
-  const ox = ci.CanvasOriginX || 0;
-  const oy = ci.CanvasOriginY || 0;
-  const toStage = (mx, my) => live2dModel.toGlobal(new PIXI.Point(mx * ppu + ox, oy - my * ppu));
+  return container;
+}
 
-  const topCenter = toStage(fb.cx, fb.minY + 0.035);
-  const botCenter = toStage(cb.cx, cb.minY + 0.025);
-  const halfWTop = Math.abs(toStage(0.052, 0).x - toStage(0, 0).x);
-  const halfWBot = Math.abs(toStage(0.072, 0).x - toStage(0, 0).x);
+function updateLive2DNeckPatch() {
+  if (!live2dNeckPatch || !live2dModel || activeLive2DEntry?.id !== '20mizuki_culture') return;
+  const items = live2dNeckPatch._companionItems;
+  const ci = live2dModel.internalModel?.coreModel?._model?.canvasinfo;
+  if (!items || !ci) return;
 
-  live2dNeckPatch.clear();
-  live2dNeckPatch.beginFill(0xfef4e7);
-  live2dNeckPatch.moveTo(topCenter.x - halfWTop, topCenter.y);
-  live2dNeckPatch.lineTo(topCenter.x + halfWTop, topCenter.y);
-  live2dNeckPatch.lineTo(botCenter.x + halfWBot, botCenter.y);
-  live2dNeckPatch.lineTo(botCenter.x - halfWBot, botCenter.y);
-  live2dNeckPatch.closePath();
-  live2dNeckPatch.endFill();
+  const ppu = ci.PixelsPerUnit || 3000;
+  const ox = ci.CanvasOriginX || 1500;
+  const oy = ci.CanvasOriginY || 2250;
+  const p0 = live2dModel.toGlobal(new PIXI.Point(0, 0));
+  const p1 = live2dModel.toGlobal(new PIXI.Point(1, 1));
+  const sx = p1.x - p0.x;
+  const sy = p1.y - p0.y;
 
-  // Subtle chin shadow at top of neck
-  const shadowBot = toStage(fb.cx, fb.minY - 0.015);
-  live2dNeckPatch.beginFill(0xf3dfd6, 0.75);
-  live2dNeckPatch.moveTo(topCenter.x - halfWTop, topCenter.y);
-  live2dNeckPatch.lineTo(topCenter.x + halfWTop, topCenter.y);
-  live2dNeckPatch.lineTo(shadowBot.x + halfWTop * 1.05, shadowBot.y);
-  live2dNeckPatch.lineTo(shadowBot.x - halfWTop * 1.05, shadowBot.y);
-  live2dNeckPatch.closePath();
-  live2dNeckPatch.endFill();
+  for (let i = 0; i < items.length; i++) {
+    const { src, dIdx, verts, mesh } = items[i];
+    const pos = src.drawables.vertexPositions[dIdx];
+    for (let k = 0; k < pos.length; k += 2) {
+      verts[k] = p0.x + (pos[k] * ppu + ox) * sx;
+      verts[k + 1] = p0.y + (oy - pos[k + 1] * ppu) * sy;
+    }
+    const buf = mesh.geometry?.getBuffer?.('aVertexPosition');
+    if (buf) buf.update();
+  }
 }
 
 function fitLive2DModel(resetZoom = true) {
@@ -792,7 +843,7 @@ async function loadLive2DModel(modelId) {
   try {
     if (live2dNeckPatch) {
       live2dApp.stage.removeChild(live2dNeckPatch);
-      live2dNeckPatch.destroy();
+      live2dNeckPatch.destroy({ children: true, texture: false, baseTexture: false });
       live2dNeckPatch = null;
     }
     if (live2dModel) {
@@ -810,17 +861,30 @@ async function loadLive2DModel(modelId) {
       return;
     }
 
+    let companionContainer = null;
+    if (entry.id === '20mizuki_culture') {
+      companionContainer = await setupMizukiCultureCompanion(model);
+      if (mySeq !== live2dLoadSeq) {
+        if (companionContainer) companionContainer.destroy({ children: true, texture: false, baseTexture: false });
+        model.destroy({ children: true });
+        return;
+      }
+    }
+
     live2dModel = model;
     attachLive2DFacialAndBlinkController(model);
     applyLive2DSceneSettings();
     // Apply default motion & facial instantaneously (0 fade-in) and advance 1 tick BEFORE adding to stage so T-pose never renders
     await applyDefaultLive2DMotionAndFacial(true);
-    if (mySeq !== live2dLoadSeq || live2dModel !== model) return;
+    if (mySeq !== live2dLoadSeq || live2dModel !== model) {
+      if (companionContainer) companionContainer.destroy({ children: true, texture: false, baseTexture: false });
+      return;
+    }
     if (typeof model.update === 'function') {
       model.update(16.67);
     }
-    if (entry.id === '20mizuki_culture') {
-      live2dNeckPatch = new PIXI.Graphics();
+    if (companionContainer) {
+      live2dNeckPatch = companionContainer;
       live2dApp.stage.addChild(live2dNeckPatch);
     }
     live2dApp.stage.addChild(model);
