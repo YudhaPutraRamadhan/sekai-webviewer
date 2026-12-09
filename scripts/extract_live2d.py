@@ -446,7 +446,7 @@ def extract_single_model(fmap: dict, all_bundles: set, model_key: str, char_code
                     physics3_bytes = raw
             elif obj.type.name == "Texture2D":
                 d = obj.read()
-                textures[d.m_Name] = d.image
+                textures[d.m_Name.lower()] = d.image
 
         if not moc_bytes or not model3_json:
             print(f"ERR missing moc3 or model3 in {model_key}")
@@ -463,7 +463,7 @@ def extract_single_model(fmap: dict, all_bundles: set, model_key: str, char_code
                 f.write(physics3_bytes)
 
         for tex_rel in refs.get("Textures", []):
-            tex_base = os.path.splitext(os.path.basename(tex_rel))[0]
+            tex_base = os.path.splitext(os.path.basename(tex_rel))[0].lower()
             if tex_base in textures:
                 tex_out = os.path.join(model_dir, tex_rel)
                 os.makedirs(os.path.dirname(tex_out), exist_ok=True)
