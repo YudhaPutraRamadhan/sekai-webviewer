@@ -1,6 +1,7 @@
 // Live2D Viewer (Cubism 4 Core + PixiJS + pixi-live2d-display)
 let live2dApp = null;
 let live2dModel = null;
+let live2dNeckPatch = null;
 let live2dLoadSeq = 0;
 let live2dCatalog = null;
 let activeLive2DEntry = null;
@@ -574,6 +575,7 @@ async function initLive2DViewer() {
     });
 
     window.addEventListener('resize', onWindowResizeLive2D);
+    live2dApp.ticker.add(updateLive2DNeckPatch);
   } else if (live2dApp) {
     live2dApp.start();
     onWindowResizeLive2D();
@@ -594,6 +596,62 @@ function onWindowResizeLive2D() {
   const h = wrap.clientHeight || 600;
   live2dApp.renderer.resize(w, h);
   if (live2dModel) fitLive2DModel(false);
+}
+
+function updateLive2DNeckPatch() {
+  if (!live2dNeckPatch || !live2dModel || activeLive2DEntry?.id !== '20mizuki_culture') return;
+  const core = live2dModel.internalModel?.coreModel;
+  const m = core?._model;
+  const ci = m?.canvasinfo;
+  if (!m || !ci) return;
+
+  const drawables = m.drawables;
+  const faceIdx = drawables.ids.indexOf('face');
+  const collarIdx = drawables.ids.indexOf('ArtMesh3');
+  if (faceIdx < 0 || collarIdx < 0) return;
+
+  const getBounds = (idx) => {
+    const pos = drawables.vertexPositions[idx];
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    for (let i = 0; i < pos.length; i += 2) {
+      if (pos[i] < minX) minX = pos[i];
+      if (pos[i] > maxX) maxX = pos[i];
+      if (pos[i + 1] < minY) minY = pos[i + 1];
+      if (pos[i + 1] > maxY) maxY = pos[i + 1];
+    }
+    return { minX, maxX, minY, maxY, cx: (minX + maxX) * 0.5 };
+  };
+
+  const fb = getBounds(faceIdx);
+  const cb = getBounds(collarIdx);
+  const ppu = ci.PixelsPerUnit || 1000;
+  const ox = ci.CanvasOriginX || 0;
+  const oy = ci.CanvasOriginY || 0;
+  const toStage = (mx, my) => live2dModel.toGlobal(new PIXI.Point(mx * ppu + ox, oy - my * ppu));
+
+  const topCenter = toStage(fb.cx, fb.minY + 0.035);
+  const botCenter = toStage(cb.cx, cb.minY + 0.025);
+  const halfWTop = Math.abs(toStage(0.052, 0).x - toStage(0, 0).x);
+  const halfWBot = Math.abs(toStage(0.072, 0).x - toStage(0, 0).x);
+
+  live2dNeckPatch.clear();
+  live2dNeckPatch.beginFill(0xfef4e7);
+  live2dNeckPatch.moveTo(topCenter.x - halfWTop, topCenter.y);
+  live2dNeckPatch.lineTo(topCenter.x + halfWTop, topCenter.y);
+  live2dNeckPatch.lineTo(botCenter.x + halfWBot, botCenter.y);
+  live2dNeckPatch.lineTo(botCenter.x - halfWBot, botCenter.y);
+  live2dNeckPatch.closePath();
+  live2dNeckPatch.endFill();
+
+  // Subtle chin shadow at top of neck
+  const shadowBot = toStage(fb.cx, fb.minY - 0.015);
+  live2dNeckPatch.beginFill(0xf3dfd6, 0.75);
+  live2dNeckPatch.moveTo(topCenter.x - halfWTop, topCenter.y);
+  live2dNeckPatch.lineTo(topCenter.x + halfWTop, topCenter.y);
+  live2dNeckPatch.lineTo(shadowBot.x + halfWTop * 1.05, shadowBot.y);
+  live2dNeckPatch.lineTo(shadowBot.x - halfWTop * 1.05, shadowBot.y);
+  live2dNeckPatch.closePath();
+  live2dNeckPatch.endFill();
 }
 
 function fitLive2DModel(resetZoom = true) {
@@ -631,6 +689,11 @@ function setLive2DZoom(val) {
 function getDefaultLive2DMotion(entry) {
   const motions = getEntryMotions(entry);
   const id = entry?.id || '';
+  if (/_back(?:\d+)?$/i.test(id)) {
+    const mBack = motions.find(m => m.name === 'w-normal16-nod')
+      || motions.find(m => m.name === 'w-normal16-pose');
+    if (mBack) return mBack;
+  }
   if (/(?:11akito|12touya)/.test(id)) {
     const m13 = motions.find(m => m.name === 'm-normal13-nod');
     if (m13) return m13;
@@ -716,6 +779,11 @@ async function loadLive2DModel(modelId) {
   renderLive2DPanel();
 
   try {
+    if (live2dNeckPatch) {
+      live2dApp.stage.removeChild(live2dNeckPatch);
+      live2dNeckPatch.destroy();
+      live2dNeckPatch = null;
+    }
     if (live2dModel) {
       live2dApp.stage.removeChild(live2dModel);
       live2dModel.destroy({ children: true });
@@ -740,8 +808,13 @@ async function loadLive2DModel(modelId) {
     if (typeof model.update === 'function') {
       model.update(16.67);
     }
+    if (entry.id === '20mizuki_culture') {
+      live2dNeckPatch = new PIXI.Graphics();
+      live2dApp.stage.addChild(live2dNeckPatch);
+    }
     live2dApp.stage.addChild(model);
     fitLive2DModel(true);
+    updateLive2DNeckPatch();
     live2dApp.render();
 
     if (badgeEl) {
