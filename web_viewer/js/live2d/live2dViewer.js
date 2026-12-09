@@ -762,10 +762,13 @@ function getDefaultLive2DMotion(entry) {
   }
   return motions.find(m => m.name === 'w-normal01-nod')
     || motions.find(m => m.name === 'm-normal01-nod')
+    || motions.find(m => m.name === 'l-normal01-nod')
     || motions.find(m => m.name === 'm-normal13-nod')
+    || motions.find(m => m.name === 'l-normal13-nod')
     || motions.find(m => m.name === 'm-cool01-nod')
     || motions.find(m => m.name === 'w-normal-nod01')
     || motions.find(m => m.name === 'm-normal-nod01')
+    || motions.find(m => m.name === 'n-normal-nod01')
     || motions.find(m => m.name === 'c-child-nod01')
     || motions.find(m => /(?:normal01-nod|nod01)$/i.test(m.name))
     || motions.find(m => /nod/i.test(m.name))
@@ -1029,8 +1032,8 @@ function switchLive2DTab(tab) {
 }
 
 function parseMotionMeta(name) {
-  // Format A (v2): w-normal01-nod, m-cool10-pose
-  let m = name.match(/^[wmc]-(noromal|normal|cute|cool|happy|adult|pure|animal|special|child)([^-]+)-(.+)$/i);
+  // Format A (v2): w-normal01-nod, m-cool10-pose, l-normal13-nod
+  let m = name.match(/^[wmcln]-(noromal|normal|cute|cool|happy|adult|pure|animal|special|child|proud)([^-]+)-(.+)$/i);
   let moodRaw = '';
   let variant = '';
   let rawAct = '';
@@ -1040,14 +1043,14 @@ function parseMotionMeta(name) {
     variant = m[2];
     rawAct = m[3];
   } else {
-    // Format B (v1 / child): w-normal-nod01, c-child-nod01, w-adult-posenod02
-    const m1 = name.match(/^[wmc]-(noromal|normal|cute|cool|happy|adult|pure|animal|special|child)-([a-zA-Z]+)(\d+.*)$/i);
+    // Format B (v1 / child): w-normal-nod01, c-child-nod01, n-normal-nod01, w-adult-posenod02
+    const m1 = name.match(/^[wmcln]-(noromal|normal|cute|cool|happy|adult|pure|animal|special|child|proud)-([a-zA-Z]+)(\d+.*)$/i);
     if (m1) {
       moodRaw = m1[1];
       rawAct = m1[2];
       variant = m1[3];
     } else {
-      return { mood: 'Other', action: 'Other', code: name.replace(/^[wmc]-/, '') };
+      return { mood: 'Other', action: 'Other', code: name.replace(/^[wmcln]-/, '') };
     }
   }
 
