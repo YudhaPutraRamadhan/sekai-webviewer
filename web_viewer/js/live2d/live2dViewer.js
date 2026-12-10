@@ -27,6 +27,7 @@ let live2dDragOffset = { x: 0, y: 0 };
 let activeLive2DUnit = 'All';
 let activeLive2DChar = null;
 let live2dLeftPanelOpen = true;
+let live2dCenterRaf = 0;
 let activeLive2DMood = 'Normal';
 let live2dLoopMotion = false;
 const live2dJsonCache = new Map();
@@ -478,11 +479,41 @@ function getModelCharacterName(m) {
   return m?.character || (m?.name || '').split('(')[0].trim() || m?.id || '';
 }
 
+function getLive2DStageCenterX(w) {
+  const isDesktop = typeof window !== 'undefined' && window.innerWidth >= 768;
+  return (isDesktop && live2dLeftPanelOpen) ? (w + 256) / 2 : w / 2;
+}
+
+function animateLive2DModelX(targetX, duration = 300) {
+  if (!live2dModel) return;
+  if (live2dCenterRaf) cancelAnimationFrame(live2dCenterRaf);
+  const startX = live2dModel.x;
+  const delta = targetX - startX;
+  if (Math.abs(delta) < 0.5) {
+    live2dModel.x = targetX;
+    return;
+  }
+  const t0 = performance.now();
+  const step = (now) => {
+    if (!live2dModel) return;
+    const p = Math.min(1, (now - t0) / duration);
+    const ease = 1 - Math.pow(1 - p, 3);
+    live2dModel.x = startX + delta * ease;
+    if (p < 1) {
+      live2dCenterRaf = requestAnimationFrame(step);
+    } else {
+      live2dCenterRaf = 0;
+    }
+  };
+  live2dCenterRaf = requestAnimationFrame(step);
+}
+
 function toggleLive2DLeftPanel() {
   live2dLeftPanelOpen = !live2dLeftPanelOpen;
   const panel = document.getElementById('live2d-left-panel');
   const openBtn = document.getElementById('btn-live2d-open-chars');
   const hud = document.getElementById('live2d-overlay-hud');
+  const controls = document.getElementById('live2d-stage-controls');
   if (panel) {
     panel.classList.toggle('-translate-x-full', !live2dLeftPanelOpen);
     panel.classList.toggle('opacity-0', !live2dLeftPanelOpen);
@@ -495,7 +526,15 @@ function toggleLive2DLeftPanel() {
     hud.classList.toggle('md:left-[17rem]', live2dLeftPanelOpen);
     hud.classList.toggle('md:left-4', !live2dLeftPanelOpen);
   }
+  if (controls) {
+    controls.classList.toggle('md:left-[calc(50%+8rem)]', live2dLeftPanelOpen);
+    controls.classList.toggle('md:left-1/2', !live2dLeftPanelOpen);
+  }
   if (openBtn) openBtn.classList.toggle('hidden', live2dLeftPanelOpen);
+  const wrap = document.getElementById('live2d-canvas-wrap');
+  if (wrap && live2dModel) {
+    animateLive2DModelX(getLive2DStageCenterX(wrap.clientWidth || 800), 300);
+  }
 }
 
 function renderLive2DLeftPanel() {
@@ -640,7 +679,8 @@ async function initLive2DViewer() {
       if (live2dModel && live2dLookAtCursor && currentSection === 'live2d') {
         const rect = canvas.getBoundingClientRect();
         if (rect.width > 0 && rect.height > 0) {
-          const inside = e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom;
+          const overUi = e.target?.closest?.('#live2d-left-panel, #live2d-stage-controls, #live2d-overlay-hud');
+          const inside = !overUi && e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom;
           const fc = live2dModel.internalModel?.focusController;
           if (!inside) {
             if (fc && typeof fc.focus === 'function') fc.focus(0, 0);
@@ -833,7 +873,7 @@ function fitLive2DModel(resetZoom = true) {
   const scale = live2dBaseScale * live2dZoom;
   live2dModel.scale.set(scale);
   live2dModel.anchor.set(0.5, 0.5);
-  live2dModel.x = w / 2;
+  live2dModel.x = getLive2DStageCenterX(w);
   live2dModel.y = h * 0.52;
   const slider = document.getElementById('live2d-zoom-slider');
   const lbl = document.getElementById('live2d-zoom-label');
