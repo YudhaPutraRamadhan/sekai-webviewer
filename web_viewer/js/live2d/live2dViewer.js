@@ -482,9 +482,20 @@ function toggleLive2DLeftPanel() {
   live2dLeftPanelOpen = !live2dLeftPanelOpen;
   const panel = document.getElementById('live2d-left-panel');
   const openBtn = document.getElementById('btn-live2d-open-chars');
-  if (panel) panel.classList.toggle('hidden', !live2dLeftPanelOpen);
+  const hud = document.getElementById('live2d-overlay-hud');
+  if (panel) {
+    panel.classList.toggle('-translate-x-full', !live2dLeftPanelOpen);
+    panel.classList.toggle('opacity-0', !live2dLeftPanelOpen);
+    panel.classList.toggle('pointer-events-none', !live2dLeftPanelOpen);
+    panel.classList.toggle('max-md:hidden', !live2dLeftPanelOpen);
+    panel.classList.toggle('translate-x-0', live2dLeftPanelOpen);
+    panel.classList.toggle('opacity-100', live2dLeftPanelOpen);
+  }
+  if (hud) {
+    hud.classList.toggle('md:left-[17rem]', live2dLeftPanelOpen);
+    hud.classList.toggle('md:left-4', !live2dLeftPanelOpen);
+  }
   if (openBtn) openBtn.classList.toggle('hidden', live2dLeftPanelOpen);
-  setTimeout(() => onWindowResizeLive2D(), 50);
 }
 
 function renderLive2DLeftPanel() {
@@ -662,6 +673,32 @@ async function initLive2DViewer() {
 
   renderLive2DLeftPanel();
   renderLive2DPanel();
+
+  // Restore Live2D state from URL only on non-reload direct link (state.js clears query on reload)
+  if (!activeLive2DEntry && live2dCatalog?.models) {
+    const params = new URLSearchParams(window.location.search);
+    const urlScene = params.get('scene');
+    if (urlScene && live2dScenes) {
+      const sc = live2dScenes.find(s => s.id === urlScene);
+      if (sc) {
+        live2dBgScene = sc;
+        applyLive2DSceneSettings();
+      }
+    }
+    const urlModelId = params.get('model');
+    if (urlModelId) {
+      const entry = live2dCatalog.models.find(m => m.id === urlModelId);
+      if (entry) {
+        activeLive2DUnit = entry.unit || 'All';
+        activeLive2DChar = getModelCharacterName(entry);
+        renderLive2DLeftPanel();
+        loadLive2DModel(entry.id, {
+          motion: params.get('motion') || '',
+          facial: params.get('facial') || '',
+        });
+      }
+    }
+  }
 }
 
 function pauseLive2DLoop() {
@@ -890,7 +927,7 @@ function toggleLive2DPlayPause() {
   }
 }
 
-async function loadLive2DModel(modelId) {
+async function loadLive2DModel(modelId, urlRestore = null) {
   if (!live2dCatalog || !live2dCatalog.models) return;
   const entry = live2dCatalog.models.find(m => m.id === modelId);
   if (!entry || !live2dApp) return;
@@ -944,8 +981,16 @@ async function loadLive2DModel(modelId) {
     live2dModel = model;
     attachLive2DFacialAndBlinkController(model);
     applyLive2DSceneSettings();
-    // Apply default motion & facial instantaneously (0 fade-in) and advance 1 tick BEFORE adding to stage so T-pose never renders
+    // Apply default (or URL-restored) motion & facial instantaneously (0 fade-in) and advance 1 tick BEFORE adding to stage
     await applyDefaultLive2DMotionAndFacial(true);
+    if (urlRestore?.motion) {
+      const mItem = getSupportedEntryMotions(entry).find(m => m.name === urlRestore.motion);
+      if (mItem) await playLive2DMotionFile('motion', mItem.name, mItem.file, true);
+    }
+    if (urlRestore?.facial) {
+      const fItem = getEntryFacials(entry).find(f => f.name === urlRestore.facial);
+      if (fItem) await playLive2DMotionFile('facial', fItem.name, fItem.file, true);
+    }
     if (mySeq !== live2dLoadSeq || live2dModel !== model) {
       if (companionContainer) companionContainer.destroy({ children: true, texture: false, baseTexture: false });
       return;
@@ -972,6 +1017,7 @@ async function loadLive2DModel(modelId) {
       `;
     }
     renderLive2DPanel();
+    syncLive2DUrlState();
   } catch (err) {
     if (mySeq === live2dLoadSeq) {
       console.error('[Live2D] Failed to load model:', err);
@@ -1029,6 +1075,7 @@ async function playLive2DMotionFile(kind, name, relFile, instant = false) {
     }
     if (live2dIsPaused) toggleLive2DPlayPause();
     renderLive2DPanel();
+    if (!instant) syncLive2DUrlState();
   } catch (e) {
     console.error('[Live2D] Failed to play motion:', e);
   }
@@ -1047,6 +1094,32 @@ function stopLive2DMotions() {
   activeFacialName = '';
   renderLive2DLeftPanel();
   renderLive2DPanel();
+
+  // Restore Live2D state from URL only on non-reload direct link (state.js clears query on reload)
+  if (!activeLive2DEntry && live2dCatalog?.models) {
+    const params = new URLSearchParams(window.location.search);
+    const urlScene = params.get('scene');
+    if (urlScene && live2dScenes) {
+      const sc = live2dScenes.find(s => s.id === urlScene);
+      if (sc) {
+        live2dBgScene = sc;
+        applyLive2DSceneSettings();
+      }
+    }
+    const urlModelId = params.get('model');
+    if (urlModelId) {
+      const entry = live2dCatalog.models.find(m => m.id === urlModelId);
+      if (entry) {
+        activeLive2DUnit = entry.unit || 'All';
+        activeLive2DChar = getModelCharacterName(entry);
+        renderLive2DLeftPanel();
+        loadLive2DModel(entry.id, {
+          motion: params.get('motion') || '',
+          facial: params.get('facial') || '',
+        });
+      }
+    }
+  }
 }
 
 function setLive2DLookAtCursor(enabled) {
@@ -1080,10 +1153,23 @@ function applyLive2DSceneSettings() {
   }
 }
 
+function syncLive2DUrlState() {
+  if (typeof window === 'undefined' || !window.history || !window.history.replaceState) return;
+  if (currentSection !== 'live2d') return;
+  const params = new URLSearchParams();
+  params.set('section', 'live2d');
+  if (activeLive2DEntry?.id) params.set('model', activeLive2DEntry.id);
+  if (activeMotionName) params.set('motion', activeMotionName);
+  if (activeFacialName) params.set('facial', activeFacialName);
+  if (live2dBgScene?.id) params.set('scene', live2dBgScene.id);
+  window.history.replaceState(null, '', `${window.location.pathname}?${params.toString()}`);
+}
+
 function setLive2DBackground(hex) {
   live2dBgColor = hex;
   live2dBgScene = null;
   applyLive2DSceneSettings();
+  syncLive2DUrlState();
   if (activeLive2DTab === 'scene') renderLive2DPanel();
 }
 
@@ -1094,6 +1180,7 @@ function setLive2DBackgroundScene(sceneId) {
     live2dBgScene = (live2dScenes || []).find(s => s.id === sceneId) || null;
   }
   applyLive2DSceneSettings();
+  syncLive2DUrlState();
   if (activeLive2DTab === 'scene') renderLive2DPanel();
 }
 
@@ -1145,6 +1232,32 @@ function switchLive2DTab(tab) {
   });
   renderLive2DLeftPanel();
   renderLive2DPanel();
+
+  // Restore Live2D state from URL only on non-reload direct link (state.js clears query on reload)
+  if (!activeLive2DEntry && live2dCatalog?.models) {
+    const params = new URLSearchParams(window.location.search);
+    const urlScene = params.get('scene');
+    if (urlScene && live2dScenes) {
+      const sc = live2dScenes.find(s => s.id === urlScene);
+      if (sc) {
+        live2dBgScene = sc;
+        applyLive2DSceneSettings();
+      }
+    }
+    const urlModelId = params.get('model');
+    if (urlModelId) {
+      const entry = live2dCatalog.models.find(m => m.id === urlModelId);
+      if (entry) {
+        activeLive2DUnit = entry.unit || 'All';
+        activeLive2DChar = getModelCharacterName(entry);
+        renderLive2DLeftPanel();
+        loadLive2DModel(entry.id, {
+          motion: params.get('motion') || '',
+          facial: params.get('facial') || '',
+        });
+      }
+    }
+  }
 }
 
 function parseMotionMeta(name) {
