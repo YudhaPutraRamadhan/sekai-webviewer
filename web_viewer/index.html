@@ -527,7 +527,7 @@
         </div>
 
         <!-- Empty State -->
-        <div id="live2d-empty-state" class="pointer-events-none absolute inset-0 flex items-center justify-center z-10">
+        <div id="live2d-empty-state" class="pointer-events-none absolute inset-0 md:pl-64 flex items-center justify-center z-10 transition-all duration-300 ease-out">
           <div class="px-6 py-4 rounded-2xl bg-slate-900/85 border border-slate-700/80 text-center shadow-xl backdrop-blur-sm max-w-xs">
             <div class="text-sm font-bold text-white">Live2D Viewer</div>
             <div class="text-xs text-slate-400 mt-1">Pilih karakter di panel kiri untuk memuat Live2D, motion, dan facial.</div>
@@ -535,7 +535,7 @@
         </div>
 
         <!-- Loading State -->
-        <div id="live2d-loading-state" class="hidden pointer-events-none absolute inset-0 flex items-center justify-center z-20 bg-slate-950/50 backdrop-blur-xs">
+        <div id="live2d-loading-state" class="hidden pointer-events-none absolute inset-0 md:pl-64 flex items-center justify-center z-20 bg-slate-950/50 backdrop-blur-xs transition-all duration-300 ease-out">
           <div class="px-5 py-3 rounded-xl bg-slate-900 border border-sky-500/40 text-xs font-semibold text-sky-300 shadow-xl">
             Memuat model Live2D...
           </div>
@@ -883,7 +883,7 @@
   <script src="js/navigation.js?v=3"></script>
   <script src="js/galleries/cardsAndStamps.js?v=6"></script>
   <script src="js/musicPlayer.js?v=6"></script>
-  <script src="js/live2d/live2dViewer.js?v=24"></script>
+  <script src="js/live2d/live2dViewer.js?v=25"></script>
   <script src="js/app.js?v=5"></script>
 </body>
 </html>

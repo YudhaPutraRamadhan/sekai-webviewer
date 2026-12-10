@@ -530,6 +530,13 @@ function toggleLive2DLeftPanel() {
     controls.classList.toggle('md:left-[calc(50%+8rem)]', live2dLeftPanelOpen);
     controls.classList.toggle('md:left-1/2', !live2dLeftPanelOpen);
   }
+  ['live2d-empty-state', 'live2d-loading-state'].forEach(eid => {
+    const el = document.getElementById(eid);
+    if (el) {
+      el.classList.toggle('md:pl-64', live2dLeftPanelOpen);
+      el.classList.toggle('md:pl-0', !live2dLeftPanelOpen);
+    }
+  });
   if (openBtn) openBtn.classList.toggle('hidden', live2dLeftPanelOpen);
   const wrap = document.getElementById('live2d-canvas-wrap');
   if (wrap && live2dModel) {
