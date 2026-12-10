@@ -2,6 +2,7 @@
 function syncUrlState() {
   if (typeof window === 'undefined' || !window.history || !window.history.replaceState) return;
   const params = new URLSearchParams(window.location.search);
+  ['section', 'model', 'motion', 'facial', 'scene'].forEach(k => params.delete(k));
   if (activeMySekaiCode) params.set('char', activeMySekaiCode);
   if (currentAnimNameMySekai) params.set('anim', currentAnimNameMySekai);
   if (currentMood) params.set('eye', currentMood);

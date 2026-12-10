@@ -134,5 +134,10 @@ function animate() {
 window.addEventListener('DOMContentLoaded', () => {
   initMySekaiThree();
   if (typeof initMusicPlayer === 'function') initMusicPlayer();
+  const params = new URLSearchParams(window.location.search);
+  const urlSec = params.get('section');
+  if (urlSec === 'live2d' || params.get('model')) {
+    if (typeof switchSection === 'function') switchSection('live2d');
+  }
   animate();
 });

@@ -1,4 +1,14 @@
 // Shared Application & 3D Engine State
+// Clear URL query params on page refresh (F5 / Reload) so MySEKAI & Live2D start fresh without a pre-selected model
+(function clearUrlStateOnReload() {
+  if (typeof window === 'undefined' || !window.history || !window.history.replaceState) return;
+  const navEntry = performance.getEntriesByType?.('navigation')?.[0];
+  const isReload = navEntry ? navEntry.type === 'reload' : (performance.navigation?.type === 1);
+  if (isReload && window.location.search) {
+    window.history.replaceState(null, '', window.location.pathname);
+  }
+})();
+
 // Active Section State
 let currentSection = 'mysekai';
 
