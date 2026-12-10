@@ -18,6 +18,10 @@ let live2dAutoBreath = true;
 let live2dLookAtCursor = true;
 let live2dPhysicsEnabled = true;
 let live2dBgColor = '#0b0e17';
+let live2dScenes = null;
+let live2dBgScene = null;
+let activeLive2DSceneCategory = 'All';
+let activeLive2DFacialGroup = 'All';
 let live2dDragging = false;
 let live2dDragOffset = { x: 0, y: 0 };
 let activeLive2DUnit = 'All';
@@ -442,6 +446,34 @@ const LIVE2D_UNIT_LABELS = {
   Virtual_Singer: 'V.Singer',
 };
 
+const LIVE2D_UNIT_STYLES = {
+  Leo_need: { bg: 'bg-blue-500/15', border: 'border-blue-500/50', text: 'text-blue-300', pill: 'bg-blue-600 text-white', ring: 'ring-blue-400/60', logo: 'live2d/_icons/unit_ln.png' },
+  More_More_Jump: { bg: 'bg-emerald-500/15', border: 'border-emerald-500/50', text: 'text-emerald-300', pill: 'bg-emerald-600 text-white', ring: 'ring-emerald-400/60', logo: 'live2d/_icons/unit_mmj.png' },
+  Vivid_Bad_Squad: { bg: 'bg-rose-500/15', border: 'border-rose-500/50', text: 'text-rose-300', pill: 'bg-rose-600 text-white', ring: 'ring-rose-400/60', logo: 'live2d/_icons/unit_vbs.png' },
+  Wonderlands_Showtime: { bg: 'bg-amber-500/15', border: 'border-amber-500/50', text: 'text-amber-300', pill: 'bg-amber-500 text-slate-950', ring: 'ring-amber-400/60', logo: 'live2d/_icons/unit_wxs.png' },
+  Nightcord_25ji: { bg: 'bg-purple-500/15', border: 'border-purple-500/50', text: 'text-purple-300', pill: 'bg-purple-600 text-white', ring: 'ring-purple-400/60', logo: 'live2d/_icons/unit_25ji.png' },
+  Virtual_Singer: { bg: 'bg-cyan-500/15', border: 'border-cyan-500/50', text: 'text-cyan-300', pill: 'bg-cyan-500 text-slate-950', ring: 'ring-cyan-400/60', logo: 'live2d/_icons/unit_vs.png' },
+};
+
+const LIVE2D_CHAR_ID_BY_SLUG = {
+  ichika: 1, saki: 2, honami: 3, shiho: 4,
+  minori: 5, haruka: 6, airi: 7, shizuku: 8,
+  kohane: 9, an: 10, akito: 11, touya: 12,
+  tsukasa: 13, emu: 14, nene: 15, rui: 16,
+  kanade: 17, mafuyu: 18, ena: 19, mizuki: 20,
+  miku: 21, rin: 22, len: 23, luka: 24, meiko: 25, kaito: 26,
+};
+
+function getLive2DCharacterPortraitUrl(entry) {
+  const id = entry?.id || '';
+  const numMatch = id.match(/^(?:v2_)?(\d{2})[a-z]+_/i);
+  if (numMatch) return `live2d/_icons/chr_${numMatch[1]}.png`;
+  for (const [slug, num] of Object.entries(LIVE2D_CHAR_ID_BY_SLUG)) {
+    if (id.toLowerCase().includes(slug)) return `live2d/_icons/chr_${String(num).padStart(2, '0')}.png`;
+  }
+  return '';
+}
+
 function getModelCharacterName(m) {
   return m?.character || (m?.name || '').split('(')[0].trim() || m?.id || '';
 }
@@ -467,10 +499,14 @@ function renderLive2DLeftPanel() {
     const cnt = new Set(unitModels.map(m => getModelCharacterName(m))).size;
     const btn = document.createElement('button');
     const isActive = activeLive2DUnit === uKey;
-    btn.className = `px-2 py-1 rounded-lg text-[10px] font-bold transition-all ${
-      isActive ? 'bg-sky-600 text-white' : 'bg-slate-800/80 text-slate-400 hover:text-white'
+    const uStyle = LIVE2D_UNIT_STYLES[uKey];
+    btn.className = `px-2 py-1 rounded-lg text-[10px] font-bold transition-all flex items-center gap-1 ${
+      isActive
+        ? (uStyle ? `${uStyle.pill} shadow-sm` : 'bg-sky-600 text-white shadow-sm')
+        : 'bg-slate-800/80 text-slate-400 hover:text-white border border-slate-800'
     }`;
-    btn.textContent = `${label}${cnt ? ` (${cnt})` : ''}`;
+    const logoHtml = uStyle ? `<img src="${uStyle.logo}" alt="" class="w-3.5 h-3.5 object-contain shrink-0" />` : '';
+    btn.innerHTML = `${logoHtml}<span>${label}${cnt ? ` (${cnt})` : ''}</span>`;
     btn.onclick = () => {
       activeLive2DUnit = uKey;
       activeLive2DChar = null;
@@ -496,9 +532,13 @@ function renderLive2DLeftPanel() {
 
   charMap.forEach((info, cname) => {
     const isSelected = activeLive2DChar === cname;
+    const uStyle = LIVE2D_UNIT_STYLES[info.unit] || { bg: 'bg-sky-500/15', border: 'border-sky-500/50', text: 'text-sky-300', ring: 'ring-sky-400/50', logo: '' };
+    const portraitUrl = getLive2DCharacterPortraitUrl(info.models[0]);
     const btn = document.createElement('button');
-    btn.className = `w-full text-left p-2.5 rounded-xl border transition-all flex items-center gap-2.5 ${
-      isSelected ? 'bg-sky-500/15 border-sky-500/60 text-white' : 'bg-slate-900/50 border-slate-800 hover:bg-slate-800/60 text-slate-300'
+    btn.className = `w-full text-left p-2 rounded-xl border transition-all flex items-center gap-2.5 ${
+      isSelected
+        ? `${uStyle.bg} ${uStyle.border} text-white shadow-md`
+        : 'bg-slate-900/50 border-slate-800 hover:bg-slate-800/70 hover:border-slate-700 text-slate-300'
     }`;
     btn.onclick = () => {
       activeLive2DChar = cname;
@@ -508,11 +548,20 @@ function renderLive2DLeftPanel() {
         loadLive2DModel(info.models[0].id);
       }
     };
+    const avatarHtml = portraitUrl
+      ? `<div class="w-10 h-10 rounded-full overflow-hidden ring-2 ${isSelected ? uStyle.ring : 'ring-slate-700'} bg-slate-950 shrink-0">
+           <img src="${portraitUrl}" alt="${cname}" class="w-full h-full object-cover object-top scale-110" />
+         </div>`
+      : `<div class="w-10 h-10 rounded-full ${uStyle.bg} ${uStyle.text} flex items-center justify-center font-bold text-xs shrink-0">${cname[0] || '?'}</div>`;
+    const unitBadgeLogo = uStyle.logo ? `<img src="${uStyle.logo}" alt="" class="w-3.5 h-3.5 object-contain inline-block shrink-0" />` : '';
     btn.innerHTML = `
-      <div class="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-300 flex items-center justify-center font-bold text-xs shrink-0">${cname[0] || '?'}</div>
+      ${avatarHtml}
       <div class="min-w-0 flex-1">
-        <div class="text-xs font-bold truncate">${cname}</div>
-        <div class="text-[10px] text-slate-400">${LIVE2D_UNIT_LABELS[info.unit] || info.unit} • ${info.models.length} kostum</div>
+        <div class="text-xs font-bold truncate ${isSelected ? 'text-white' : 'text-slate-100'}">${cname}</div>
+        <div class="text-[10px] ${uStyle.text} flex items-center gap-1 mt-0.5">
+          ${unitBadgeLogo}
+          <span class="truncate">${LIVE2D_UNIT_LABELS[info.unit] || info.unit} • ${info.models.length} kostum</span>
+        </div>
       </div>
     `;
     listEl.appendChild(btn);
@@ -526,6 +575,17 @@ async function initLive2DViewer() {
       if (res.ok) live2dCatalog = await res.json();
     } catch (e) {
       console.warn('[Live2D] Failed to load live2d_catalog.json:', e);
+    }
+  }
+  if (!live2dScenes) {
+    try {
+      const sres = await fetch(`live2d_scenes.json?v=${Date.now()}`);
+      if (sres.ok) {
+        const sdata = await sres.json();
+        live2dScenes = sdata?.scenes || [];
+      }
+    } catch (e) {
+      console.warn('[Live2D] Failed to load live2d_scenes.json:', e);
     }
   }
 
@@ -998,7 +1058,17 @@ function setLive2DLookAtCursor(enabled) {
 
 function applyLive2DSceneSettings() {
   const wrap = document.getElementById('live2d-canvas-wrap');
-  if (wrap) wrap.style.backgroundColor = live2dBgColor;
+  if (wrap) {
+    wrap.style.backgroundColor = live2dBgColor;
+    if (live2dBgScene) {
+      wrap.style.backgroundImage = `url('${live2dBgScene.file}')`;
+      wrap.style.backgroundSize = 'cover';
+      wrap.style.backgroundPosition = 'center';
+      wrap.style.backgroundRepeat = 'no-repeat';
+    } else {
+      wrap.style.backgroundImage = 'none';
+    }
+  }
   if (!live2dModel || !live2dModel.internalModel) return;
   const im = live2dModel.internalModel;
   im.eyeBlink = undefined;
@@ -1012,17 +1082,56 @@ function applyLive2DSceneSettings() {
 
 function setLive2DBackground(hex) {
   live2dBgColor = hex;
+  live2dBgScene = null;
   applyLive2DSceneSettings();
+  if (activeLive2DTab === 'scene') renderLive2DPanel();
+}
+
+function setLive2DBackgroundScene(sceneId) {
+  if (!sceneId) {
+    live2dBgScene = null;
+  } else {
+    live2dBgScene = (live2dScenes || []).find(s => s.id === sceneId) || null;
+  }
+  applyLive2DSceneSettings();
+  if (activeLive2DTab === 'scene') renderLive2DPanel();
 }
 
 function captureLive2DSnapshot() {
   if (!live2dApp || !live2dModel) return;
   live2dApp.render();
-  const url = live2dApp.view.toDataURL('image/png');
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `${activeLive2DEntry?.id || 'live2d'}_snapshot.png`;
-  a.click();
+  const fg = live2dApp.view;
+  const out = document.createElement('canvas');
+  out.width = fg.width;
+  out.height = fg.height;
+  const ctx = out.getContext('2d');
+  const finish = () => {
+    ctx.drawImage(fg, 0, 0);
+    const a = document.createElement('a');
+    a.href = out.toDataURL('image/png');
+    a.download = `${activeLive2DEntry?.id || 'live2d'}_snapshot.png`;
+    a.click();
+  };
+  if (live2dBgScene) {
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.max(out.width / img.width, out.height / img.height);
+      const dw = img.width * scale;
+      const dh = img.height * scale;
+      ctx.drawImage(img, (out.width - dw) / 2, (out.height - dh) / 2, dw, dh);
+      finish();
+    };
+    img.onerror = () => {
+      ctx.fillStyle = live2dBgColor;
+      ctx.fillRect(0, 0, out.width, out.height);
+      finish();
+    };
+    img.src = live2dBgScene.file;
+  } else {
+    ctx.fillStyle = live2dBgColor;
+    ctx.fillRect(0, 0, out.width, out.height);
+    finish();
+  }
 }
 
 function switchLive2DTab(tab) {
@@ -1114,6 +1223,20 @@ function formatFacialLabel(name) {
   return name.replace(/^face_/, '');
 }
 
+function classifyFacialGroup(name) {
+  const clean = name.replace(/^face_(?:(?:band|idol|street|wonder|night)_)?/i, '').toLowerCase();
+  if (/^(?:nhi)?normal|default/.test(clean)) return 'Normal';
+  if (/closeeye|sleep|breath|calm/.test(clean)) return 'Close Eye';
+  if (/smile|happy|glad|wink|sparkling|kirakira|laugh|joy|grin/.test(clean)) return 'Smile';
+  if (/sad|cry|tear|regret|lonely|gloom|depress|osad/.test(clean)) return 'Sad & Cry';
+  if (/angry|mad|annoy|hate|disgust|sharp|glare/.test(clean)) return 'Angry';
+  if (/surprise|shock|amaze|beamazed|scared|fear|panic|^e_/.test(clean)) return 'Surprise';
+  if (/blush|shy|embarrass|nervous/.test(clean)) return 'Blushed';
+  if (/trouble|sweat|sigh|bother|worry|shadow|guruguru|lookaway|lookdown/.test(clean)) return 'Trouble';
+  if (/eat|smallmouth|open|scream|sing|play|purpose|delicious/.test(clean)) return 'Mouth & Eat';
+  return 'Other';
+}
+
 function renderLive2DPanel() {
   const body = document.getElementById('live2d-panel-body');
   if (!body) return;
@@ -1175,27 +1298,71 @@ function renderLive2DPanel() {
     const filtered = list.filter(it => !searchVal || it.name.toLowerCase().includes(searchVal));
 
     if (isFacial) {
-      const stopBtn = document.createElement('button');
-      stopBtn.id = 'btn-live2d-reset-facial';
-      stopBtn.className = 'w-full mb-3 py-1.5 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300 border border-slate-700 flex items-center justify-center gap-1.5';
-      stopBtn.textContent = 'Reset Facial (normal_01)';
-      stopBtn.onclick = () => resetLive2DFacial(false);
-      body.appendChild(stopBtn);
+      const topControls = document.createElement('div');
+      topControls.className = 'space-y-2.5 pb-2 border-b border-slate-800';
+      topControls.innerHTML = `
+        <button id="btn-live2d-reset-facial" onclick="resetLive2DFacial(false)" class="w-full py-1.5 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300 border border-slate-700 flex items-center justify-center gap-1.5">Reset Facial (normal_01)</button>
+      `;
 
-      const grid = document.createElement('div');
-      grid.className = 'grid grid-cols-2 gap-1.5';
-      filtered.forEach(it => {
-        const active = activeFacialName === it.name;
-        const b = document.createElement('button');
-        b.className = `px-2.5 py-1.5 rounded-lg text-[11px] font-medium truncate border text-left transition-all ${
-          active ? 'bg-pink-600/25 border-pink-500 text-white' : 'bg-slate-900/60 border-slate-800 text-slate-300 hover:border-slate-600'
-        }`;
-        b.title = it.name;
-        b.textContent = formatFacialLabel(it.name);
-        b.onclick = () => playLive2DMotionFile('facial', it.name, it.file);
-        grid.appendChild(b);
+      const parsedFacials = filtered.map(it => ({ ...it, group: classifyFacialGroup(it.name) }));
+      const fCounts = { All: parsedFacials.length };
+      parsedFacials.forEach(it => {
+        fCounts[it.group] = (fCounts[it.group] || 0) + 1;
       });
-      body.appendChild(grid);
+      if (activeLive2DFacialGroup !== 'All' && !fCounts[activeLive2DFacialGroup]) {
+        activeLive2DFacialGroup = 'All';
+      }
+
+      const fBar = document.createElement('div');
+      fBar.className = 'flex items-center gap-1 overflow-x-auto pb-1';
+      const fOrder = ['All', 'Normal', 'Smile', 'Close Eye', 'Sad & Cry', 'Angry', 'Surprise', 'Blushed', 'Trouble', 'Mouth & Eat', 'Other'];
+      fOrder.filter(g => fCounts[g]).forEach(grp => {
+        const fb = document.createElement('button');
+        const isG = activeLive2DFacialGroup === grp;
+        fb.className = `px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap transition-all ${
+          isG ? 'bg-pink-500 text-white shadow-sm' : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700'
+        }`;
+        fb.textContent = `${grp === 'All' ? 'Semua' : grp} ${fCounts[grp]}`;
+        fb.onclick = () => {
+          activeLive2DFacialGroup = grp;
+          renderLive2DPanel();
+        };
+        fBar.appendChild(fb);
+      });
+      topControls.appendChild(fBar);
+      body.appendChild(topControls);
+
+      const scopedFacials = activeLive2DFacialGroup === 'All'
+        ? parsedFacials
+        : parsedFacials.filter(it => it.group === activeLive2DFacialGroup);
+      const fGroups = {};
+      scopedFacials.forEach(it => {
+        if (!fGroups[it.group]) fGroups[it.group] = [];
+        fGroups[it.group].push(it);
+      });
+
+      fOrder.filter(g => g !== 'All' && fGroups[g]).forEach(grp => {
+        const items = fGroups[grp];
+        const header = document.createElement('div');
+        header.className = 'text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-3 mb-1.5';
+        header.textContent = `${grp} (${items.length})`;
+        body.appendChild(header);
+
+        const grid = document.createElement('div');
+        grid.className = 'grid grid-cols-2 gap-1.5';
+        items.forEach(it => {
+          const active = activeFacialName === it.name;
+          const b = document.createElement('button');
+          b.className = `px-2.5 py-1.5 rounded-lg text-[11px] font-medium truncate border text-left transition-all ${
+            active ? 'bg-pink-600/25 border-pink-500 text-white' : 'bg-slate-900/60 border-slate-800 text-slate-300 hover:border-slate-600'
+          }`;
+          b.title = it.name;
+          b.textContent = formatFacialLabel(it.name);
+          b.onclick = () => playLive2DMotionFile('facial', it.name, it.file);
+          grid.appendChild(b);
+        });
+        body.appendChild(grid);
+      });
     } else {
       // Loop toggle + Mood filter chips
       const topControls = document.createElement('div');
@@ -1278,6 +1445,37 @@ function renderLive2DPanel() {
   }
 
   if (activeLive2DTab === 'scene') {
+    const searchVal = document.getElementById('live2d-panel-search')?.value.toLowerCase().trim() || '';
+    const allScenes = live2dScenes || [];
+    const catCounts = { All: allScenes.length };
+    allScenes.forEach(s => { catCounts[s.category] = (catCounts[s.category] || 0) + 1; });
+    const cats = ['All', 'SEKAI', 'Story', 'Stage'].filter(c => catCounts[c]);
+
+    const catButtonsHtml = cats.map(c => {
+      const active = activeLive2DSceneCategory === c;
+      return `<button onclick="activeLive2DSceneCategory='${c}';renderLive2DPanel()" class="px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap transition-all ${
+        active ? 'bg-teal-500 text-slate-950 shadow-sm' : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700'
+      }">${c === 'All' ? 'Semua' : c} ${catCounts[c]}</button>`;
+    }).join('');
+
+    const visibleScenes = allScenes.filter(s => {
+      if (activeLive2DSceneCategory !== 'All' && s.category !== activeLive2DSceneCategory) return false;
+      if (searchVal && !`${s.label} ${s.id} ${s.category}`.toLowerCase().includes(searchVal)) return false;
+      return true;
+    });
+
+    const sceneCardsHtml = visibleScenes.map(s => {
+      const active = live2dBgScene?.id === s.id;
+      return `
+        <button onclick="setLive2DBackgroundScene('${s.id}')" class="group relative rounded-xl overflow-hidden border transition-all text-left ${
+          active ? 'border-teal-400 ring-2 ring-teal-400/40' : 'border-slate-800 hover:border-slate-600'
+        }">
+          <img src="${s.thumb}" loading="lazy" alt="${s.label}" class="w-full h-20 object-cover group-hover:scale-105 transition-transform duration-200" />
+          <div class="px-2 py-1 bg-slate-900/90 text-[10px] font-medium text-slate-200 truncate">${s.label}</div>
+        </button>
+      `;
+    }).join('');
+
     body.innerHTML = `
       <div class="space-y-4">
         <div class="space-y-2.5">
@@ -1291,14 +1489,23 @@ function renderLive2DPanel() {
           </label>
         </div>
         <div class="pt-3 border-t border-slate-800">
-          <div class="text-xs font-semibold text-slate-300 mb-2">Stage Background</div>
-          <div class="flex gap-2">
+          <div class="text-xs font-semibold text-slate-300 mb-2">Solid Color Background</div>
+          <div class="flex items-center gap-2">
             <button onclick="setLive2DBackground('#0b0e17')" class="w-7 h-7 rounded-full bg-[#0b0e17] border border-slate-600" title="Dark"></button>
             <button onclick="setLive2DBackground('#1e1b4b')" class="w-7 h-7 rounded-full bg-[#1e1b4b] border border-slate-600" title="Midnight"></button>
             <button onclick="setLive2DBackground('#334155')" class="w-7 h-7 rounded-full bg-[#334155] border border-slate-600" title="Slate"></button>
             <button onclick="setLive2DBackground('#e2e8f0')" class="w-7 h-7 rounded-full bg-[#e2e8f0] border border-slate-600" title="Light"></button>
             <button onclick="setLive2DBackground('#00ff00')" class="w-7 h-7 rounded-full bg-[#00ff00] border border-slate-600" title="Green Screen"></button>
+            <input type="color" value="${live2dBgColor}" onchange="setLive2DBackground(this.value)" class="w-7 h-7 rounded-full bg-transparent border-0 cursor-pointer" title="Custom Color" />
           </div>
+        </div>
+        <div class="pt-3 border-t border-slate-800 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-300">Background Scenes (${visibleScenes.length})</span>
+            <button onclick="setLive2DBackgroundScene(null)" class="px-2 py-0.5 rounded-md text-[10px] font-semibold border ${!live2dBgScene ? 'bg-teal-500/20 border-teal-400 text-teal-200' : 'bg-slate-800 border-slate-700 text-slate-300 hover:text-white'}">None</button>
+          </div>
+          <div class="flex items-center gap-1 overflow-x-auto pb-1">${catButtonsHtml}</div>
+          <div class="grid grid-cols-2 gap-2">${sceneCardsHtml}</div>
         </div>
       </div>
     `;
