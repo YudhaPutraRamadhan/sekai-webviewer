@@ -115,6 +115,13 @@ function getEntryFacials(entry) {
   ];
   if (isBackFacingLive2DModel(entry)) {
     list = list.filter(f => f.name === 'face_normal_01');
+  } else if (entry.unit === 'Virtual_Singer') {
+    const sekaiMatch = (entry.id || '').match(/_(band|idol|street|wonder|night)(?:black|_|$)/i);
+    const modelSekai = sekaiMatch ? sekaiMatch[1].toLowerCase() : null;
+    list = list.filter(f => {
+      const fm = f.name.match(/^face_(band|idol|street|wonder|night)_/i);
+      return !fm || (modelSekai && fm[1].toLowerCase() === modelSekai);
+    });
   }
   list.sort((a, b) => a.name.localeCompare(b.name));
   entry._resolvedFacials = list;
