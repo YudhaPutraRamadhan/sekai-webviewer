@@ -10,6 +10,34 @@ async function ensureMySekaiCatalogLoaded() {
   }
 }
 
+const MYSEKAI_UNIT_LOGOS = {
+  Leo_need: 'live2d/_icons/unit_ln.png',
+  More_More_Jump: 'live2d/_icons/unit_mmj.png',
+  Vivid_Bad_Squad: 'live2d/_icons/unit_vbs.png',
+  Wonderlands_Showtime: 'live2d/_icons/unit_wxs.png',
+  Nightcord_25ji: 'live2d/_icons/unit_25ji.png',
+  Virtual_Singer: 'live2d/_icons/unit_vs.png',
+};
+
+const MYSEKAI_CHAR_ID_BY_SLUG = {
+  ichika: 1, saki: 2, honami: 3, shiho: 4,
+  minori: 5, haruka: 6, airi: 7, shizuku: 8,
+  kohane: 9, an: 10, akito: 11, toya: 12, touya: 12,
+  tsukasa: 13, emu: 14, nene: 15, rui: 16,
+  kanade: 17, mafuyu: 18, ena: 19, mizuki: 20,
+  miku: 21, rin: 22, len: 23, luka: 24, meiko: 25, kaito: 26,
+};
+
+function getMySekaiPortraitUrl(code) {
+  const lower = (code || '').toLowerCase();
+  for (const [slug, num] of Object.entries(MYSEKAI_CHAR_ID_BY_SLUG)) {
+    if (new RegExp(`(^|_)${slug}(_|$)`).test(lower)) {
+      return `live2d/_icons/chr_${String(num).padStart(2, '0')}.png`;
+    }
+  }
+  return '';
+}
+
 function renderMySekaiUnits() {
   const container = document.getElementById('mysekai-unit-tabs');
   if (!container || !mysekaiCatalog) return;
@@ -38,10 +66,11 @@ function renderMySekaiUnits() {
       : (mysekaiCatalog[unitKey] || []).length;
     const btn = document.createElement('button');
     const isActive = activeMySekaiUnit === unitKey;
-    btn.className = `px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap transition-all ${
+    btn.className = `px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap transition-all flex items-center gap-1.5 ${
       isActive ? `${style.bg} ${style.border} border ${style.text} shadow-sm` : 'bg-slate-800/80 text-slate-400 hover:text-white'
     }`;
-    btn.innerText = `${style.short} (${count})`;
+    const uLogo = MYSEKAI_UNIT_LOGOS[unitKey];
+    btn.innerHTML = `${uLogo ? `<img src="${uLogo}" alt="" class="w-3.5 h-3.5 object-contain shrink-0" />` : ''}<span>${style.short} (${count})</span>`;
     btn.onclick = () => {
       activeMySekaiUnit = unitKey;
       renderMySekaiUnits();
@@ -109,15 +138,24 @@ function filterMySekaiList() {
       filterMySekaiList();
     };
 
+    const portraitUrl = getMySekaiPortraitUrl(char.code);
+    const uLogo = MYSEKAI_UNIT_LOGOS[char.unitKey];
+    const avatarHtml = portraitUrl
+      ? `<div class="w-10 h-10 rounded-full overflow-hidden ring-2 ${isSelected ? 'ring-white/70' : 'ring-slate-700'} bg-slate-950 shrink-0">
+           <img src="${portraitUrl}" alt="${char.name}" class="w-full h-full object-cover object-top scale-110" />
+         </div>`
+      : `<div class="w-10 h-10 rounded-full ${uStyle.bg} flex items-center justify-center font-bold text-sm shrink-0">${char.icon || '⭐'}</div>`;
+
     btn.innerHTML = `
-      <div class="w-9 h-9 rounded-lg ${uStyle.bg} flex items-center justify-center font-bold text-sm shrink-0">
-        ${char.icon || '⭐'}
-      </div>
+      ${avatarHtml}
       <div class="min-w-0 flex-1">
         <div class="text-xs font-bold text-white truncate">${char.name}</div>
-        <div class="text-[10px] ${uStyle.text} flex items-center justify-between">
-          <span>${uStyle.short || char.unitKey}</span>
-          <span class="text-slate-500 font-mono text-[9px]">${(char.vertices || 0).toLocaleString()} v</span>
+        <div class="text-[10px] ${uStyle.text} flex items-center justify-between gap-1 mt-0.5">
+          <span class="flex items-center gap-1 truncate">
+            ${uLogo ? `<img src="${uLogo}" alt="" class="w-3.5 h-3.5 object-contain shrink-0" />` : ''}
+            <span>${uStyle.short || char.unitKey}</span>
+          </span>
+          <span class="text-slate-500 font-mono text-[9px] shrink-0">${(char.vertices || 0).toLocaleString()} v</span>
         </div>
       </div>
     `;
