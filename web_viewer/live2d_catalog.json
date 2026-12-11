@@ -79662,6 +79662,32 @@
       "extraMotions": [],
       "extraMotionHands": {},
       "extraFacials": []
+    },
+    {
+      "id": "v2_12touya_casual_night",
+      "character": "Toya Aoyagi",
+      "costumeLabel": "Casual (Night)",
+      "version": "v2",
+      "name": "Toya Aoyagi (Casual (Night) • v2)",
+      "unit": "Vivid_Bad_Squad",
+      "model3": "live2d/v2_12touya_casual_night/v2_12_touya_clothes_t08_night.model3.json",
+      "motionBase": "v2_12touya_motion_base",
+      "extraMotions": [],
+      "extraMotionHands": {},
+      "extraFacials": []
+    },
+    {
+      "id": "v2_13tsukasa_unit_black",
+      "character": "Tsukasa Tenma",
+      "costumeLabel": "Unit Outfit (Silhouette)",
+      "version": "v2",
+      "name": "Tsukasa Tenma (Unit Outfit (Silhouette) • v2)",
+      "unit": "Wonderlands_Showtime",
+      "model3": "live2d/v2_13tsukasa_unit_black/v2_13_tsukasa_unit_t09_balck.model3.json",
+      "motionBase": "v2_13tsukasa_motion_base",
+      "extraMotions": [],
+      "extraMotionHands": {},
+      "extraFacials": []
     }
   ]
 }
