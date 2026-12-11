@@ -2676,7 +2676,7 @@
         }
       },
       "Shizuku_Hinomori": {
-        "count": 95,
+        "count": 96,
         "dir": "..\\output\\2D_Assets\\Cards\\More_More_Jump\\Shizuku_Hinomori\\Cards",
         "cards": [
           "card_001_card_normal.png",
@@ -2773,7 +2773,8 @@
           "card_056_card_normal.png",
           "card_057_card_after_training.png",
           "card_058_card_after_training.png",
-          "card_058_card_normal.png"
+          "card_058_card_normal.png",
+          "card_059_card_normal.png"
         ],
         "meta": {
           "001": {
@@ -3060,6 +3061,10 @@
             "rarity": "rarity_4",
             "attr": "pure",
             "prefix": "こぼれる涙も抱きしめて"
+          },
+          "card_059_card_normal.png": {
+            "title": "Card #059",
+            "trained": false
           }
         }
       }
@@ -5437,7 +5442,7 @@
         }
       },
       "Kagamine_Rin": {
-        "count": 95,
+        "count": 97,
         "dir": "..\\output\\2D_Assets\\Cards\\Virtual_Singer\\Kagamine_Rin\\Cards",
         "cards": [
           "card_001_card_normal.png",
@@ -5534,7 +5539,9 @@
           "card_056_card_after_training.png",
           "card_056_card_normal.png",
           "card_057_card_after_training.png",
-          "card_057_card_normal.png"
+          "card_057_card_normal.png",
+          "card_058_card_after_training.png",
+          "card_058_card_normal.png"
         ],
         "meta": {
           "001": {
@@ -5821,11 +5828,19 @@
             "rarity": "rarity_4",
             "attr": "pure",
             "prefix": "きらめく笑顔の先には"
+          },
+          "card_058_card_normal.png": {
+            "title": "Card #058",
+            "trained": false
+          },
+          "card_058_card_after_training.png": {
+            "title": "Card #058",
+            "trained": true
           }
         }
       },
       "KAITO": {
-        "count": 96,
+        "count": 98,
         "dir": "..\\output\\2D_Assets\\Cards\\Virtual_Singer\\KAITO\\Cards",
         "cards": [
           "card_001_card_normal.png",
@@ -5923,7 +5938,9 @@
           "card_059_card_after_training.png",
           "card_059_card_normal.png",
           "card_060_card_after_training.png",
-          "card_060_card_normal.png"
+          "card_060_card_normal.png",
+          "card_061_card_after_training.png",
+          "card_061_card_normal.png"
         ],
         "meta": {
           "001": {
@@ -6215,6 +6232,14 @@
             "rarity": "rarity_4",
             "attr": "pure",
             "prefix": "はやる想いをスプーンに乗せて"
+          },
+          "card_061_card_normal.png": {
+            "title": "Card #061",
+            "trained": false
+          },
+          "card_061_card_after_training.png": {
+            "title": "Card #061",
+            "trained": true
           }
         }
       },
@@ -7009,7 +7034,7 @@
     },
     "Vivid_Bad_Squad": {
       "Akito_Shinonome": {
-        "count": 96,
+        "count": 98,
         "dir": "..\\output\\2D_Assets\\Cards\\Vivid_Bad_Squad\\Akito_Shinonome\\Cards",
         "cards": [
           "card_001_card_normal.png",
@@ -7107,7 +7132,9 @@
           "card_056_card_normal.png",
           "card_057_card_after_training.png",
           "card_057_card_normal.png",
-          "card_058_card_normal.png"
+          "card_058_card_normal.png",
+          "card_059_card_after_training.png",
+          "card_059_card_normal.png"
         ],
         "meta": {
           "001": {
@@ -7394,11 +7421,19 @@
             "rarity": "rarity_birthday",
             "attr": "cool",
             "prefix": "Happy Birthday！！2026"
+          },
+          "card_059_card_after_training.png": {
+            "title": "Card #059",
+            "trained": true
+          },
+          "card_059_card_normal.png": {
+            "title": "Card #059",
+            "trained": false
           }
         }
       },
       "An_Shiraishi": {
-        "count": 91,
+        "count": 93,
         "dir": "..\\output\\2D_Assets\\Cards\\Vivid_Bad_Squad\\An_Shiraishi\\Cards",
         "cards": [
           "card_001_card_normal.png",
@@ -7491,7 +7526,9 @@
           "card_054_card_normal.png",
           "card_055_card_after_training.png",
           "card_056_card_after_training.png",
-          "card_056_card_normal.png"
+          "card_056_card_normal.png",
+          "card_057_card_after_training.png",
+          "card_057_card_normal.png"
         ],
         "meta": {
           "001": {
@@ -7768,11 +7805,19 @@
             "rarity": "rarity_3",
             "attr": "cool",
             "prefix": "交流は折り紙で！"
+          },
+          "card_057_card_normal.png": {
+            "title": "Card #057",
+            "trained": false
+          },
+          "card_057_card_after_training.png": {
+            "title": "Card #057",
+            "trained": true
           }
         }
       },
       "Kohane_Azusawa": {
-        "count": 96,
+        "count": 97,
         "dir": "..\\output\\2D_Assets\\Cards\\Vivid_Bad_Squad\\Kohane_Azusawa\\Cards",
         "cards": [
           "card_001_card_normal.png",
@@ -7870,7 +7915,8 @@
           "card_056_card_normal.png",
           "card_057_card_normal.png",
           "card_058_card_after_training.png",
-          "card_058_card_normal.png"
+          "card_058_card_normal.png",
+          "card_059_card_normal.png"
         ],
         "meta": {
           "001": {
@@ -8157,11 +8203,15 @@
             "rarity": "rarity_4",
             "attr": "cool",
             "prefix": "飛び込んだ先の大手柄"
+          },
+          "card_059_card_normal.png": {
+            "title": "Card #059",
+            "trained": false
           }
         }
       },
       "Toya_Aoyagi": {
-        "count": 94,
+        "count": 96,
         "dir": "..\\output\\2D_Assets\\Cards\\Vivid_Bad_Squad\\Toya_Aoyagi\\Cards",
         "cards": [
           "card_001_card_normal.png",
@@ -8257,7 +8307,9 @@
           "card_056_card_after_training.png",
           "card_056_card_normal.png",
           "card_057_card_after_training.png",
-          "card_057_card_normal.png"
+          "card_057_card_normal.png",
+          "card_058_card_after_training.png",
+          "card_058_card_normal.png"
         ],
         "meta": {
           "001": {
@@ -8539,13 +8591,21 @@
             "rarity": "rarity_4",
             "attr": "happy",
             "prefix": "初めて分かち合う喜び"
+          },
+          "card_058_card_normal.png": {
+            "title": "Card #058",
+            "trained": false
+          },
+          "card_058_card_after_training.png": {
+            "title": "Card #058",
+            "trained": true
           }
         }
       }
     },
     "Wonderlands_Showtime": {
       "Emu_Otori": {
-        "count": 95,
+        "count": 96,
         "dir": "..\\output\\2D_Assets\\Cards\\Wonderlands_Showtime\\Emu_Otori\\Cards",
         "cards": [
           "card_001_card_normal.png",
@@ -8642,7 +8702,8 @@
           "card_056_card_normal.png",
           "card_057_card_normal.png",
           "card_058_card_after_training.png",
-          "card_058_card_normal.png"
+          "card_058_card_normal.png",
+          "card_059_card_normal.png"
         ],
         "meta": {
           "001": {
@@ -8924,11 +8985,15 @@
             "rarity": "rarity_4",
             "attr": "cute",
             "prefix": "全力いんぐりっしゅ！"
+          },
+          "card_059_card_normal.png": {
+            "title": "Card #059",
+            "trained": false
           }
         }
       },
       "Nene_Kusanagi": {
-        "count": 93,
+        "count": 95,
         "dir": "..\\output\\2D_Assets\\Cards\\Wonderlands_Showtime\\Nene_Kusanagi\\Cards",
         "cards": [
           "card_001_card_normal.png",
@@ -9023,7 +9088,9 @@
           "card_055_card_after_training.png",
           "card_055_card_normal.png",
           "card_056_card_after_training.png",
-          "card_056_card_normal.png"
+          "card_056_card_normal.png",
+          "card_057_card_after_training.png",
+          "card_057_card_normal.png"
         ],
         "meta": {
           "001": {
@@ -9300,11 +9367,19 @@
             "rarity": "rarity_4",
             "attr": "cute",
             "prefix": "憧れを焼き付けて"
+          },
+          "card_057_card_normal.png": {
+            "title": "Card #057",
+            "trained": false
+          },
+          "card_057_card_after_training.png": {
+            "title": "Card #057",
+            "trained": true
           }
         }
       },
       "Rui_Kamishiro": {
-        "count": 96,
+        "count": 98,
         "dir": "..\\output\\2D_Assets\\Cards\\Wonderlands_Showtime\\Rui_Kamishiro\\Cards",
         "cards": [
           "card_001_card_normal.png",
@@ -9402,7 +9477,9 @@
           "card_057_card_after_training.png",
           "card_057_card_normal.png",
           "card_058_card_after_training.png",
-          "card_058_card_normal.png"
+          "card_058_card_normal.png",
+          "card_059_card_after_training.png",
+          "card_059_card_normal.png"
         ],
         "meta": {
           "001": {
@@ -9689,11 +9766,19 @@
             "rarity": "rarity_4",
             "attr": "cool",
             "prefix": "笑顔を生み出す仕掛け"
+          },
+          "card_059_card_normal.png": {
+            "title": "Card #059",
+            "trained": false
+          },
+          "card_059_card_after_training.png": {
+            "title": "Card #059",
+            "trained": true
           }
         }
       },
       "Tsukasa_Tenma": {
-        "count": 94,
+        "count": 96,
         "dir": "..\\output\\2D_Assets\\Cards\\Wonderlands_Showtime\\Tsukasa_Tenma\\Cards",
         "cards": [
           "card_001_card_normal.png",
@@ -9789,7 +9874,9 @@
           "card_055_card_normal.png",
           "card_056_card_after_training.png",
           "card_056_card_normal.png",
-          "card_057_card_after_training.png"
+          "card_057_card_after_training.png",
+          "card_058_card_after_training.png",
+          "card_058_card_normal.png"
         ],
         "meta": {
           "001": {
@@ -10071,13 +10158,21 @@
             "rarity": "rarity_4",
             "attr": "cute",
             "prefix": "ブリキノダンス"
+          },
+          "card_058_card_after_training.png": {
+            "title": "Card #058",
+            "trained": true
+          },
+          "card_058_card_normal.png": {
+            "title": "Card #058",
+            "trained": false
           }
         }
       }
     }
   },
   "stamps": {
-    "count": 952,
+    "count": 1037,
     "dir": "..\\output\\2D_Assets\\Stamps",
     "stamps": [
       "stamp_0001.png",
@@ -10169,6 +10264,89 @@
       "stamp_0097.png",
       "stamp_0098.png",
       "stamp_0099.png",
+      "stamp_009_sp_live_trilogy_01_day1_04_0001.png",
+      "stamp_009_sp_live_trilogy_02_day1_00_0001.png",
+      "stamp_009_sp_live_trilogy_02_day1_00_0002.png",
+      "stamp_009_sp_live_trilogy_02_day1_00_0003.png",
+      "stamp_009_sp_live_trilogy_02_day1_00_0004.png",
+      "stamp_009_sp_live_trilogy_02_day1_00_0005.png",
+      "stamp_009_sp_live_trilogy_02_day1_00_0006.png",
+      "stamp_009_sp_live_trilogy_02_day1_00_0007.png",
+      "stamp_009_sp_live_trilogy_02_day1_00_0008.png",
+      "stamp_009_sp_live_trilogy_02_day1_01_0001.png",
+      "stamp_009_sp_live_trilogy_02_day1_01_0002.png",
+      "stamp_009_sp_live_trilogy_02_day1_01_0003.png",
+      "stamp_009_sp_live_trilogy_02_day1_01_0004.png",
+      "stamp_009_sp_live_trilogy_02_day1_01_0005.png",
+      "stamp_009_sp_live_trilogy_02_day1_01_0006.png",
+      "stamp_009_sp_live_trilogy_02_day1_01_0007.png",
+      "stamp_009_sp_live_trilogy_02_day1_01_0008.png",
+      "stamp_009_sp_live_trilogy_02_day1_01_0009.png",
+      "stamp_009_sp_live_trilogy_02_day1_01_0010.png",
+      "stamp_009_sp_live_trilogy_02_day1_01_0011.png",
+      "stamp_009_sp_live_trilogy_02_day1_02_0001.png",
+      "stamp_009_sp_live_trilogy_02_day1_02_0002.png",
+      "stamp_009_sp_live_trilogy_02_day1_02_0003.png",
+      "stamp_009_sp_live_trilogy_02_day1_02_0004.png",
+      "stamp_009_sp_live_trilogy_02_day1_02_0005.png",
+      "stamp_009_sp_live_trilogy_02_day1_02_0006.png",
+      "stamp_009_sp_live_trilogy_02_day1_02_0007.png",
+      "stamp_009_sp_live_trilogy_02_day1_02_0008.png",
+      "stamp_009_sp_live_trilogy_02_day1_02_0009.png",
+      "stamp_009_sp_live_trilogy_02_day1_03_0001.png",
+      "stamp_009_sp_live_trilogy_02_day1_03_0003.png",
+      "stamp_009_sp_live_trilogy_02_day1_03_0004.png",
+      "stamp_009_sp_live_trilogy_02_day1_03_0005.png",
+      "stamp_009_sp_live_trilogy_02_day1_03_0006.png",
+      "stamp_009_sp_live_trilogy_02_day1_04_0001.png",
+      "stamp_009_sp_live_trilogy_02_day1_04_0002.png",
+      "stamp_009_sp_live_trilogy_02_day1_04_0003.png",
+      "stamp_009_sp_live_trilogy_02_day1_04_0004.png",
+      "stamp_009_sp_live_trilogy_02_day1_05_0001.png",
+      "stamp_009_sp_live_trilogy_02_day1_05_0002.png",
+      "stamp_009_sp_live_trilogy_02_day1_07_0001.png",
+      "stamp_009_sp_live_trilogy_02_day1_07_0002.png",
+      "stamp_009_sp_live_trilogy_02_day1_08_0001.png",
+      "stamp_009_sp_live_trilogy_02_day1_09_0001.png",
+      "stamp_009_sp_live_trilogy_02_day1_09_0002.png",
+      "stamp_009_sp_live_trilogy_02_day1_09_0003.png",
+      "stamp_009_sp_live_trilogy_02_day1_09_0004.png",
+      "stamp_009_sp_live_trilogy_02_day1_09_0005.png",
+      "stamp_009_sp_live_trilogy_02_day1_09_0006.png",
+      "stamp_009_sp_live_trilogy_02_day1_09_0007.png",
+      "stamp_009_sp_live_trilogy_02_day1_09_0008.png",
+      "stamp_009_sp_live_trilogy_02_day1_09_0009.png",
+      "stamp_009_sp_live_trilogy_02_day1_09_0010.png",
+      "stamp_009_sp_live_trilogy_02_day1_09_0011.png",
+      "stamp_009_sp_live_trilogy_02_day1_09_0012.png",
+      "stamp_009_sp_live_trilogy_02_day1_09_0013.png",
+      "stamp_009_sp_live_trilogy_02_day1_09_0014.png",
+      "stamp_009_sp_live_trilogy_02_day1_09_0015.png",
+      "stamp_009_sp_live_trilogy_02_day1_09_0016.png",
+      "stamp_009_sp_live_trilogy_02_day1_09_0017.png",
+      "stamp_009_sp_live_trilogy_02_day1_09_0018.png",
+      "stamp_009_sp_live_trilogy_02_day2_03_0001.png",
+      "stamp_009_sp_live_trilogy_02_day2_03_0002.png",
+      "stamp_009_sp_live_trilogy_02_day2_04_0001.png",
+      "stamp_009_sp_live_trilogy_02_day2_04_0002.png",
+      "stamp_009_sp_live_trilogy_02_day2_05_0001.png",
+      "stamp_009_sp_live_trilogy_02_day2_05_0002.png",
+      "stamp_009_sp_live_trilogy_02_day2_05_0003.png",
+      "stamp_009_sp_live_trilogy_02_day2_05_0004.png",
+      "stamp_009_sp_live_trilogy_02_day2_05_0005.png",
+      "stamp_009_sp_live_trilogy_02_day2_05_0006.png",
+      "stamp_009_sp_live_trilogy_02_day2_05_0007.png",
+      "stamp_009_sp_live_trilogy_02_day2_05_0008.png",
+      "stamp_009_sp_live_trilogy_02_day2_07_0001.png",
+      "stamp_009_sp_live_trilogy_02_day2_07_0002.png",
+      "stamp_009_sp_live_trilogy_02_day2_08_0001.png",
+      "stamp_009_sp_live_trilogy_02_day2_08_0002.png",
+      "stamp_009_sp_live_trilogy_02_day2_08_0003.png",
+      "stamp_009_sp_live_trilogy_02_day2_08_0004.png",
+      "stamp_009_sp_live_trilogy_02_day2_08_0005.png",
+      "stamp_009_sp_live_trilogy_02_day2_08_0006.png",
+      "stamp_009_sp_live_trilogy_02_day2_08_0008.png",
+      "stamp_009_sp_live_trilogy_02_day2_08_0009.png",
       "stamp_0100.png",
       "stamp_0101.png",
       "stamp_0102.png",
@@ -11031,7 +11209,9 @@
       "stamp_0996.png",
       "stamp_0997.png",
       "stamp_0998.png",
-      "stamp_0999.png"
+      "stamp_0999.png",
+      "stamp_1016.png",
+      "stamp_1017.png"
     ],
     "meta": {
       "stamp_0001.png": {
@@ -14841,6 +15021,346 @@
       "stamp_0999.png": {
         "unit": "Wonderlands_Showtime",
         "name": "[スタンプ]こっち見て！（司）"
+      },
+      "stamp_1016.png": {
+        "unit": "All",
+        "name": "Stamp1016"
+      },
+      "stamp_1017.png": {
+        "unit": "All",
+        "name": "Stamp1017"
+      },
+      "stamp_009_sp_live_trilogy_01_day1_04_0001.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 01 Day1 04 0001"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_00_0001.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 00 0001"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_00_0002.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 00 0002"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_00_0003.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 00 0003"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_00_0004.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 00 0004"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_00_0005.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 00 0005"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_00_0006.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 00 0006"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_00_0007.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 00 0007"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_00_0008.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 00 0008"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_01_0001.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 01 0001"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_01_0002.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 01 0002"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_01_0003.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 01 0003"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_01_0004.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 01 0004"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_01_0005.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 01 0005"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_01_0006.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 01 0006"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_01_0007.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 01 0007"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_01_0008.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 01 0008"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_01_0009.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 01 0009"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_01_0010.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 01 0010"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_01_0011.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 01 0011"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_02_0001.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 02 0001"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_02_0002.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 02 0002"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_02_0003.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 02 0003"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_02_0004.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 02 0004"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_02_0005.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 02 0005"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_02_0006.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 02 0006"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_02_0007.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 02 0007"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_02_0008.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 02 0008"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_02_0009.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 02 0009"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_03_0001.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 03 0001"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_03_0003.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 03 0003"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_03_0004.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 03 0004"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_03_0005.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 03 0005"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_03_0006.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 03 0006"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_04_0001.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 04 0001"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_04_0002.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 04 0002"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_04_0003.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 04 0003"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_04_0004.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 04 0004"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_05_0001.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 05 0001"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_05_0002.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 05 0002"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_07_0001.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 07 0001"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_07_0002.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 07 0002"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_08_0001.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 08 0001"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_09_0001.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 09 0001"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_09_0002.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 09 0002"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_09_0003.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 09 0003"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_09_0004.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 09 0004"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_09_0005.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 09 0005"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_09_0006.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 09 0006"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_09_0007.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 09 0007"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_09_0008.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 09 0008"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_09_0009.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 09 0009"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_09_0010.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 09 0010"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_09_0011.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 09 0011"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_09_0012.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 09 0012"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_09_0013.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 09 0013"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_09_0014.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 09 0014"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_09_0015.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 09 0015"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_09_0016.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 09 0016"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_09_0017.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 09 0017"
+      },
+      "stamp_009_sp_live_trilogy_02_day1_09_0018.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day1 09 0018"
+      },
+      "stamp_009_sp_live_trilogy_02_day2_03_0001.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day2 03 0001"
+      },
+      "stamp_009_sp_live_trilogy_02_day2_03_0002.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day2 03 0002"
+      },
+      "stamp_009_sp_live_trilogy_02_day2_04_0001.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day2 04 0001"
+      },
+      "stamp_009_sp_live_trilogy_02_day2_04_0002.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day2 04 0002"
+      },
+      "stamp_009_sp_live_trilogy_02_day2_05_0001.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day2 05 0001"
+      },
+      "stamp_009_sp_live_trilogy_02_day2_05_0002.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day2 05 0002"
+      },
+      "stamp_009_sp_live_trilogy_02_day2_05_0003.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day2 05 0003"
+      },
+      "stamp_009_sp_live_trilogy_02_day2_05_0004.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day2 05 0004"
+      },
+      "stamp_009_sp_live_trilogy_02_day2_05_0005.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day2 05 0005"
+      },
+      "stamp_009_sp_live_trilogy_02_day2_05_0006.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day2 05 0006"
+      },
+      "stamp_009_sp_live_trilogy_02_day2_05_0007.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day2 05 0007"
+      },
+      "stamp_009_sp_live_trilogy_02_day2_05_0008.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day2 05 0008"
+      },
+      "stamp_009_sp_live_trilogy_02_day2_07_0001.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day2 07 0001"
+      },
+      "stamp_009_sp_live_trilogy_02_day2_07_0002.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day2 07 0002"
+      },
+      "stamp_009_sp_live_trilogy_02_day2_08_0001.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day2 08 0001"
+      },
+      "stamp_009_sp_live_trilogy_02_day2_08_0002.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day2 08 0002"
+      },
+      "stamp_009_sp_live_trilogy_02_day2_08_0003.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day2 08 0003"
+      },
+      "stamp_009_sp_live_trilogy_02_day2_08_0004.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day2 08 0004"
+      },
+      "stamp_009_sp_live_trilogy_02_day2_08_0005.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day2 08 0005"
+      },
+      "stamp_009_sp_live_trilogy_02_day2_08_0006.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day2 08 0006"
+      },
+      "stamp_009_sp_live_trilogy_02_day2_08_0008.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day2 08 0008"
+      },
+      "stamp_009_sp_live_trilogy_02_day2_08_0009.png": {
+        "unit": "Special",
+        "name": "Stamp 009 Sp Live Trilogy 02 Day2 08 0009"
       }
     }
   }
