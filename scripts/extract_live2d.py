@@ -51,6 +51,7 @@ CHARACTER_REGISTRY = {
 COSTUME_LABELS = {
     "casual": "Casual",
     "casual_black": "Casual (Silhouette)",
+    "casual_night": "Casual (Night)",
     "cloth001": "Casual",
     "cloth002": "Casual 2",
     "normal": "School Uniform",
