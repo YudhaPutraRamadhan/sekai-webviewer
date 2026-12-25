@@ -1,6 +1,34 @@
 {
   "scenes": [
     {
+      "id": "area_common_bg_area_4",
+      "label": "Empty SEKAI (Area 4)",
+      "category": "SEKAI",
+      "file": "live2d/_scenes/area_common_bg_area_4.jpg",
+      "thumb": "live2d/_scenes/thumbs/area_common_bg_area_4.jpg"
+    },
+    {
+      "id": "area_common_bg_area_21",
+      "label": "Empty SEKAI (Fragment) (Area 21)",
+      "category": "SEKAI",
+      "file": "live2d/_scenes/area_common_bg_area_21.jpg",
+      "thumb": "live2d/_scenes/thumbs/area_common_bg_area_21.jpg"
+    },
+    {
+      "id": "area_sp_area21_ny_area21_ny",
+      "label": "Empty SEKAI (Fragment) • New Year",
+      "category": "SEKAI",
+      "file": "live2d/_scenes/area_sp_area21_ny_area21_ny.jpg",
+      "thumb": "live2d/_scenes/thumbs/area_sp_area21_ny_area21_ny.jpg"
+    },
+    {
+      "id": "area_sp_area4_af_area4_af",
+      "label": "Empty SEKAI • April Fools",
+      "category": "SEKAI",
+      "file": "live2d/_scenes/area_sp_area4_af_area4_af.jpg",
+      "thumb": "live2d/_scenes/thumbs/area_sp_area4_af_area4_af.jpg"
+    },
+    {
       "id": "sekai_bg_idol",
       "label": "Idol",
       "category": "SEKAI",
@@ -15,11 +43,46 @@
       "thumb": "live2d/_scenes/thumbs/sekai_bg_light_sound.jpg"
     },
     {
+      "id": "area_sp_area24_area24",
+      "label": "SEKAI Meadow",
+      "category": "SEKAI",
+      "file": "live2d/_scenes/area_sp_area24_area24.jpg",
+      "thumb": "live2d/_scenes/thumbs/area_sp_area24_area24.jpg"
+    },
+    {
       "id": "sekai_bg_school_refusal",
       "label": "School Refusal",
       "category": "SEKAI",
       "file": "live2d/_scenes/sekai_bg_school_refusal.jpg",
       "thumb": "live2d/_scenes/thumbs/sekai_bg_school_refusal.jpg"
+    },
+    {
+      "id": "area_common_bg_area_10",
+      "label": "School SEKAI (Area 10)",
+      "category": "SEKAI",
+      "file": "live2d/_scenes/area_common_bg_area_10.jpg",
+      "thumb": "live2d/_scenes/thumbs/area_common_bg_area_10.jpg"
+    },
+    {
+      "id": "area_sp_area10_ny_area10_ny",
+      "label": "School SEKAI • New Year",
+      "category": "SEKAI",
+      "file": "live2d/_scenes/area_sp_area10_ny_area10_ny.jpg",
+      "thumb": "live2d/_scenes/thumbs/area_sp_area10_ny_area10_ny.jpg"
+    },
+    {
+      "id": "area_common_bg_area_7",
+      "label": "Stage SEKAI (Area 7)",
+      "category": "SEKAI",
+      "file": "live2d/_scenes/area_common_bg_area_7.jpg",
+      "thumb": "live2d/_scenes/thumbs/area_common_bg_area_7.jpg"
+    },
+    {
+      "id": "area_sp_area7_ny_area7_ny",
+      "label": "Stage SEKAI • New Year",
+      "category": "SEKAI",
+      "file": "live2d/_scenes/area_sp_area7_ny_area7_ny.jpg",
+      "thumb": "live2d/_scenes/thumbs/area_sp_area7_ny_area7_ny.jpg"
     },
     {
       "id": "sekai_bg_street",
@@ -29,11 +92,32 @@
       "thumb": "live2d/_scenes/thumbs/sekai_bg_street.jpg"
     },
     {
+      "id": "area_common_bg_area_8",
+      "label": "Street SEKAI (Area 8)",
+      "category": "SEKAI",
+      "file": "live2d/_scenes/area_common_bg_area_8.jpg",
+      "thumb": "live2d/_scenes/thumbs/area_common_bg_area_8.jpg"
+    },
+    {
+      "id": "area_sp_area8_ny_area8_ny",
+      "label": "Street SEKAI • New Year",
+      "category": "SEKAI",
+      "file": "live2d/_scenes/area_sp_area8_ny_area8_ny.jpg",
+      "thumb": "live2d/_scenes/thumbs/area_sp_area8_ny_area8_ny.jpg"
+    },
+    {
       "id": "sekai_bg_theme_park",
       "label": "Theme Park",
       "category": "SEKAI",
       "file": "live2d/_scenes/sekai_bg_theme_park.jpg",
       "thumb": "live2d/_scenes/thumbs/sekai_bg_theme_park.jpg"
+    },
+    {
+      "id": "area_common_bg_area_27",
+      "label": "Tree of Feelings SEKAI (Area 27)",
+      "category": "SEKAI",
+      "file": "live2d/_scenes/area_common_bg_area_27.jpg",
+      "thumb": "live2d/_scenes/thumbs/area_common_bg_area_27.jpg"
     },
     {
       "id": "sekai_bg_virtual_singer",
@@ -43,18 +127,193 @@
       "thumb": "live2d/_scenes/thumbs/sekai_bg_virtual_singer.jpg"
     },
     {
-      "id": "bg_a000006",
-      "label": "A000006",
-      "category": "Story",
-      "file": "live2d/_scenes/bg_a000006.jpg",
-      "thumb": "live2d/_scenes/thumbs/bg_a000006.jpg"
+      "id": "area_common_bg_area_9",
+      "label": "Wonderland SEKAI (Area 9)",
+      "category": "SEKAI",
+      "file": "live2d/_scenes/area_common_bg_area_9.jpg",
+      "thumb": "live2d/_scenes/thumbs/area_common_bg_area_9.jpg"
     },
     {
-      "id": "default",
-      "label": "Default",
+      "id": "area_sp_area14_area14",
+      "label": "Area 14",
+      "category": "Area",
+      "file": "live2d/_scenes/area_sp_area14_area14.jpg",
+      "thumb": "live2d/_scenes/thumbs/area_sp_area14_area14.jpg"
+    },
+    {
+      "id": "area_common_bg_area_26",
+      "label": "Harbor / Sky Plaza (Area 26)",
+      "category": "Area",
+      "file": "live2d/_scenes/area_common_bg_area_26.jpg",
+      "thumb": "live2d/_scenes/thumbs/area_common_bg_area_26.jpg"
+    },
+    {
+      "id": "area_common_bg_area_25",
+      "label": "Indoor Cafe / Room (Area 25)",
+      "category": "Area",
+      "file": "live2d/_scenes/area_common_bg_area_25.jpg",
+      "thumb": "live2d/_scenes/thumbs/area_common_bg_area_25.jpg"
+    },
+    {
+      "id": "area_common_bg_area_17",
+      "label": "Kamiyama High ( courtyard ) (Area 17)",
+      "category": "Area",
+      "file": "live2d/_scenes/area_common_bg_area_17.jpg",
+      "thumb": "live2d/_scenes/thumbs/area_common_bg_area_17.jpg"
+    },
+    {
+      "id": "area_sp_area17_ny_area17_ny",
+      "label": "Kamiyama High ( courtyard ) • New Year",
+      "category": "Area",
+      "file": "live2d/_scenes/area_sp_area17_ny_area17_ny.jpg",
+      "thumb": "live2d/_scenes/thumbs/area_sp_area17_ny_area17_ny.jpg"
+    },
+    {
+      "id": "area_common_bg_area_1",
+      "label": "Kamiyama High School (Area 1)",
+      "category": "Area",
+      "file": "live2d/_scenes/area_common_bg_area_1.jpg",
+      "thumb": "live2d/_scenes/thumbs/area_common_bg_area_1.jpg"
+    },
+    {
+      "id": "area_common_bg_area_19",
+      "label": "Live House (Area 19)",
+      "category": "Area",
+      "file": "live2d/_scenes/area_common_bg_area_19.jpg",
+      "thumb": "live2d/_scenes/thumbs/area_common_bg_area_19.jpg"
+    },
+    {
+      "id": "area_sp_area19_ny_area19_ny",
+      "label": "Live House • New Year",
+      "category": "Area",
+      "file": "live2d/_scenes/area_sp_area19_ny_area19_ny.jpg",
+      "thumb": "live2d/_scenes/thumbs/area_sp_area19_ny_area19_ny.jpg"
+    },
+    {
+      "id": "area_common_bg_area_18",
+      "label": "Miyamasuzaka ( Courtyard ) (Area 18)",
+      "category": "Area",
+      "file": "live2d/_scenes/area_common_bg_area_18.jpg",
+      "thumb": "live2d/_scenes/thumbs/area_common_bg_area_18.jpg"
+    },
+    {
+      "id": "area_common_bg_area_3",
+      "label": "Miyamasuzaka Girls Academy (Area 3)",
+      "category": "Area",
+      "file": "live2d/_scenes/area_common_bg_area_3.jpg",
+      "thumb": "live2d/_scenes/thumbs/area_common_bg_area_3.jpg"
+    },
+    {
+      "id": "area_sp_area3_af_area3_af",
+      "label": "Miyamasuzaka Girls Academy • April Fools",
+      "category": "Area",
+      "file": "live2d/_scenes/area_sp_area3_af_area3_af.jpg",
+      "thumb": "live2d/_scenes/thumbs/area_sp_area3_af_area3_af.jpg"
+    },
+    {
+      "id": "area_common_bg_area_12",
+      "label": "Music Shop (Area 12)",
+      "category": "Area",
+      "file": "live2d/_scenes/area_common_bg_area_12.jpg",
+      "thumb": "live2d/_scenes/thumbs/area_common_bg_area_12.jpg"
+    },
+    {
+      "id": "area_sp_area12_af_area12_af",
+      "label": "Music Shop • April Fools",
+      "category": "Area",
+      "file": "live2d/_scenes/area_sp_area12_af_area12_af.jpg",
+      "thumb": "live2d/_scenes/thumbs/area_sp_area12_af_area12_af.jpg"
+    },
+    {
+      "id": "area_mysekai_talk_bg",
+      "label": "MySEKAI Talk Background",
+      "category": "Area",
+      "file": "live2d/_scenes/area_mysekai_talk_bg.jpg",
+      "thumb": "live2d/_scenes/thumbs/area_mysekai_talk_bg.jpg"
+    },
+    {
+      "id": "area_common_bg_area_20",
+      "label": "Park / Waterfront (Area 20)",
+      "category": "Area",
+      "file": "live2d/_scenes/area_common_bg_area_20.jpg",
+      "thumb": "live2d/_scenes/thumbs/area_common_bg_area_20.jpg"
+    },
+    {
+      "id": "area_sp_area20_ny_area20_ny",
+      "label": "Park / Waterfront • New Year",
+      "category": "Area",
+      "file": "live2d/_scenes/area_sp_area20_ny_area20_ny.jpg",
+      "thumb": "live2d/_scenes/thumbs/area_sp_area20_ny_area20_ny.jpg"
+    },
+    {
+      "id": "area_common_bg_area_2",
+      "label": "Phoenix Wonderland (Area 2)",
+      "category": "Area",
+      "file": "live2d/_scenes/area_common_bg_area_2.jpg",
+      "thumb": "live2d/_scenes/thumbs/area_common_bg_area_2.jpg"
+    },
+    {
+      "id": "area_sp_area2_af_area2_af",
+      "label": "Phoenix Wonderland • April Fools",
+      "category": "Area",
+      "file": "live2d/_scenes/area_sp_area2_af_area2_af.jpg",
+      "thumb": "live2d/_scenes/thumbs/area_sp_area2_af_area2_af.jpg"
+    },
+    {
+      "id": "area_common_bg_area_5",
+      "label": "Scramble Crossing (Area 5)",
+      "category": "Area",
+      "file": "live2d/_scenes/area_common_bg_area_5.jpg",
+      "thumb": "live2d/_scenes/thumbs/area_common_bg_area_5.jpg"
+    },
+    {
+      "id": "area_sp_area5_ny_area5_ny",
+      "label": "Scramble Crossing • New Year",
+      "category": "Area",
+      "file": "live2d/_scenes/area_sp_area5_ny_area5_ny.jpg",
+      "thumb": "live2d/_scenes/thumbs/area_sp_area5_ny_area5_ny.jpg"
+    },
+    {
+      "id": "area_common_bg_area_11",
+      "label": "Shopping Mall (Area 11)",
+      "category": "Area",
+      "file": "live2d/_scenes/area_common_bg_area_11.jpg",
+      "thumb": "live2d/_scenes/thumbs/area_common_bg_area_11.jpg"
+    },
+    {
+      "id": "area_sp_area11_af_area11_af",
+      "label": "Shopping Mall • April Fools",
+      "category": "Area",
+      "file": "live2d/_scenes/area_sp_area11_af_area11_af.jpg",
+      "thumb": "live2d/_scenes/thumbs/area_sp_area11_af_area11_af.jpg"
+    },
+    {
+      "id": "area_common_bg_area_13",
+      "label": "vivid STREET (Area 13)",
+      "category": "Area",
+      "file": "live2d/_scenes/area_common_bg_area_13.jpg",
+      "thumb": "live2d/_scenes/thumbs/area_common_bg_area_13.jpg"
+    },
+    {
+      "id": "area_sp_area13_af_area13_af",
+      "label": "vivid STREET • April Fools",
+      "category": "Area",
+      "file": "live2d/_scenes/area_sp_area13_af_area13_af.jpg",
+      "thumb": "live2d/_scenes/thumbs/area_sp_area13_af_area13_af.jpg"
+    },
+    {
+      "id": "scen_bg_a000006",
+      "label": "A000006",
       "category": "Story",
-      "file": "live2d/_scenes/default.jpg",
-      "thumb": "live2d/_scenes/thumbs/default.jpg"
+      "file": "live2d/_scenes/scen_bg_a000006.jpg",
+      "thumb": "live2d/_scenes/thumbs/scen_bg_a000006.jpg"
+    },
+    {
+      "id": "profile_other_bg_ema_2024",
+      "label": "Ema 2024",
+      "category": "Story",
+      "file": "live2d/_scenes/profile_other_bg_ema_2024.jpg",
+      "thumb": "live2d/_scenes/thumbs/profile_other_bg_ema_2024.jpg"
     },
     {
       "id": "epilogue_story",
@@ -62,6 +321,160 @@
       "category": "Story",
       "file": "live2d/_scenes/epilogue_story.jpg",
       "thumb": "live2d/_scenes/thumbs/epilogue_story.jpg"
+    },
+    {
+      "id": "event_event_ashiato_2021_screen",
+      "label": "Event BG: Ashiato 2021",
+      "category": "Story",
+      "file": "live2d/_scenes/event_event_ashiato_2021_screen.jpg",
+      "thumb": "live2d/_scenes/thumbs/event_event_ashiato_2021_screen.jpg"
+    },
+    {
+      "id": "event_event_memories_nig_2026_screen",
+      "label": "Event BG: Memories Nig 2026",
+      "category": "Story",
+      "file": "live2d/_scenes/event_event_memories_nig_2026_screen.jpg",
+      "thumb": "live2d/_scenes/thumbs/event_event_memories_nig_2026_screen.jpg"
+    },
+    {
+      "id": "evstory_event_memories_nig_2026_screen_image",
+      "label": "Event Story: Memories Nig 2026",
+      "category": "Story",
+      "file": "live2d/_scenes/evstory_event_memories_nig_2026_screen_image.jpg",
+      "thumb": "live2d/_scenes/thumbs/evstory_event_memories_nig_2026_screen_image.jpg"
+    },
+    {
+      "id": "gacha_bg_gacha379_1",
+      "label": "Gacha #379 Background",
+      "category": "Story",
+      "file": "live2d/_scenes/gacha_bg_gacha379_1.jpg",
+      "thumb": "live2d/_scenes/thumbs/gacha_bg_gacha379_1.jpg"
+    },
+    {
+      "id": "gacha_bg_gacha379_2",
+      "label": "Gacha #379 Background",
+      "category": "Story",
+      "file": "live2d/_scenes/gacha_bg_gacha379_2.jpg",
+      "thumb": "live2d/_scenes/thumbs/gacha_bg_gacha379_2.jpg"
+    },
+    {
+      "id": "gacha_bg_gacha4077_2",
+      "label": "Gacha #4077 Background",
+      "category": "Story",
+      "file": "live2d/_scenes/gacha_bg_gacha4077_2.jpg",
+      "thumb": "live2d/_scenes/thumbs/gacha_bg_gacha4077_2.jpg"
+    },
+    {
+      "id": "gacha_bg_gacha4077_3",
+      "label": "Gacha #4077 Background",
+      "category": "Story",
+      "file": "live2d/_scenes/gacha_bg_gacha4077_3.jpg",
+      "thumb": "live2d/_scenes/thumbs/gacha_bg_gacha4077_3.jpg"
+    },
+    {
+      "id": "gacha_bg_gacha4077_1",
+      "label": "Gacha #4077 Background",
+      "category": "Story",
+      "file": "live2d/_scenes/gacha_bg_gacha4077_1.jpg",
+      "thumb": "live2d/_scenes/thumbs/gacha_bg_gacha4077_1.jpg"
+    },
+    {
+      "id": "gacha_bg_gacha4080_1",
+      "label": "Gacha #4080 Background",
+      "category": "Story",
+      "file": "live2d/_scenes/gacha_bg_gacha4080_1.jpg",
+      "thumb": "live2d/_scenes/thumbs/gacha_bg_gacha4080_1.jpg"
+    },
+    {
+      "id": "gacha_bg_gacha4080_2",
+      "label": "Gacha #4080 Background",
+      "category": "Story",
+      "file": "live2d/_scenes/gacha_bg_gacha4080_2.jpg",
+      "thumb": "live2d/_scenes/thumbs/gacha_bg_gacha4080_2.jpg"
+    },
+    {
+      "id": "gacha_bg_gacha4081",
+      "label": "Gacha #4081 Background",
+      "category": "Story",
+      "file": "live2d/_scenes/gacha_bg_gacha4081.jpg",
+      "thumb": "live2d/_scenes/thumbs/gacha_bg_gacha4081.jpg"
+    },
+    {
+      "id": "gacha_bg_gacha4082",
+      "label": "Gacha #4082 Background",
+      "category": "Story",
+      "file": "live2d/_scenes/gacha_bg_gacha4082.jpg",
+      "thumb": "live2d/_scenes/thumbs/gacha_bg_gacha4082.jpg"
+    },
+    {
+      "id": "gacha_bg_gacha4083",
+      "label": "Gacha #4083 Background",
+      "category": "Story",
+      "file": "live2d/_scenes/gacha_bg_gacha4083.jpg",
+      "thumb": "live2d/_scenes/thumbs/gacha_bg_gacha4083.jpg"
+    },
+    {
+      "id": "gacha_bg_gacha4085",
+      "label": "Gacha #4085 Background",
+      "category": "Story",
+      "file": "live2d/_scenes/gacha_bg_gacha4085.jpg",
+      "thumb": "live2d/_scenes/thumbs/gacha_bg_gacha4085.jpg"
+    },
+    {
+      "id": "gacha_bg_gacha4086",
+      "label": "Gacha #4086 Background",
+      "category": "Story",
+      "file": "live2d/_scenes/gacha_bg_gacha4086.jpg",
+      "thumb": "live2d/_scenes/thumbs/gacha_bg_gacha4086.jpg"
+    },
+    {
+      "id": "gacha_bg_gacha4087",
+      "label": "Gacha #4087 Background",
+      "category": "Story",
+      "file": "live2d/_scenes/gacha_bg_gacha4087.jpg",
+      "thumb": "live2d/_scenes/thumbs/gacha_bg_gacha4087.jpg"
+    },
+    {
+      "id": "gacha_bg_gacha4088",
+      "label": "Gacha #4088 Background",
+      "category": "Story",
+      "file": "live2d/_scenes/gacha_bg_gacha4088.jpg",
+      "thumb": "live2d/_scenes/thumbs/gacha_bg_gacha4088.jpg"
+    },
+    {
+      "id": "gacha_bg_gacha459_2",
+      "label": "Gacha #459 Background",
+      "category": "Story",
+      "file": "live2d/_scenes/gacha_bg_gacha459_2.jpg",
+      "thumb": "live2d/_scenes/thumbs/gacha_bg_gacha459_2.jpg"
+    },
+    {
+      "id": "gacha_bg_gacha459_1",
+      "label": "Gacha #459 Background",
+      "category": "Story",
+      "file": "live2d/_scenes/gacha_bg_gacha459_1.jpg",
+      "thumb": "live2d/_scenes/thumbs/gacha_bg_gacha459_1.jpg"
+    },
+    {
+      "id": "gacha_bg_gacha459_3",
+      "label": "Gacha #459 Background",
+      "category": "Story",
+      "file": "live2d/_scenes/gacha_bg_gacha459_3.jpg",
+      "thumb": "live2d/_scenes/thumbs/gacha_bg_gacha459_3.jpg"
+    },
+    {
+      "id": "gacha_bg_gacha_result",
+      "label": "Gacha Stage Background",
+      "category": "Story",
+      "file": "live2d/_scenes/gacha_bg_gacha_result.jpg",
+      "thumb": "live2d/_scenes/thumbs/gacha_bg_gacha_result.jpg"
+    },
+    {
+      "id": "scen_livetalk_default",
+      "label": "Livetalk Default",
+      "category": "Story",
+      "file": "live2d/_scenes/scen_livetalk_default.jpg",
+      "thumb": "live2d/_scenes/thumbs/scen_livetalk_default.jpg"
     },
     {
       "id": "main_idol",
@@ -554,6 +967,83 @@
       "thumb": "live2d/_scenes/thumbs/profile_bg_story_0047.jpg"
     },
     {
+      "id": "story_title_main_idol_main_idol",
+      "label": "Story Art: Main Idol",
+      "category": "Story",
+      "file": "live2d/_scenes/story_title_main_idol_main_idol.jpg",
+      "thumb": "live2d/_scenes/thumbs/story_title_main_idol_main_idol.jpg"
+    },
+    {
+      "id": "story_title_main_idol_piapro_main_idol_piapro",
+      "label": "Story Art: Main Idol Piapro",
+      "category": "Story",
+      "file": "live2d/_scenes/story_title_main_idol_piapro_main_idol_piapro.jpg",
+      "thumb": "live2d/_scenes/thumbs/story_title_main_idol_piapro_main_idol_piapro.jpg"
+    },
+    {
+      "id": "story_title_main_lightsound_main_lightsound",
+      "label": "Story Art: Main Lightsound",
+      "category": "Story",
+      "file": "live2d/_scenes/story_title_main_lightsound_main_lightsound.jpg",
+      "thumb": "live2d/_scenes/thumbs/story_title_main_lightsound_main_lightsound.jpg"
+    },
+    {
+      "id": "story_title_main_lightsound_piapro_main_lightsound_piapro",
+      "label": "Story Art: Main Lightsound Piapro",
+      "category": "Story",
+      "file": "live2d/_scenes/story_title_main_lightsound_piapro_main_lightsound_piapro.jpg",
+      "thumb": "live2d/_scenes/thumbs/story_title_main_lightsound_piapro_main_lightsound_piapro.jpg"
+    },
+    {
+      "id": "story_title_main_schoolrefusal_main_schoolrefusal",
+      "label": "Story Art: Main Schoolrefusal",
+      "category": "Story",
+      "file": "live2d/_scenes/story_title_main_schoolrefusal_main_schoolrefusal.jpg",
+      "thumb": "live2d/_scenes/thumbs/story_title_main_schoolrefusal_main_schoolrefusal.jpg"
+    },
+    {
+      "id": "story_title_main_schoolrefusal_piapro_main_schoolrefusal_piapro",
+      "label": "Story Art: Main Schoolrefusal Piapro",
+      "category": "Story",
+      "file": "live2d/_scenes/story_title_main_schoolrefusal_piapro_main_schoolrefusal_piapro.jpg",
+      "thumb": "live2d/_scenes/thumbs/story_title_main_schoolrefusal_piapro_main_schoolrefusal_piapro.jpg"
+    },
+    {
+      "id": "story_title_main_street_main_street",
+      "label": "Story Art: Main Street",
+      "category": "Story",
+      "file": "live2d/_scenes/story_title_main_street_main_street.jpg",
+      "thumb": "live2d/_scenes/thumbs/story_title_main_street_main_street.jpg"
+    },
+    {
+      "id": "story_title_main_street_piapro_main_street_piapro",
+      "label": "Story Art: Main Street Piapro",
+      "category": "Story",
+      "file": "live2d/_scenes/story_title_main_street_piapro_main_street_piapro.jpg",
+      "thumb": "live2d/_scenes/thumbs/story_title_main_street_piapro_main_street_piapro.jpg"
+    },
+    {
+      "id": "story_title_main_themepark_main_themepark",
+      "label": "Story Art: Main Themepark",
+      "category": "Story",
+      "file": "live2d/_scenes/story_title_main_themepark_main_themepark.jpg",
+      "thumb": "live2d/_scenes/thumbs/story_title_main_themepark_main_themepark.jpg"
+    },
+    {
+      "id": "story_title_main_themepark_piapro_main_themepark_piapro",
+      "label": "Story Art: Main Themepark Piapro",
+      "category": "Story",
+      "file": "live2d/_scenes/story_title_main_themepark_piapro_main_themepark_piapro.jpg",
+      "thumb": "live2d/_scenes/thumbs/story_title_main_themepark_piapro_main_themepark_piapro.jpg"
+    },
+    {
+      "id": "story_title_piapro_story_chapter_piapro_story_chapter",
+      "label": "Story Art: Piapro Story Chapter",
+      "category": "Story",
+      "file": "live2d/_scenes/story_title_piapro_story_chapter_piapro_story_chapter.jpg",
+      "thumb": "live2d/_scenes/thumbs/story_title_piapro_story_chapter_piapro_story_chapter.jpg"
+    },
+    {
       "id": "worldmap",
       "label": "Worldmap",
       "category": "Story",
@@ -566,6 +1056,27 @@
       "category": "Story",
       "file": "live2d/_scenes/worldmap_guide.jpg",
       "thumb": "live2d/_scenes/thumbs/worldmap_guide.jpg"
+    },
+    {
+      "id": "live2dmode_default",
+      "label": "2D Mode Default Stage",
+      "category": "Stage",
+      "file": "live2d/_scenes/live2dmode_default.jpg",
+      "thumb": "live2d/_scenes/thumbs/live2dmode_default.jpg"
+    },
+    {
+      "id": "vlbg_archive_bg_1st_live_vbs",
+      "label": "Archive 1St Live Vbs",
+      "category": "Stage",
+      "file": "live2d/_scenes/vlbg_archive_bg_1st_live_vbs.jpg",
+      "thumb": "live2d/_scenes/thumbs/vlbg_archive_bg_1st_live_vbs.jpg"
+    },
+    {
+      "id": "vlbg_archive_bg_2nd_live_anv",
+      "label": "Archive 2Nd Live Anv",
+      "category": "Stage",
+      "file": "live2d/_scenes/vlbg_archive_bg_2nd_live_anv.jpg",
+      "thumb": "live2d/_scenes/thumbs/vlbg_archive_bg_2nd_live_anv.jpg"
     },
     {
       "id": "bg_result_0",
@@ -776,6 +1287,230 @@
       "category": "Stage",
       "file": "live2d/_scenes/bg_result_9.jpg",
       "thumb": "live2d/_scenes/thumbs/bg_result_9.jpg"
+    },
+    {
+      "id": "vlbg_vl_archive_bg_01",
+      "label": "Virtual Live Bg 01",
+      "category": "Stage",
+      "file": "live2d/_scenes/vlbg_vl_archive_bg_01.jpg",
+      "thumb": "live2d/_scenes/thumbs/vlbg_vl_archive_bg_01.jpg"
+    },
+    {
+      "id": "vlbg_vl_archive_bg_02",
+      "label": "Virtual Live Bg 02",
+      "category": "Stage",
+      "file": "live2d/_scenes/vlbg_vl_archive_bg_02.jpg",
+      "thumb": "live2d/_scenes/thumbs/vlbg_vl_archive_bg_02.jpg"
+    },
+    {
+      "id": "vlbg_vl_archive_bg_03",
+      "label": "Virtual Live Bg 03",
+      "category": "Stage",
+      "file": "live2d/_scenes/vlbg_vl_archive_bg_03.jpg",
+      "thumb": "live2d/_scenes/thumbs/vlbg_vl_archive_bg_03.jpg"
+    },
+    {
+      "id": "vlbg_vl_archive_bg_04",
+      "label": "Virtual Live Bg 04",
+      "category": "Stage",
+      "file": "live2d/_scenes/vlbg_vl_archive_bg_04.jpg",
+      "thumb": "live2d/_scenes/thumbs/vlbg_vl_archive_bg_04.jpg"
+    },
+    {
+      "id": "vlbg_vl_archive_bg_05",
+      "label": "Virtual Live Bg 05",
+      "category": "Stage",
+      "file": "live2d/_scenes/vlbg_vl_archive_bg_05.jpg",
+      "thumb": "live2d/_scenes/thumbs/vlbg_vl_archive_bg_05.jpg"
+    },
+    {
+      "id": "vlbg_vl_archive_bg_06",
+      "label": "Virtual Live Bg 06",
+      "category": "Stage",
+      "file": "live2d/_scenes/vlbg_vl_archive_bg_06.jpg",
+      "thumb": "live2d/_scenes/thumbs/vlbg_vl_archive_bg_06.jpg"
+    },
+    {
+      "id": "vlbg_vl_archive_bg_07",
+      "label": "Virtual Live Bg 07",
+      "category": "Stage",
+      "file": "live2d/_scenes/vlbg_vl_archive_bg_07.jpg",
+      "thumb": "live2d/_scenes/thumbs/vlbg_vl_archive_bg_07.jpg"
+    },
+    {
+      "id": "vlbg_vl_archive_bg_08",
+      "label": "Virtual Live Bg 08",
+      "category": "Stage",
+      "file": "live2d/_scenes/vlbg_vl_archive_bg_08.jpg",
+      "thumb": "live2d/_scenes/thumbs/vlbg_vl_archive_bg_08.jpg"
+    },
+    {
+      "id": "vlbg_vl_archive_bg_09",
+      "label": "Virtual Live Bg 09",
+      "category": "Stage",
+      "file": "live2d/_scenes/vlbg_vl_archive_bg_09.jpg",
+      "thumb": "live2d/_scenes/thumbs/vlbg_vl_archive_bg_09.jpg"
+    },
+    {
+      "id": "vlbg_vl_archive_bg_10",
+      "label": "Virtual Live Bg 10",
+      "category": "Stage",
+      "file": "live2d/_scenes/vlbg_vl_archive_bg_10.jpg",
+      "thumb": "live2d/_scenes/thumbs/vlbg_vl_archive_bg_10.jpg"
+    },
+    {
+      "id": "vlbg_vl_archive_bg_11",
+      "label": "Virtual Live Bg 11",
+      "category": "Stage",
+      "file": "live2d/_scenes/vlbg_vl_archive_bg_11.jpg",
+      "thumb": "live2d/_scenes/thumbs/vlbg_vl_archive_bg_11.jpg"
+    },
+    {
+      "id": "vlbg_vl_archive_bg_12",
+      "label": "Virtual Live Bg 12",
+      "category": "Stage",
+      "file": "live2d/_scenes/vlbg_vl_archive_bg_12.jpg",
+      "thumb": "live2d/_scenes/thumbs/vlbg_vl_archive_bg_12.jpg"
+    },
+    {
+      "id": "vlbg_vl_archive_bg_14",
+      "label": "Virtual Live Bg 14",
+      "category": "Stage",
+      "file": "live2d/_scenes/vlbg_vl_archive_bg_14.jpg",
+      "thumb": "live2d/_scenes/thumbs/vlbg_vl_archive_bg_14.jpg"
+    },
+    {
+      "id": "vlbg_vl_archive_bg_15",
+      "label": "Virtual Live Bg 15",
+      "category": "Stage",
+      "file": "live2d/_scenes/vlbg_vl_archive_bg_15.jpg",
+      "thumb": "live2d/_scenes/thumbs/vlbg_vl_archive_bg_15.jpg"
+    },
+    {
+      "id": "vlbg_vl_archive_bg_16",
+      "label": "Virtual Live Bg 16",
+      "category": "Stage",
+      "file": "live2d/_scenes/vlbg_vl_archive_bg_16.jpg",
+      "thumb": "live2d/_scenes/thumbs/vlbg_vl_archive_bg_16.jpg"
+    },
+    {
+      "id": "vlbg_vl_archive_bg_17",
+      "label": "Virtual Live Bg 17",
+      "category": "Stage",
+      "file": "live2d/_scenes/vlbg_vl_archive_bg_17.jpg",
+      "thumb": "live2d/_scenes/thumbs/vlbg_vl_archive_bg_17.jpg"
+    },
+    {
+      "id": "vlbg_vl_archive_bg_18",
+      "label": "Virtual Live Bg 18",
+      "category": "Stage",
+      "file": "live2d/_scenes/vlbg_vl_archive_bg_18.jpg",
+      "thumb": "live2d/_scenes/thumbs/vlbg_vl_archive_bg_18.jpg"
+    },
+    {
+      "id": "vlbg_vl_archive_bg_19",
+      "label": "Virtual Live Bg 19",
+      "category": "Stage",
+      "file": "live2d/_scenes/vlbg_vl_archive_bg_19.jpg",
+      "thumb": "live2d/_scenes/thumbs/vlbg_vl_archive_bg_19.jpg"
+    },
+    {
+      "id": "vlbg_vl_archive_bg_20",
+      "label": "Virtual Live Bg 20",
+      "category": "Stage",
+      "file": "live2d/_scenes/vlbg_vl_archive_bg_20.jpg",
+      "thumb": "live2d/_scenes/thumbs/vlbg_vl_archive_bg_20.jpg"
+    },
+    {
+      "id": "vlbg_vl_archive_bg_21",
+      "label": "Virtual Live Bg 21",
+      "category": "Stage",
+      "file": "live2d/_scenes/vlbg_vl_archive_bg_21.jpg",
+      "thumb": "live2d/_scenes/thumbs/vlbg_vl_archive_bg_21.jpg"
+    },
+    {
+      "id": "vlbg_vl_archive_bg_22",
+      "label": "Virtual Live Bg 22",
+      "category": "Stage",
+      "file": "live2d/_scenes/vlbg_vl_archive_bg_22.jpg",
+      "thumb": "live2d/_scenes/thumbs/vlbg_vl_archive_bg_22.jpg"
+    },
+    {
+      "id": "vlbg_vl_archive_bg_23",
+      "label": "Virtual Live Bg 23",
+      "category": "Stage",
+      "file": "live2d/_scenes/vlbg_vl_archive_bg_23.jpg",
+      "thumb": "live2d/_scenes/thumbs/vlbg_vl_archive_bg_23.jpg"
+    },
+    {
+      "id": "vlbg_vl_archive_bg_24",
+      "label": "Virtual Live Bg 24",
+      "category": "Stage",
+      "file": "live2d/_scenes/vlbg_vl_archive_bg_24.jpg",
+      "thumb": "live2d/_scenes/thumbs/vlbg_vl_archive_bg_24.jpg"
+    },
+    {
+      "id": "vlbg_vl_archive_bg_27",
+      "label": "Virtual Live Bg 27",
+      "category": "Stage",
+      "file": "live2d/_scenes/vlbg_vl_archive_bg_27.jpg",
+      "thumb": "live2d/_scenes/thumbs/vlbg_vl_archive_bg_27.jpg"
+    },
+    {
+      "id": "vlbg_vl_archive_bg_28",
+      "label": "Virtual Live Bg 28",
+      "category": "Stage",
+      "file": "live2d/_scenes/vlbg_vl_archive_bg_28.jpg",
+      "thumb": "live2d/_scenes/thumbs/vlbg_vl_archive_bg_28.jpg"
+    },
+    {
+      "id": "vlbg_vl_archive_bg_29",
+      "label": "Virtual Live Bg 29",
+      "category": "Stage",
+      "file": "live2d/_scenes/vlbg_vl_archive_bg_29.jpg",
+      "thumb": "live2d/_scenes/thumbs/vlbg_vl_archive_bg_29.jpg"
+    },
+    {
+      "id": "vlbg_vl_archive_bg_30",
+      "label": "Virtual Live Bg 30",
+      "category": "Stage",
+      "file": "live2d/_scenes/vlbg_vl_archive_bg_30.jpg",
+      "thumb": "live2d/_scenes/thumbs/vlbg_vl_archive_bg_30.jpg"
+    },
+    {
+      "id": "vlkv_vl_archive_icon_1001",
+      "label": "Virtual Live Kv 1001",
+      "category": "Stage",
+      "file": "live2d/_scenes/vlkv_vl_archive_icon_1001.jpg",
+      "thumb": "live2d/_scenes/thumbs/vlkv_vl_archive_icon_1001.jpg"
+    },
+    {
+      "id": "vlkv_vl_archive_icon_1002",
+      "label": "Virtual Live Kv 1002",
+      "category": "Stage",
+      "file": "live2d/_scenes/vlkv_vl_archive_icon_1002.jpg",
+      "thumb": "live2d/_scenes/thumbs/vlkv_vl_archive_icon_1002.jpg"
+    },
+    {
+      "id": "vlkv_vl_archive_icon_1003",
+      "label": "Virtual Live Kv 1003",
+      "category": "Stage",
+      "file": "live2d/_scenes/vlkv_vl_archive_icon_1003.jpg",
+      "thumb": "live2d/_scenes/thumbs/vlkv_vl_archive_icon_1003.jpg"
+    },
+    {
+      "id": "vlkv_vl_archive_icon_1011",
+      "label": "Virtual Live Kv 1011",
+      "category": "Stage",
+      "file": "live2d/_scenes/vlkv_vl_archive_icon_1011.jpg",
+      "thumb": "live2d/_scenes/thumbs/vlkv_vl_archive_icon_1011.jpg"
+    },
+    {
+      "id": "vlkv_vl_archive_icon_1012",
+      "label": "Virtual Live Kv 1012",
+      "category": "Stage",
+      "file": "live2d/_scenes/vlkv_vl_archive_icon_1012.jpg",
+      "thumb": "live2d/_scenes/thumbs/vlkv_vl_archive_icon_1012.jpg"
     }
   ]
 }
