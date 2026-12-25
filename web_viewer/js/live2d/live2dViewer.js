@@ -19,8 +19,11 @@ let live2dLookAtCursor = true;
 let live2dPhysicsEnabled = true;
 let live2dBgColor = '#0b0e17';
 let live2dScenes = null;
+let live2dEventCgScenes = null;
 let live2dBgScene = null;
 let activeLive2DSceneCategory = 'All';
+let live2dScenePageLimit = 60;
+let lastLive2DSceneQueryKey = '';
 let activeLive2DFacialGroup = 'All';
 let live2dDragging = false;
 let live2dDragOffset = { x: 0, y: 0 };
@@ -445,6 +448,8 @@ const LIVE2D_UNIT_LABELS = {
   Wonderlands_Showtime: 'WxS',
   Nightcord_25ji: '25-ji',
   Virtual_Singer: 'V.Singer',
+  Collab: 'Collab',
+  NPC_Sub: 'NPC & Sub',
 };
 
 const LIVE2D_UNIT_STYLES = {
@@ -454,25 +459,34 @@ const LIVE2D_UNIT_STYLES = {
   Wonderlands_Showtime: { bg: 'bg-amber-500/15', border: 'border-amber-500/50', text: 'text-amber-300', pill: 'bg-amber-500 text-slate-950', ring: 'ring-amber-400/60', logo: 'live2d/_icons/unit_wxs.png' },
   Nightcord_25ji: { bg: 'bg-purple-500/15', border: 'border-purple-500/50', text: 'text-purple-300', pill: 'bg-purple-600 text-white', ring: 'ring-purple-400/60', logo: 'live2d/_icons/unit_25ji.png' },
   Virtual_Singer: { bg: 'bg-cyan-500/15', border: 'border-cyan-500/50', text: 'text-cyan-300', pill: 'bg-cyan-500 text-slate-950', ring: 'ring-cyan-400/60', logo: 'live2d/_icons/unit_vs.png' },
+  Collab: { bg: 'bg-fuchsia-500/15', border: 'border-fuchsia-500/50', text: 'text-fuchsia-300', pill: 'bg-fuchsia-600 text-white', ring: 'ring-fuchsia-400/60', logo: '' },
+  NPC_Sub: { bg: 'bg-indigo-500/15', border: 'border-indigo-500/50', text: 'text-indigo-300', pill: 'bg-indigo-600 text-white', ring: 'ring-indigo-400/60', logo: '' },
 };
 
-const LIVE2D_CHAR_ID_BY_SLUG = {
-  ichika: 1, saki: 2, honami: 3, shiho: 4,
-  minori: 5, haruka: 6, airi: 7, shizuku: 8,
-  kohane: 9, an: 10, akito: 11, touya: 12,
-  tsukasa: 13, emu: 14, nene: 15, rui: 16,
-  kanade: 17, mafuyu: 18, ena: 19, mizuki: 20,
-  miku: 21, rin: 22, len: 23, luka: 24, meiko: 25, kaito: 26,
+const LIVE2D_CHAR_ID_BY_NAME = {
+  'Ichika Hoshino': 1, 'Saki Tenma': 2, 'Honami Mochizuki': 3, 'Shiho Hinomori': 4,
+  'Minori Hanasato': 5, 'Haruka Kiritani': 6, 'Airi Momoi': 7, 'Shizuku Hinomori': 8,
+  'Kohane Azusawa': 9, 'An Shiraishi': 10, 'Akito Shinonome': 11, 'Toya Aoyagi': 12,
+  'Tsukasa Tenma': 13, 'Emu Otori': 14, 'Nene Kusanagi': 15, 'Rui Kamishiro': 16,
+  'Kanade Yoisaki': 17, 'Mafuyu Asahina': 18, 'Ena Shinonome': 19, 'Mizuki Akiyama': 20,
+  'Hatsune Miku': 21, 'Kagamine Rin': 22, 'Kagamine Len': 23, 'Megurine Luka': 24, 'MEIKO': 25, 'KAITO': 26,
 };
 
 function getLive2DCharacterPortraitUrl(entry) {
-  const id = entry?.id || '';
-  const numMatch = id.match(/^(?:v2_)?(\d{2})[a-z]+_/i);
+  if (!entry) return '';
+  const byName = LIVE2D_CHAR_ID_BY_NAME[entry.character];
+  if (byName) return `live2d/_icons/chr_${String(byName).padStart(2, '0')}.png`;
+  if (entry.unit === 'Collab' || entry.unit === 'NPC_Sub') return '';
+  const id = entry.id || '';
+  const numMatch = id.match(/^(?:v2_)?(?:clb\d+_)?(\d{2})[a-z]+_/i);
   if (numMatch) return `live2d/_icons/chr_${numMatch[1]}.png`;
-  for (const [slug, num] of Object.entries(LIVE2D_CHAR_ID_BY_SLUG)) {
-    if (id.toLowerCase().includes(slug)) return `live2d/_icons/chr_${String(num).padStart(2, '0')}.png`;
-  }
   return '';
+}
+
+function getCharacterInitials(cname) {
+  const parts = String(cname || '?').replace(/[()]/g, ' ').trim().split(/\s+/).filter(Boolean);
+  if (parts.length >= 2) return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
+  return (parts[0] || '?').slice(0, 2).toUpperCase();
 }
 
 function getModelCharacterName(m) {
@@ -562,7 +576,7 @@ function renderLive2DLeftPanel() {
         ? (uStyle ? `${uStyle.pill} shadow-sm` : 'bg-sky-600 text-white shadow-sm')
         : 'bg-slate-800/80 text-slate-400 hover:text-white border border-slate-800'
     }`;
-    const logoHtml = uStyle ? `<img src="${uStyle.logo}" alt="" class="w-3.5 h-3.5 object-contain shrink-0" />` : '';
+    const logoHtml = uStyle?.logo ? `<img src="${uStyle.logo}" alt="" class="w-3.5 h-3.5 object-contain shrink-0" />` : '';
     btn.innerHTML = `${logoHtml}<span>${label}${cnt ? ` (${cnt})` : ''}</span>`;
     btn.onclick = () => {
       activeLive2DUnit = uKey;
@@ -609,7 +623,7 @@ function renderLive2DLeftPanel() {
       ? `<div class="w-10 h-10 rounded-full overflow-hidden ring-2 ${isSelected ? uStyle.ring : 'ring-slate-700'} bg-slate-950 shrink-0">
            <img src="${portraitUrl}" alt="${cname}" class="w-full h-full object-cover object-top scale-110" />
          </div>`
-      : `<div class="w-10 h-10 rounded-full ${uStyle.bg} ${uStyle.text} flex items-center justify-center font-bold text-xs shrink-0">${cname[0] || '?'}</div>`;
+      : `<div class="w-10 h-10 rounded-full ring-2 ${isSelected ? uStyle.ring : 'ring-slate-700/80'} ${uStyle.bg} ${uStyle.text} flex items-center justify-center font-extrabold text-[11px] tracking-tight shrink-0">${getCharacterInitials(cname)}</div>`;
     const unitBadgeLogo = uStyle.logo ? `<img src="${uStyle.logo}" alt="" class="w-3.5 h-3.5 object-contain inline-block shrink-0" />` : '';
     btn.innerHTML = `
       ${avatarHtml}
@@ -623,6 +637,43 @@ function renderLive2DLeftPanel() {
     `;
     listEl.appendChild(btn);
   });
+}
+
+function buildLive2DEventCgScenes(cardsData) {
+  const units = cardsData?.units;
+  if (!units || typeof units !== 'object') return [];
+  const out = [];
+  Object.entries(units).forEach(([unitKey, charsObj]) => {
+    const unitPretty = unitKey.replace(/_/g, ' ');
+    Object.entries(charsObj || {}).forEach(([charKey, charData]) => {
+      const dirClean = String(charData?.dir || '').replace(/\\/g, '/');
+      if (!dirClean) return;
+      const charPretty = charKey.replace(/_/g, ' ');
+      const metaMap = charData?.meta || {};
+      (charData?.cards || []).forEach(filename => {
+        const m = filename.match(/^card_(\d+)_card_/);
+        const noStr = m ? m[1] : '';
+        const isTrained = filename.includes('after_training');
+        const meta = metaMap[noStr] || {};
+        const rTag = meta.rarity === 'rarity_4' ? '4★' : meta.rarity === 'rarity_3' ? '3★' : meta.rarity === 'rarity_birthday' ? 'BD' : '';
+        const url = `${dirClean}/${filename}`;
+        out.push({
+          id: `cg_${charKey.toLowerCase()}_${filename.replace(/\.png$/i, '').toLowerCase()}`,
+          label: `${charPretty} #${noStr}${isTrained ? ' (Trained)' : ''}${meta.prefix ? ` • ${meta.prefix}` : ''}`,
+          badge: rTag || (isTrained ? 'Trained' : 'Normal'),
+          category: 'Event CG',
+          file: url,
+          thumb: url,
+          searchMeta: `${unitPretty} ${charPretty} ${meta.prefix || ''} ${rTag} ${meta.attr || ''} ${filename}`.toLowerCase(),
+        });
+      });
+    });
+  });
+  return out;
+}
+
+function getAllLive2DBackgrounds() {
+  return [...(live2dScenes || []), ...(live2dEventCgScenes || [])];
 }
 
 async function initLive2DViewer() {
@@ -643,6 +694,23 @@ async function initLive2DViewer() {
       }
     } catch (e) {
       console.warn('[Live2D] Failed to load live2d_scenes.json:', e);
+    }
+  }
+  if (!live2dEventCgScenes) {
+    try {
+      if (typeof catalog !== 'undefined' && catalog?.units) {
+        live2dEventCgScenes = buildLive2DEventCgScenes(catalog);
+      } else {
+        const cres = await fetch('cards_catalog.json?v=4');
+        if (cres.ok) {
+          const cdata = await cres.json();
+          if (typeof catalog !== 'undefined' && !catalog) catalog = cdata;
+          live2dEventCgScenes = buildLive2DEventCgScenes(cdata);
+        }
+      }
+    } catch (e) {
+      console.warn('[Live2D] Failed to load cards_catalog.json for Event CGs:', e);
+      live2dEventCgScenes = [];
     }
   }
 
@@ -725,8 +793,8 @@ async function initLive2DViewer() {
   if (!activeLive2DEntry && live2dCatalog?.models) {
     const params = new URLSearchParams(window.location.search);
     const urlScene = params.get('scene');
-    if (urlScene && live2dScenes) {
-      const sc = live2dScenes.find(s => s.id === urlScene);
+    if (urlScene) {
+      const sc = getAllLive2DBackgrounds().find(s => s.id === urlScene);
       if (sc) {
         live2dBgScene = sc;
         applyLive2DSceneSettings();
@@ -900,7 +968,7 @@ function setLive2DZoom(val) {
 }
 
 function getDefaultLive2DMotion(entry) {
-  const motions = getEntryMotions(entry);
+  const motions = getSupportedEntryMotions(entry);
   const id = entry?.id || '';
   if (/_back(?:\d+)?$/i.test(id)) {
     const mBack = motions.find(m => m.name === 'w-normal16-nod')
@@ -921,8 +989,10 @@ function getDefaultLive2DMotion(entry) {
     || motions.find(m => m.name === 'm-normal-nod01')
     || motions.find(m => m.name === 'n-normal-nod01')
     || motions.find(m => m.name === 'c-child-nod01')
-    || motions.find(m => /(?:normal01-nod|nod01)$/i.test(m.name))
-    || motions.find(m => /nod/i.test(m.name))
+    || motions.find(m => m.name === 's-common-nod01')
+    || motions.find(m => m.name === 's-common-pose01')
+    || motions.find(m => /(?:normal01-nod|default01|nod01|pose01)$/i.test(m.name))
+    || motions.find(m => /(?:^default$|default|nod)/i.test(m.name))
     || motions.find(m => /pose/i.test(m.name))
     || motions[0] || null;
 }
@@ -931,6 +1001,8 @@ function getDefaultLive2DFacial(entry) {
   const facials = getEntryFacials(entry);
   return facials.find(f => f.name === 'face_normal_01')
     || facials.find(f => f.name.includes('normal_01'))
+    || facials.find(f => /(?:normal|default)/i.test(f.name))
+    || facials.find(f => !/(?:angry|cry|sad|closeeye|pain|fear|baffling|serious|sing)/i.test(f.name))
     || facials[0] || null;
 }
 
@@ -1146,8 +1218,8 @@ function stopLive2DMotions() {
   if (!activeLive2DEntry && live2dCatalog?.models) {
     const params = new URLSearchParams(window.location.search);
     const urlScene = params.get('scene');
-    if (urlScene && live2dScenes) {
-      const sc = live2dScenes.find(s => s.id === urlScene);
+    if (urlScene) {
+      const sc = getAllLive2DBackgrounds().find(s => s.id === urlScene);
       if (sc) {
         live2dBgScene = sc;
         applyLive2DSceneSettings();
@@ -1224,11 +1296,23 @@ function setLive2DBackgroundScene(sceneId) {
   if (!sceneId) {
     live2dBgScene = null;
   } else {
-    live2dBgScene = (live2dScenes || []).find(s => s.id === sceneId) || null;
+    live2dBgScene = getAllLive2DBackgrounds().find(s => s.id === sceneId) || null;
   }
   applyLive2DSceneSettings();
   syncLive2DUrlState();
   if (activeLive2DTab === 'scene') renderLive2DPanel();
+}
+
+function selectLive2DSceneCategory(cat) {
+  activeLive2DSceneCategory = cat;
+  live2dScenePageLimit = cat === 'Event CG' ? 24 : 60;
+  renderLive2DPanel();
+}
+
+function loadMoreLive2DScenes() {
+  const step = activeLive2DSceneCategory === 'Event CG' ? 24 : 60;
+  live2dScenePageLimit += step;
+  renderLive2DPanel();
 }
 
 function captureLive2DSnapshot() {
@@ -1284,8 +1368,8 @@ function switchLive2DTab(tab) {
   if (!activeLive2DEntry && live2dCatalog?.models) {
     const params = new URLSearchParams(window.location.search);
     const urlScene = params.get('scene');
-    if (urlScene && live2dScenes) {
-      const sc = live2dScenes.find(s => s.id === urlScene);
+    if (urlScene) {
+      const sc = getAllLive2DBackgrounds().find(s => s.id === urlScene);
       if (sc) {
         live2dBgScene = sc;
         applyLive2DSceneSettings();
@@ -1308,8 +1392,15 @@ function switchLive2DTab(tab) {
 }
 
 function parseMotionMeta(name) {
-  // Format A (v2): w-normal01-nod, m-cool10-pose, l-normal13-nod
-  let m = name.match(/^[wmcln]-(noromal|normal|cute|cool|happy|adult|pure|animal|special|child|proud)([^-]+)-(.+)$/i);
+  if (/^still_/i.test(name)) {
+    return { mood: 'Special', action: 'Still Pose', code: name.replace(/^still_[a-z0-9]+_/i, '') };
+  }
+  if (/^default$/i.test(name)) {
+    return { mood: 'Normal', action: 'Pose', code: 'default' };
+  }
+
+  // Format A (v2): w-normal01-nod, m-cool10-pose, l-night01-nod, w-back16-pose, w-sing01-pose
+  let m = name.match(/^[wmclns]-(noromal|normal|cute|cool|happy|adult|pure|animal|special|child|proud|night|back|sing)([^-]+)-(.+)$/i);
   let moodRaw = '';
   let variant = '';
   let rawAct = '';
@@ -1319,14 +1410,22 @@ function parseMotionMeta(name) {
     variant = m[2];
     rawAct = m[3];
   } else {
-    // Format B (v1 / child): w-normal-nod01, c-child-nod01, n-normal-nod01, w-adult-posenod02
-    const m1 = name.match(/^[wmcln]-(noromal|normal|cute|cool|happy|adult|pure|animal|special|child|proud)-([a-zA-Z]+)(\d+.*)$/i);
+    // Format B (v1 / child / common): w-normal-nod01, c-child-nod01, s-common-nod01, s-common02-pose01
+    const m1 = name.match(/^[wmclns]-(noromal|normal|cute|cool|happy|adult|pure|animal|special|child|proud|common\d*|original)-([a-zA-Z]+)(\d*.*)$/i);
     if (m1) {
-      moodRaw = m1[1];
+      moodRaw = /^(?:common|original)/i.test(m1[1]) ? 'normal' : m1[1];
       rawAct = m1[2];
-      variant = m1[3];
+      variant = m1[3] || '01';
     } else {
-      return { mood: 'Other', action: 'Other', code: name.replace(/^[wmcln]-/, '') };
+      // Format C (character-specific child & NPC clips: c-airichild-nod01, m-afather-default01, w-dayo-pose01)
+      const m2 = name.match(/^[wmclns][-_]([a-z0-9]+)[-_]([a-zA-Z]+)(\d*.*)$/i);
+      if (m2) {
+        moodRaw = /child$/i.test(m2[1]) ? 'child' : 'normal';
+        rawAct = m2[2];
+        variant = m2[3] || '01';
+      } else {
+        return { mood: 'Other', action: 'Other', code: name.replace(/^[wmclns][-_]/, '') };
+      }
     }
   }
 
@@ -1341,12 +1440,12 @@ function parseMotionMeta(name) {
     [/^(nb)?shakehead(.*)$/i, 'Head shake'],
     [/^(nb)?nodshakehead(.*)$/i, 'Nod + Shake'],
     [/^(nb)?nod(.*)$/i, 'Nod'],
-    [/^pose(.*)$/i, 'Pose'],
-    [/^(nb)?glad(.*)$/i, 'Glad'],
+    [/^(?:pose|default)(.*)$/i, 'Pose'],
+    [/^(nb)?(?:glad|joy)(.*)$/i, 'Glad'],
     [/^(nb)?shy(.*)$/i, 'Shy'],
     [/^blushed(.*)$/i, 'Blushed'],
     [/^trouble(.*)$/i, 'Trouble'],
-    [/^sad(.*)$/i, 'Sad'],
+    [/^(?:sad|cry)(.*)$/i, 'Sad'],
     [/^(nb)?forward(.*)$/i, 'Forward'],
     [/^look(.*)$/i, 'Look'],
     [/^angry(.*)$/i, 'Angry'],
@@ -1364,6 +1463,9 @@ function parseMotionMeta(name) {
     [/^greeting(.*)$/i, 'Greeting'],
     [/^musical(.*)$/i, 'Musical'],
     [/^cheek(.*)$/i, 'Cheek'],
+    [/^surprise(.*)$/i, 'Surprise'],
+    [/^delicious(.*)$/i, 'Delicious'],
+    [/^sing(.*)$/i, 'Sing'],
   ];
   for (const [rx, label] of actRules) {
     const am = rawAct.match(rx);
@@ -1375,16 +1477,16 @@ function parseMotionMeta(name) {
     }
   }
   if (action === 'Other') suffix = rawAct;
-  const code = suffix ? `${variant}-${suffix}` : variant;
+  const code = suffix ? `${variant}-${suffix}` : (variant || rawAct);
   return { mood, action, code };
 }
 
 function formatFacialLabel(name) {
-  return name.replace(/^face_/, '');
+  return name.replace(/^face\s*_/i, '');
 }
 
 function classifyFacialGroup(name) {
-  const clean = name.replace(/^face_(?:(?:band|idol|street|wonder|night)_)?/i, '').toLowerCase();
+  const clean = name.replace(/^face\s*_(?:(?:band|idol|street|wonder|night)_)?/i, '').toLowerCase();
   if (/^(?:nhi)?normal|default/.test(clean)) return 'Normal';
   if (/closeeye|sleep|breath|calm/.test(clean)) return 'Close Eye';
   if (/smile|happy|glad|wink|sparkling|kirakira|laugh|joy|grin/.test(clean)) return 'Smile';
@@ -1548,7 +1650,7 @@ function renderLive2DPanel() {
 
       const moodBar = document.createElement('div');
       moodBar.className = 'flex items-center gap-1 overflow-x-auto pb-1';
-      const moodOrder = ['All', 'Normal', 'Cute', 'Cool', 'Happy', 'Adult', 'Pure', 'Animal', 'Special', 'Child', 'Other'];
+      const moodOrder = ['All', 'Normal', 'Cute', 'Cool', 'Happy', 'Adult', 'Pure', 'Proud', 'Animal', 'Night', 'Sing', 'Back', 'Special', 'Child', 'Other'];
       moodOrder.filter(m => moodCounts[m]).forEach(mood => {
         const mb = document.createElement('button');
         const isM = activeLive2DMood === mood;
@@ -1606,35 +1708,68 @@ function renderLive2DPanel() {
 
   if (activeLive2DTab === 'scene') {
     const searchVal = document.getElementById('live2d-panel-search')?.value.toLowerCase().trim() || '';
-    const allScenes = live2dScenes || [];
-    const catCounts = { All: allScenes.length };
-    allScenes.forEach(s => { catCounts[s.category] = (catCounts[s.category] || 0) + 1; });
-    const cats = ['All', 'SEKAI', 'Story', 'Stage'].filter(c => catCounts[c]);
+    const baseScenes = live2dScenes || [];
+    const cgScenes = live2dEventCgScenes || [];
+    const catCounts = { All: baseScenes.length };
+    baseScenes.forEach(s => { catCounts[s.category] = (catCounts[s.category] || 0) + 1; });
+    if (cgScenes.length > 0) catCounts['Event CG'] = cgScenes.length;
+
+    const cats = ['All', 'SEKAI', 'Area', 'Story', 'Stage', 'Event CG'].filter(c => catCounts[c]);
+    if (activeLive2DSceneCategory !== 'All' && !catCounts[activeLive2DSceneCategory]) {
+      activeLive2DSceneCategory = 'All';
+    }
+
+    const stepSize = activeLive2DSceneCategory === 'Event CG' ? 24 : 60;
+    const queryKey = `${activeLive2DSceneCategory}|${searchVal}`;
+    if (queryKey !== lastLive2DSceneQueryKey) {
+      lastLive2DSceneQueryKey = queryKey;
+      live2dScenePageLimit = stepSize;
+    }
 
     const catButtonsHtml = cats.map(c => {
       const active = activeLive2DSceneCategory === c;
-      return `<button onclick="activeLive2DSceneCategory='${c}';renderLive2DPanel()" class="px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap transition-all ${
+      const lbl = c === 'All' ? 'Scenes' : c;
+      return `<button onclick="selectLive2DSceneCategory('${c}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap transition-all ${
         active ? 'bg-teal-500 text-slate-950 shadow-sm' : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700'
-      }">${c === 'All' ? 'Semua' : c} ${catCounts[c]}</button>`;
+      }">${lbl} ${catCounts[c]}</button>`;
     }).join('');
 
-    const visibleScenes = allScenes.filter(s => {
-      if (activeLive2DSceneCategory !== 'All' && s.category !== activeLive2DSceneCategory) return false;
-      if (searchVal && !`${s.label} ${s.id} ${s.category}`.toLowerCase().includes(searchVal)) return false;
+    const sourcePool = activeLive2DSceneCategory === 'Event CG' ? cgScenes : baseScenes;
+    const visibleScenes = sourcePool.filter(s => {
+      if (activeLive2DSceneCategory !== 'All' && activeLive2DSceneCategory !== 'Event CG' && s.category !== activeLive2DSceneCategory) {
+        return false;
+      }
+      if (searchVal) {
+        const hay = s.searchMeta || `${s.label} ${s.id} ${s.category}`.toLowerCase();
+        if (!hay.includes(searchVal)) return false;
+      }
       return true;
     });
 
-    const sceneCardsHtml = visibleScenes.map(s => {
+    const shownScenes = visibleScenes.slice(0, live2dScenePageLimit);
+    const hasMore = visibleScenes.length > shownScenes.length;
+
+    const sceneCardsHtml = shownScenes.map(s => {
       const active = live2dBgScene?.id === s.id;
+      const badgeHtml = s.badge
+        ? `<span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-slate-950/85 text-[9px] font-bold text-amber-300 border border-slate-700/80">${s.badge}</span>`
+        : '';
       return `
         <button onclick="setLive2DBackgroundScene('${s.id}')" class="group relative rounded-xl overflow-hidden border transition-all text-left ${
           active ? 'border-teal-400 ring-2 ring-teal-400/40' : 'border-slate-800 hover:border-slate-600'
         }">
-          <img src="${s.thumb}" loading="lazy" alt="${s.label}" class="w-full h-20 object-cover group-hover:scale-105 transition-transform duration-200" />
-          <div class="px-2 py-1 bg-slate-900/90 text-[10px] font-medium text-slate-200 truncate">${s.label}</div>
+          <div class="relative w-full h-20 bg-slate-950 overflow-hidden">
+            <img src="${s.thumb}" loading="lazy" decoding="async" alt="${s.label}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200" />
+            ${badgeHtml}
+          </div>
+          <div class="px-2 py-1 bg-slate-900/90 text-[10px] font-medium text-slate-200 truncate" title="${s.label}">${s.label}</div>
         </button>
       `;
     }).join('');
+
+    const loadMoreHtml = hasMore
+      ? `<button id="btn-live2d-scenes-more" onclick="loadMoreLive2DScenes()" class="w-full py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-xs font-bold text-teal-300 border border-slate-700 transition-all">Muat Lebih Banyak (+${stepSize}) • Tersisa ${visibleScenes.length - shownScenes.length}</button>`
+      : '';
 
     body.innerHTML = `
       <div class="space-y-4">
@@ -1661,11 +1796,12 @@ function renderLive2DPanel() {
         </div>
         <div class="pt-3 border-t border-slate-800 space-y-2.5">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-slate-300">Background Scenes (${visibleScenes.length})</span>
+            <span class="text-xs font-semibold text-slate-300">Backgrounds (${shownScenes.length} / ${visibleScenes.length})</span>
             <button onclick="setLive2DBackgroundScene(null)" class="px-2 py-0.5 rounded-md text-[10px] font-semibold border ${!live2dBgScene ? 'bg-teal-500/20 border-teal-400 text-teal-200' : 'bg-slate-800 border-slate-700 text-slate-300 hover:text-white'}">None</button>
           </div>
-          <div class="flex items-center gap-1 overflow-x-auto pb-1">${catButtonsHtml}</div>
+          <div class="flex flex-wrap items-center gap-1">${catButtonsHtml}</div>
           <div class="grid grid-cols-2 gap-2">${sceneCardsHtml}</div>
+          ${loadMoreHtml}
         </div>
       </div>
     `;
