@@ -171,7 +171,10 @@ def load_bundle_names_from_device() -> set:
     try:
         subprocess.run([ADB, "pull", REMOTE_ABI, tmp], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         with open(tmp, "rb") as f:
-            data = msgpack.unpack(f, raw=False, strict_map_key=False)
+            raw = f.read()
+        u = msgpack.Unpacker(raw=False, strict_map_key=False)
+        u.feed(raw)
+        data = next(u)
         bundles = data.get("bundles", {}) if isinstance(data, dict) else {}
         return set(str(k) for k in bundles.keys())
     finally:
@@ -361,7 +364,7 @@ def extract_clips_from_env(env, crc_map: dict, out_dir: str) -> tuple:
         fi = float(meta.get("FadeInTime", 0.5))
         fo = float(meta.get("FadeOutTime", 0.5))
         m3 = clip_to_motion3(clip_tree, crc_map, fi, fo)
-        if cname.startswith("face_"):
+        if re.match(r"^face\s*_", cname, re.I):
             with open(os.path.join(facials_dir, f"{cname}.motion3.json"), "w", encoding="utf-8") as f:
                 json.dump(m3, f)
             facials.append(cname)
